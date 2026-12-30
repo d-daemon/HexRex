@@ -124,7 +124,11 @@ func (b *block) replace(data []byte, lines []string) []byte {
 
 func removeBlock(data []byte, b *block) []byte {
 	before, after := data[:b.from], data[b.to:]
-	cut := bytes.TrimSuffix(bytes.TrimSuffix(before, []byte("\n")), []byte("\r"))
+	nl := "\n" // the one that addBlock put before the block
+	if bytes.Contains(data[b.from:b.to], []byte("\r\n")) {
+		nl = "\r\n"
+	}
+	cut := bytes.TrimSuffix(before, []byte(nl))
 	// If someone added lines below, keep them on a line of their own.
 	if len(after) == 0 || bytes.HasSuffix(cut, []byte("\n")) {
 		before = cut

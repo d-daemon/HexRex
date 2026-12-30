@@ -849,3 +849,17 @@ func TestUninstallNamesEveryKeptFolder(t *testing.T) {
 	}
 	w.says("are kept in ~/own.")
 }
+
+func TestUninstallGivesBackEveryByte(t *testing.T) {
+	lines := blockLines(Install{Program: "/a/hexrex", Plugin: "/a/lua/hexrex.lua"})
+	for _, old := range []string{"", "a", "a\n", "a\n\n", "a\r\nb", "a\r\nb\r\n", "a\r", "\r", "a\nb\r"} {
+		data := addBlock([]byte(old), lines)
+		b, err := findBlock(data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := string(removeBlock(data, b)); got != old {
+			t.Errorf("%q came back as %q", old, got)
+		}
+	}
+}
