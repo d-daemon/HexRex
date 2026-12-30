@@ -496,3 +496,55 @@ func TestRecoverEndsACutCode(t *testing.T) {
 		t.Errorf("after a cut code came %q", got[len(half):])
 	}
 }
+
+// A pane that Recover couldn't reset stays in the recovery file, whatever the
+// next HexRex does in other tabs.
+func TestLeftoverPaneSurvivesTheNextSession(t *testing.T) {
+	stuck, other := newScreen(t), newScreen(t)
+	first, _, path := start(t, stuck.pane)
+	first.Show(sample(1))
+	stuck.waitFor(t, lastOfPaint)
+	stuck.settled()
+	stuck.paused.Store(true)
+	fill(t, openForTest(t, stuck.pane.TTY))
+	short := func() context.Context {
+		ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+		t.Cleanup(cancel)
+		return ctx
+	}
+	if err := Recover(short(), path); err == nil {
+		t.Fatal("the pane wasn't stuck")
+	}
+
+	next := New([]rex.Pane{other.pane}, &buffer{}, path)
+	next.Show(sample(2))
+	other.waitFor(t, lastOfPaint)
+	if b, _ := os.ReadFile(path); !strings.Contains(string(b), stuck.pane.TTY+`"`) || !strings.Contains(string(b), other.pane.TTY+`"`) {
+		t.Errorf("during the preview: %s", b)
+	}
+	restore(t, next)
+	if b, _ := os.ReadFile(path); !strings.Contains(string(b), stuck.pane.TTY+`"`) || strings.Contains(string(b), other.pane.TTY+`"`) {
+		t.Errorf("after the preview: %s", b)
+	}
+
+	// In the same tab, closing HexRex resets the pane even if nothing painted it again.
+	same := New([]rex.Pane{stuck.pane}, &buffer{}, path)
+	stuck.paused.Store(false)
+	stuck.settled()
+	restore(t, same)
+	if c := read(stuck.settled()); len(c.set) != 0 || !gone(path) {
+		t.Errorf("%d colors left; file gone: %v", len(c.set), gone(path))
+	}
+}
+
+func TestUnknownRecoveryFileIsKept(t *testing.T) {
+	a := newScreen(t)
+	path := recoveryFile(t, `{"version":2}`)
+	s := New([]rex.Pane{a.pane}, &buffer{}, path)
+	s.Show(sample(1))
+	eventually(t, "the pane counts as skipped", func() bool { return s.Skipped() == 1 })
+	restore(t, s)
+	if b, _ := os.ReadFile(path); string(b) != `{"version":2}` || len(a.settled()) != 0 {
+		t.Errorf("the file is now %s", b)
+	}
+}

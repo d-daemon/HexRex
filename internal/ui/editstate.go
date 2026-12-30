@@ -118,11 +118,12 @@ func (s *editState) adjust(slot builder.Slot, which slider, by float64) bool {
 	next := version{s.filled(s.palette.With(slot, rgb)), s.autoFill}
 	now := s.clock()
 	if !s.grouped.IsZero() && s.groupSlot == slot && s.group == which && now.Sub(s.grouped) < groupTime {
-		s.version = next
+		s.version, s.grouped = next, now
+	} else if s.commit(next) { // the color may not change visibly yet, and then there's no undo step to add to
+		s.groupSlot, s.group, s.grouped = slot, which, now
 	} else {
-		s.commit(next) // the color may not change visibly yet
+		s.grouped = time.Time{}
 	}
-	s.groupSlot, s.group, s.grouped = slot, which, now
 	s.exact, s.exactSlot, s.exactRGB, s.hasExact = c, slot, rgb, true
 	return true
 }

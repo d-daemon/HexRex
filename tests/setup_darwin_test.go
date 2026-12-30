@@ -46,13 +46,13 @@ func TestSetupWithRealRex(t *testing.T) {
 		t.Errorf("dry run: %d\n%s", code, out)
 	}
 	out, code := run("setup", "--yes")
-	if code != 1 || !strings.Contains(out, "Added.") || !strings.Contains(out, "didn't reload") {
+	if code != 0 || !strings.Contains(out, "Added.") || !strings.Contains(out, "didn't reload") {
 		t.Fatalf("setup: %d\n%s", code, out)
 	}
 	if out, code := run("setup", "--yes"); code != 0 || !strings.Contains(out, "already set up") {
 		t.Errorf("again: %d\n%s", code, out)
 	}
-	if out, code := run("uninstall", "--yes"); code != 1 || !strings.Contains(out, "Removed") {
+	if out, code := run("uninstall", "--yes"); code != 0 || !strings.Contains(out, "Removed") {
 		t.Errorf("uninstall: %d\n%s", code, out)
 	}
 	if got, _ := os.ReadFile(cfg); !bytes.Equal(got, original) {

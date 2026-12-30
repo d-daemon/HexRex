@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 	"time"
@@ -108,20 +109,35 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) bool {
 		})
 	}
 
-	dir, dirErr := stateDir(env)
+	dirs, dirErr := StateDirs(env)
 	if dirErr != nil {
 		say(bad, "Stored files: "+dirErr.Error())
 		return ok
 	}
-	if _, err := os.Lstat(filepath.Join(dir, store.RecoveryFile)); err == nil && !store.InUse(dir) {
+	if slices.ContainsFunc(dirs, func(dir string) bool {
+		_, err := os.Lstat(filepath.Join(dir, store.RecoveryFile))
+		return err == nil && !store.InUse(dir)
+	}) {
 		say(warn, "A closed HexRex left some panes in preview colors", "Run: hexrex restore")
 	} else {
 		say(good, "No leftover preview colors")
 	}
+	used := slices.DeleteFunc(slices.Clone(dirs), func(dir string) bool {
+		_, err := os.Stat(dir)
+		return errors.Is(err, fs.ErrNotExist)
+	})
+	if len(used) == 0 {
+		say(good, "Stored files: none yet")
+	}
+	for _, dir := range used {
+		storedFiles(env, dir, say)
+	}
+	return ok
+}
+
+func storedFiles(env Env, dir string, say func(level, string, ...string)) {
 	info, statErr := os.Stat(dir)
 	switch {
-	case errors.Is(statErr, fs.ErrNotExist):
-		say(good, "Stored files: none yet")
 	case statErr != nil || !info.IsDir():
 		say(bad, "Stored files: "+env.short(dir)+" isn't a usable folder")
 	case syscall.Access(dir, 2) != nil: // W_OK
@@ -131,7 +147,6 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) bool {
 	default:
 		say(good, "Stored files: "+env.short(dir))
 	}
-	return ok
 }
 
 func pluginChecks(env Env, found Loaded, haveRex bool, say func(level, string, ...string)) {
@@ -139,7 +154,7 @@ func pluginChecks(env Env, found Loaded, haveRex bool, say func(level, string, .
 	if found.Block != nil {
 		inBlock = strings.Join(found.Block.lines, "\n")
 	}
-	switch plugin := ""; {
+	switch {
 	case found.Block != nil && (found.Rexpkg > 0 || found.Line > 0):
 		other, line := "a line you added", found.Line
 		if found.Rexpkg > 0 {
@@ -156,11 +171,9 @@ func pluginChecks(env Env, found Loaded, haveRex bool, say func(level, string, .
 		}
 		say(warn, "HexRex is loaded twice", fixes...)
 	case found.Block != nil:
-		if plugin = found.Block.pluginPath(); plugin != "" {
-			if _, err := os.Stat(plugin); err != nil {
-				say(bad, "The plugin file is missing: "+env.short(plugin), "Install HexRex again, or run: hexrex uninstall")
-				break
-			}
+		if gone := found.Block.missing(env); gone != "" {
+			say(bad, "Rex loads HexRex from a file that is missing: "+env.short(gone), "Run: hexrex setup")
+			break
 		}
 		say(good, "Plugin: added by hexrex setup")
 	case found.Rexpkg > 0:

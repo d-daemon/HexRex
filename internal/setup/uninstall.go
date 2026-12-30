@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -43,10 +44,11 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 			return nil
 		}
 	}
-	dir, err := stateDir(env)
+	dirs, err := StateDirs(env)
 	if err != nil {
 		return err
 	}
+	dir := dirs[0]
 
 	backup := ""
 	if b := found.Block; b != nil {
@@ -75,8 +77,11 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 				env.say("mine/ holds the themes you made. There is no other copy, except of those you saved in Rex or exported.")
 			}
 		}
-		if b := found.Block; b != nil && strings.Contains(strings.Join(b.lines, "\n"), "state_dir") {
-			env.say("Your lines set their own state_dir. Files there are kept.")
+		for _, other := range dirs[1:] {
+			if names, err := purgeList(env, other); err == nil && len(names) > 0 {
+				env.say("HexRex also keeps files in %s, which stay. To delete them too, run this afterward:", env.short(other))
+				env.say("  HEXREX_STATE_DIR=%s hexrex uninstall --purge", shellQuote(other))
+			}
 		}
 	}
 	if o.DryRun {
@@ -102,8 +107,10 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 		case err == nil:
 			unlocked = true
 			defer unlock()
-			if o.Purge && !slices.Contains(doomed, store.LockFile) {
-				doomed = append(doomed, store.LockFile) // it was made just now
+			if o.Purge { // locking can add the lock file, and rename a damaged one
+				if doomed, err = purgeList(env, dir); err != nil {
+					return err
+				}
 			}
 		case o.Purge && errors.Is(err, store.ErrLocked):
 			return errors.New("HexRex is open. Close it first. Nothing was changed")
@@ -132,7 +139,7 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 	}
 	var failed error
 	if found.Block != nil {
-		failed = reload(ctx, env, cli, false)
+		reload(ctx, env, cli, false)
 	}
 
 	keepRecovery := false
@@ -142,11 +149,26 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 			keepRecovery = true
 		}
 	}
+	for _, other := range dirs[1:] { // after this, nothing remembers a state_dir
+		if _, err := RestoreIn(ctx, other); err != nil {
+			env.say("Some panes may still show preview colors: %v", err)
+		}
+	}
 	listLeftThemes(ctx, env, c, dir) // before the files it compares with go
 	if o.Purge {
 		failed = errors.Join(failed, purge(env, dir, doomed, keepRecovery))
-	} else if _, err := os.Stat(dir); err == nil {
-		env.say("Your favorites and own themes are kept in %s. To delete them too, run: hexrex uninstall --purge", env.short(dir))
+	} else {
+		for i, kept := range dirs {
+			if _, err := os.Stat(kept); err != nil {
+				continue
+			}
+			env.say("Your favorites and own themes are kept in %s. To delete them too, run:", env.short(kept))
+			if i == 0 {
+				env.say("  hexrex uninstall --purge")
+			} else {
+				env.say("  HEXREX_STATE_DIR=%s hexrex uninstall --purge", shellQuote(kept))
+			}
+		}
 	}
 	if in, err := FindInstall(env); err == nil && in.Homebrew {
 		env.say("Last step: brew uninstall hexrex")
@@ -154,7 +176,24 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 	return failed
 }
 
-func stateDir(env Env) (string, error) { return store.DirFor(env.Getenv, env.Home) }
+// RestoreIn resets the panes that the recovery file in a state folder lists.
+// found is false if there is no such file.
+func RestoreIn(ctx context.Context, dir string) (found bool, err error) {
+	path := filepath.Join(dir, store.RecoveryFile)
+	if _, err := os.Lstat(path); errors.Is(err, fs.ErrNotExist) {
+		return false, nil
+	}
+	st, err := store.Open(dir)
+	if err != nil {
+		return true, err
+	}
+	unlock, err := st.Lock()
+	if err != nil {
+		return true, err
+	}
+	defer unlock()
+	return true, preview.Recover(ctx, path)
+}
 
 func purgeList(env Env, dir string) ([]string, error) {
 	dir = filepath.Clean(dir)

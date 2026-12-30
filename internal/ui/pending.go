@@ -16,7 +16,7 @@ const (
 	refreshAfter = 5 * time.Minute // the plugin refuses a file that is 10 minutes old
 	readLimit    = 2 * time.Second
 
-	notPickedUp = "Rex didn't pick that up. Choose HexRex: Browse Themes in the command palette, then press Enter here again."
+	notPickedUp = "Rex missed that. Choose HexRex: Browse Themes in the palette, then press Enter."
 )
 
 // pending is a step on offer to the plugin. Rex handles the Enter that saves:
@@ -52,7 +52,14 @@ func (p *pending) end() { p.waiting, p.seq = false, p.seq+1 }
 
 func (p *pending) gone(dir string) bool { return p.waiting && save.Taken(dir) }
 
-func (p *pending) old() bool { return time.Since(p.offered) > refreshAfter }
+func (p *pending) old() bool { return !within(refreshAfter, p.offered) }
+
+// within compares the times on the wall, as the plugin does. The other clock
+// stops while the Mac sleeps.
+func within(limit time.Duration, since time.Time) bool {
+	age := time.Now().Round(0).Sub(since.Round(0))
+	return age >= 0 && age <= limit
+}
 
 // readRex reads Rex's settings. It takes a moment, so only commands use it.
 func (m *model) readRex() save.State {

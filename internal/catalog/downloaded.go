@@ -93,6 +93,9 @@ func (d *Downloader) read() (stored, error) {
 	if err == nil {
 		return s, nil
 	}
+	if store.IsNewer(b, storedVersion) {
+		return stored{}, fmt.Errorf("the downloaded themes were %w", store.ErrNewer)
+	}
 	aside := d.file() + ".damaged"
 	if err := os.Rename(d.file(), aside); err != nil {
 		return stored{}, fmt.Errorf("the downloaded themes are damaged: %w", err)

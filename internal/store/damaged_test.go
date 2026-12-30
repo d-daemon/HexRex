@@ -3,6 +3,7 @@ package store
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -46,7 +47,7 @@ func TestDamagedFiles(t *testing.T) {
 		"half":            []byte(`{"version": 1, "favor`),
 		"random":          {0, 255, 3, 9, 200},
 		"huge":            append([]byte(`{"version":1}`), bytes.Repeat([]byte(" "), 16<<20)...),
-		"unknown version": []byte(`{"version": 2, "last_tab": "all"}`),
+		"unknown version": []byte(`{"version": -1, "last_tab": "all"}`),
 		"no version":      []byte(`{"last_tab": "all"}`),
 		"extra text":      []byte(`{"version": 1} {}`),
 	} {
@@ -187,5 +188,21 @@ func TestMissingAndUnreadable(t *testing.T) {
 	must(t, os.Mkdir(filepath.Join(dir, "state.json"), 0o700))
 	if _, err := Open(dir); err == nil {
 		t.Error("no error for a state.json that can't be read")
+	}
+}
+
+func TestNewerFileIsLeftAlone(t *testing.T) {
+	dir := t.TempDir()
+	b := []byte(`{"version": 2, "favorites": {"a": "new shape"}}`)
+	path := put(t, dir, b)
+	s := open(t, dir)
+	unlock, err := s.Lock()
+	must(t, err)
+	defer unlock()
+	if _, err := s.ToggleFavorite(sample("a")); !errors.Is(err, ErrNewer) || !s.Newer() || s.Damaged() != "" {
+		t.Errorf("%v, newer %v, damaged %q", err, s.Newer(), s.Damaged())
+	}
+	if now, _ := os.ReadFile(path); !bytes.Equal(now, b) {
+		t.Errorf("the file became %q", now)
 	}
 }

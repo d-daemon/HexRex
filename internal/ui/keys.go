@@ -64,6 +64,7 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		return m.toggleFavorite()
 	case "s":
 		if e, own := m.own(); own && e.Draft && m.isOwnTab() {
+			m.note = "This is a draft. Press Enter to open it, then s to save it."
 			return nil
 		}
 		if t, ok := m.selected(); ok {
@@ -94,6 +95,9 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 	case "x":
 		if e, ok := m.own(); ok {
+			if s, saved := m.deps.Mine.Saved(e.ID); saved && !m.isOwnTab() {
+				e = s // the other tabs show the saved version, not the draft
+			}
 			m.overlay = m.exportBox(e, nil)
 			return nil
 		}

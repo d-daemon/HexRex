@@ -32,7 +32,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return browse(stdout, stderr)
 	}
 	switch args[0] {
-	case "version":
+	case "help", "--help", "-h":
+		fmt.Fprint(stdout, usage)
+		return exitOK
+	case "version", "--version":
 		if len(args) > 1 {
 			fmt.Fprint(stderr, usage)
 			return exitUsage

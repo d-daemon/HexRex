@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"slices"
 
 	"github.com/d-daemon/hexrex/internal/rex"
@@ -28,9 +29,18 @@ func Setup(ctx context.Context, env Env, cli RexCLI, o Options) error {
 	if err != nil {
 		return err
 	}
+	gone := "" // a file that the block needs, if it was deleted or moved
+	if found.Block != nil {
+		gone = found.Block.missing(env)
+	}
 	switch {
+	case gone != "":
 	case found.Block != nil:
 		env.say("HexRex is already set up in %s, at line %d. Nothing was changed.", env.short(cfg.Path), found.Block.first)
+		uses := env.full(found.Block.programPath())
+		if in, err := FindInstall(env); err == nil && uses != "" && realFolder(uses) != realFolder(in.Program) {
+			env.say("Rex uses the copy at %s. To use this one instead, run uninstall and then setup from %s", env.short(uses), env.short(in.Program))
+		}
 		return nil
 	case found.Rexpkg > 0:
 		env.say("rexpkg already loads HexRex. Nothing was changed.")
@@ -60,9 +70,22 @@ func Setup(ctx context.Context, env Env, cli RexCLI, o Options) error {
 		}
 	}
 
-	lines, backup := blockLines(install), ""
+	lines, backup, question, added := blockLines(install), "", "Add these lines?", ourActions
+	data := addBlock(cfg.Data, lines)
 	if cfg.Exists {
 		backup = backupPath(env, cfg)
+	}
+	if b := found.Block; b != nil {
+		var ok bool
+		if lines, ok = b.moveTo(install); !ok {
+			return fmt.Errorf("the HexRex lines in %s need %s, which is gone, and they were edited by hand. Run hexrex uninstall, then hexrex setup", env.short(cfg.Path), env.short(gone))
+		}
+		data, question = b.replace(cfg.Data, lines), "Change these lines?"
+		if _, err := os.Stat(b.pluginPath()); err == nil {
+			added = 0 // Rex loads it already, and only the program is gone
+		}
+		env.say("The HexRex lines in %s need %s, which is gone. HexRex will change them to:", env.short(cfg.Path), env.short(gone))
+	} else if cfg.Exists {
 		env.say("HexRex will add these lines to the end of %s:", env.short(cfg.Path))
 	} else {
 		env.say("You have no Rex config yet. HexRex will create %s with these lines:", env.short(cfg.Path))
@@ -83,30 +106,32 @@ func Setup(ctx context.Context, env Env, cli RexCLI, o Options) error {
 		env.say("This was a dry run. Nothing was changed.")
 		return nil
 	}
-	if yes, err := env.confirm(o, "Add these lines?"); err != nil || !yes {
+	if yes, err := env.confirm(o, question); err != nil || !yes {
 		return err
 	}
 
-	check, err := edit(ctx, env, cli, cfg, addBlock(cfg.Data, lines), backup, func(c rex.Check) error {
+	check, err := edit(ctx, env, cli, cfg, data, backup, func(c rex.Check) error {
 		switch {
 		case !c.OK:
 			return problems("Rex didn't accept the change. If your config ends with a return statement, paste the lines above it by hand. Rex said:", c)
-		case c.Actions >= 0 && before.Actions >= 0 && c.Actions != before.Actions+ourActions:
-			return fmt.Errorf("Rex accepted the file, but HexRex didn't load: expected %d new actions, got %d", ourActions, c.Actions-before.Actions)
+		case c.Actions >= 0 && before.Actions >= 0 && c.Actions != before.Actions+added:
+			return fmt.Errorf("Rex accepted the file, but HexRex didn't load: expected %d new actions, got %d", added, c.Actions-before.Actions)
 		}
 		return nil
 	})
 	if err != nil {
 		return err
 	}
-	env.say("Added.")
+	if found.Block != nil {
+		env.say("Changed.")
+	} else {
+		env.say("Added.")
+	}
 	if check.Actions < 0 || before.Actions < 0 {
 		env.say("Rex accepted the file, but HexRex couldn't confirm that the plugin loads.")
 	}
 	saidBackup(env, cfg, backup)
-	if err := reload(ctx, env, cli, true); err != nil {
-		return err
-	}
+	reload(ctx, env, cli, true)
 	env.say("Open the command palette in Rex and choose HexRex: Browse Themes.")
 	return nil
 }
@@ -121,14 +146,17 @@ func saidBackup(env Env, cfg Config, backup string) {
 	}
 }
 
-func reload(ctx context.Context, env Env, cli RexCLI, want bool) error {
+// The config is changed by now, so a failure here is only worth a notice. Rex
+// may not even be running.
+func reload(ctx context.Context, env Env, cli RexCLI, want bool) {
 	if err := cli.ConfigReload(ctx); err != nil {
-		return fmt.Errorf("the config is changed, but Rex didn't reload it. Run this in Rex: rex config reload\n  %w", err)
+		env.say("Rex didn't reload its config: %v", err)
+		env.say("If Rex is open, run this in it: rex config reload")
+		return
 	}
 	names, err := cli.Actions(ctx)
 	if err == nil && slices.Contains(names, "hexrex") != want {
 		env.say("Rex reloaded, but the change isn't there. Its server may use another config file.")
 		env.say("Check REX_CONFIG in the environment of the Rex server.")
 	}
-	return nil
 }

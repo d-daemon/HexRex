@@ -18,7 +18,7 @@ import (
 const (
 	recoveryVersion  = 1
 	maxRecoverySize  = 1 << 20
-	maxRecoveryPanes = 256
+	maxRecoveryPanes = 4096 // leftovers can add up
 	recoverDefault   = 2 * time.Second
 )
 
@@ -42,6 +42,32 @@ func writeRecovery(path string, panes []target) error {
 	return store.WriteFileAtomic(path, append(b, '\n'))
 }
 
+var errDamaged = errors.New("damaged")
+
+// readRecovery returns no panes if there's no file.
+func readRecovery(path string) ([]target, error) {
+	f, err := os.Open(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	b, err := io.ReadAll(io.LimitReader(f, maxRecoverySize+1))
+	f.Close()
+	if err != nil {
+		return nil, err
+	}
+	var r recovery
+	if len(b) > maxRecoverySize || json.Unmarshal(b, &r) != nil || len(r.Panes) > maxRecoveryPanes {
+		return nil, errDamaged
+	}
+	if r.Version != recoveryVersion {
+		return nil, fmt.Errorf("%s is from another version of HexRex", path)
+	}
+	return r.Panes, nil
+}
+
 // Recover resets the panes that a killed HexRex left in preview colors. The
 // caller must hold the store lock, so that it can't reset panes another
 // HexRex is previewing. Without a deadline in ctx, it takes at most 2 seconds.
@@ -54,32 +80,20 @@ func Recover(ctx context.Context, recoveryPath string) error {
 		ctx, cancel = context.WithTimeout(ctx, recoverDefault)
 		defer cancel()
 	}
-	f, err := os.Open(recoveryPath)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-	b, err := io.ReadAll(io.LimitReader(f, maxRecoverySize+1))
-	f.Close()
-	if err != nil {
-		return err
-	}
-	var r recovery
-	if len(b) > maxRecoverySize || json.Unmarshal(b, &r) != nil || len(r.Panes) > maxRecoveryPanes {
+	panes, err := readRecovery(recoveryPath)
+	if errors.Is(err, errDamaged) {
 		aside := recoveryPath + ".damaged"
 		if err := os.Rename(recoveryPath, aside); err != nil {
 			return err
 		}
 		return fmt.Errorf("the recovery file was damaged. It's now at %s", aside)
 	}
-	if r.Version != recoveryVersion {
-		return fmt.Errorf("%s is from another version of HexRex", recoveryPath)
+	if err != nil || len(panes) == 0 {
+		return err
 	}
-	failed := make([]bool, len(r.Panes))
+	failed := make([]bool, len(panes))
 	var wg sync.WaitGroup
-	for i, t := range r.Panes {
+	for i, t := range panes {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -94,7 +108,7 @@ func Recover(ctx context.Context, recoveryPath string) error {
 	}
 	wg.Wait()
 	var left []target
-	for i, t := range r.Panes {
+	for i, t := range panes {
 		if failed[i] {
 			left = append(left, t)
 		}

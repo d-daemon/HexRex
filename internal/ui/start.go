@@ -40,6 +40,10 @@ func (m *model) editorFor(t theme.Theme) (overlay, tea.Cmd) {
 	if e, ok := m.deps.Mine.Get(t.ID); ok {
 		return m.openEntry(e)
 	}
+	return m.copyOf(t)
+}
+
+func (m *model) copyOf(t theme.Theme) (overlay, tea.Cmd) {
 	name := []rune(theme.CleanText(t.Name))
 	e := mine.Entry{ID: mine.NewID(), Name: m.freeName(string(name[:min(len(name), maxName-5)])+" copy", ""), BasedOn: t.Name, Palette: builder.FromTheme(t)}
 	if len(t.Extra) > 0 {
@@ -225,7 +229,7 @@ func (p *themePicker) pick() (overlay, tea.Cmd) {
 	if len(p.themes) == 0 {
 		return p, nil
 	}
-	return p.m.editorFor(p.themes[p.cur])
+	return p.m.copyOf(p.themes[p.cur]) // even of your own: this starts a new theme
 }
 
 func (p *themePicker) Update(msg tea.Msg) (overlay, tea.Cmd) {

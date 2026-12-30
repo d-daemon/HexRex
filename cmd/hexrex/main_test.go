@@ -53,3 +53,11 @@ func TestWrongFlags(t *testing.T) {
 		}
 	}
 }
+
+func TestHelpAndVersionFlags(t *testing.T) {
+	for _, arg := range []string{"help", "--help", "-h", "--version"} {
+		if code, out, errOut := runCmd(arg); code != 0 || out == "" || errOut != "" {
+			t.Errorf("%s: %d, %q, %q", arg, code, out, errOut)
+		}
+	}
+}

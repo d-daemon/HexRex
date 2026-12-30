@@ -305,3 +305,56 @@ func TestDraftSurvivesAKill(t *testing.T) {
 		t.Error("the pane wasn't reset")
 	}
 }
+
+// The plugin may use another folder than a shell would.
+func TestRestoreLooksInEveryFolder(t *testing.T) {
+	other, s := paneAndRex(t)
+	home := filepath.Dir(s.state)
+	usual := filepath.Join(home, ".local", "state", "hexrex")
+	x := startOn(t, s.command())
+	x.waitFor("Catppuccin Mocha")
+	x.master.WriteString("j")
+	other.waitFor("\x1b]4;255;")
+	time.Sleep(50 * time.Millisecond)
+	x.cmd.Process.Kill()
+	x.exit()
+	os.MkdirAll(filepath.Dir(usual), 0o700)
+	if err := os.Rename(s.state, usual); err != nil {
+		t.Fatal(err)
+	}
+	for i, e := range s.env {
+		if strings.HasPrefix(e, "HEXREX_STATE_DIR=") {
+			s.env[i] = "XDG_STATE_HOME=" + filepath.Join(home, "xdg")
+		}
+	}
+	y := startOn(t, s.command("restore"))
+	if code := y.exit(); code != 0 {
+		t.Errorf("exit code %d, %q", code, y.output())
+	}
+	other.waitFor(resetCodes)
+	y.waitFor("back to your Rex theme")
+	z := startOn(t, s.command("restore"))
+	z.exit()
+	z.waitFor(usual)
+	if strings.Contains(z.output(), "back to your Rex theme") {
+		t.Error("it claims to have restored something")
+	}
+}
+
+func TestFilesOfANewerVersion(t *testing.T) {
+	s := newSandbox(t, "exit 1\n")
+	file := filepath.Join(s.state, "state.json")
+	os.MkdirAll(s.state, 0o700)
+	os.WriteFile(file, []byte(`{"version":2}`), 0o600)
+	x := startOn(t, s.command())
+	x.waitFor("A newer HexRex saved your favorites")
+	x.master.WriteString("\x1b[C") // another list, which HexRex would remember
+	x.waitFor("Catppuccin Latte")
+	x.master.WriteString("\x1b")
+	if code := x.exit(); code != 0 {
+		t.Errorf("exit code %d", code)
+	}
+	if b, _ := os.ReadFile(file); string(b) != `{"version":2}` {
+		t.Errorf("the file is now %s", b)
+	}
+}

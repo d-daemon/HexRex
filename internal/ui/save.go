@@ -211,9 +211,25 @@ func (s *saveMenu) withdraw() (taken bool) {
 	return s.takeBack(s.dir())
 }
 
+// resized withdraws the offer while the pane is too small to show it.
+func (s *saveMenu) resized() tea.Cmd {
+	switch small := s.m.layout().kind == tooSmall; {
+	case s.stage != saveMenuOpen && s.stage != saveNextStep:
+		return nil
+	case small && s.withdraw():
+		return s.taken()
+	case !small && !s.ready:
+		return s.settle()
+	}
+	return nil
+}
+
 func (s *saveMenu) offer() tea.Cmd {
 	if s.withdraw() {
 		return s.taken()
+	}
+	if s.m.layout().kind == tooSmall {
+		return nil
 	}
 	s.ready = true
 	step := s.step

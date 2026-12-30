@@ -7,6 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/d-daemon/hexrex/internal/rex"
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
@@ -214,7 +215,7 @@ func hexValues(t theme.Theme, from, to int) string {
 
 func (m *model) status(w int) string {
 	if m.note != "" {
-		return fit(" "+theme.CleanText(m.note), w)
+		return fit(" "+rex.CleanLine(strings.ReplaceAll(m.note, "\n", " ")), w)
 	}
 	hints := []string{"↑↓ browse", "Enter use", "Esc leave", "←→ lists", "/ search", "s light/dark", "f favorite", "c compare", "? help"}
 	keep := 2
@@ -224,7 +225,7 @@ func (m *model) status(w int) string {
 		if o, ok := m.overlay.(hinted); ok {
 			hints = append(hints, o.hints()...)
 		}
-	case m.isOwnTab():
+	case m.isOwnTab() && !m.typing:
 		hints = []string{"↑↓ browse", "Enter use", "Esc leave", "←→ lists", "e edit", "R rename", "x export", "d delete", "? help"}
 		if m.query != "" {
 			hints[2] = "Esc clear"

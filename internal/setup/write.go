@@ -42,7 +42,7 @@ func backups(cfg Config) []string {
 	return out
 }
 
-func makeBackup(path string, cfg Config) error {
+func makeBackup(path string, cfg Config) (err error) {
 	if err := atStep("backup"); err != nil {
 		return err
 	}
@@ -50,8 +50,13 @@ func makeBackup(path string, cfg Config) error {
 	if err != nil {
 		return err
 	}
+	defer func() {
+		if err != nil {
+			os.Remove(path) // half a backup would look like a real one
+		}
+	}()
 	_, err = f.Write(cfg.Data)
-	err = errors.Join(err, f.Chmod(cfg.Mode), f.Sync(), f.Close())
+	err = errors.Join(err, f.Chmod(cfg.Mode), f.Sync(), f.Close(), atStep("backup written"))
 	if err != nil {
 		return err
 	}

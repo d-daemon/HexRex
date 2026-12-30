@@ -54,15 +54,13 @@ func InUse(dir string) bool {
 func (s *Store) reload() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	st, broken, err := load(s.file())
-	if err != nil {
+	if err := s.read(); err != nil {
 		return err
 	}
-	s.st, s.broken = st, broken
-	if !broken {
+	if !s.broken {
 		return nil
 	}
-	if len(st.favorites)+len(st.recents) > 0 || st.lastTab != "" {
+	if st := s.st; len(st.favorites)+len(st.recents) > 0 || st.lastTab != "" {
 		return s.write(st) // moves the damaged file, then saves what's good
 	}
 	return s.moveDamaged()

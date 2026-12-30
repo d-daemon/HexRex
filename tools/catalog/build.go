@@ -301,7 +301,7 @@ func renderThemes(f catalog.File) []byte {
 	var b bytes.Buffer
 	fmt.Fprintf(&b, `# Theme credits
 
-HexRex includes %d color themes. Each belongs to its author and keeps its own license. The colors came through [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) (%s), in Ghostty format. License texts are in `+"`data/licenses`"+`, and in `+"`licenses/themes`"+` in a release.
+HexRex includes %d color themes. Each belongs to its author and keeps its own license. The colors came through [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) (%s), in Ghostty format. License texts and copyright notices are in `+"`data/licenses`"+`, and in `+"`licenses/themes`"+` in a release.
 
 Where no person is recorded, the credit names the project the theme comes from.
 

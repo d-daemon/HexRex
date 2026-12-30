@@ -83,3 +83,24 @@ func TestCheckPins(t *testing.T) {
 		t.Errorf("HexRex's own workflows: %s", out)
 	}
 }
+
+func TestFormula(t *testing.T) {
+	sums := filepath.Join(t.TempDir(), "checksums.txt")
+	text := strings.Repeat("a", 64) + "  hexrex_darwin_arm64.tar.gz\n" + strings.Repeat("b", 64) + "  hexrex_darwin_amd64.tar.gz\n"
+	if err := os.WriteFile(sums, []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// Homebrew can't read a suffix from the address. It would take the 64 in arm64 for the version.
+	for version, line := range map[string]bool{"0.1.0": false, "0.1.0-beta.1": true} {
+		out, err := script(t, ".", "formula.sh", version, sums)
+		if err != nil || strings.Contains(out, "@VERSION@") || strings.Count(out, "/v"+version+"/hexrex_darwin_") != 2 {
+			t.Errorf("%s: %v\n%s", version, err, out)
+		}
+		if strings.Contains(out, "\n  version \""+version+"\"\n") != line {
+			t.Errorf("%s: version line should be there: %v\n%s", version, line, out)
+		}
+	}
+	if out, err := script(t, ".", "formula.sh", "0.1", sums); err == nil {
+		t.Errorf("accepted 0.1: %s", out)
+	}
+}

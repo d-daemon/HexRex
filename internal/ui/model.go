@@ -109,9 +109,13 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 	case tea.WindowSizeMsg:
 		m.winW, m.winH = msg.Width, msg.Height
 		m.scroll()
+		if s, ok := m.overlay.(*saveMenu); ok {
+			return s.resized()
+		}
 		return nil
 	case closeOverlayMsg:
 		m.overlay, m.note = nil, msg.Note
+		m.quick.readAt = time.Time{} // the save menu may have changed Rex's settings
 		if msg.Original {
 			m.showing, m.compare, m.pending = false, false, false
 		}
@@ -143,6 +147,9 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 	case favoriteMsg:
 		if msg.err != nil {
 			m.note = "Couldn't save the favorite: " + msg.err.Error()
+			return nil
+		}
+		if m.overlay != nil { // it may preview something else, and closing it reloads the list
 			return nil
 		}
 		m.reload()
@@ -177,6 +184,16 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 		}
 	}
 	if m.overlay != nil {
+		if m.layout().kind == tooSmall { // it isn't on the screen, so only Esc may do something
+			switch msg := msg.(type) {
+			case tea.MouseMsg, tea.PasteMsg:
+				return nil
+			case tea.KeyPressMsg:
+				if msg.String() != "esc" {
+					return nil
+				}
+			}
+		}
 		var cmd tea.Cmd
 		m.overlay, cmd = m.overlay.Update(msg)
 		return cmd

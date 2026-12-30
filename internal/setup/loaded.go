@@ -21,6 +21,7 @@ func (l Loaded) inConfig() bool { return l.Block != nil || l.Rexpkg > 0 || l.Lin
 
 var (
 	requiresRexpkg = regexp.MustCompile(`\brequire\s*\(?\s*["']rexpkg["']`)
+	loadsUs        = regexp.MustCompile(`\b(?:require|dofile|loadfile|load_plugin)\b.*hexrex|hexrex\.lua|\bhexrex\.setup\b`)
 	rexpkgLoadsUs  = regexp.MustCompile(`\bload_plugin\s*\(\s*"hexrex"`)
 )
 
@@ -46,7 +47,7 @@ func findLoaded(ctx context.Context, cfg Config, cli RexCLI) (Loaded, error) {
 		if viaRexpkg && l.Rexpkg == 0 && requiresRexpkg.MatchString(line) {
 			l.Rexpkg = i + 1
 		}
-		if l.Line == 0 && strings.Contains(line, "hexrex") {
+		if l.Line == 0 && loadsUs.MatchString(line) {
 			l.Line = i + 1
 		}
 	}

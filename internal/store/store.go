@@ -37,6 +37,7 @@ type Store struct {
 	mu      sync.Mutex
 	st      state
 	broken  bool
+	newer   bool
 	movedTo string
 }
 
@@ -58,10 +59,20 @@ func Open(dir string) (*Store, error) {
 		return nil, err
 	}
 	s := &Store{dir: dir}
-	if s.st, s.broken, err = load(s.file()); err != nil {
+	if err := s.read(); err != nil {
 		return nil, err
 	}
 	return s, nil
+}
+
+func (s *Store) read() error {
+	st, broken, err := load(s.file())
+	newer := errors.Is(err, ErrNewer)
+	if err != nil && !newer {
+		return err
+	}
+	s.st, s.broken, s.newer = st, broken, newer
+	return nil
 }
 
 func DirFor(getenv func(string) string, home string) (string, error) {
@@ -88,6 +99,14 @@ func (s *Store) Damaged() string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.movedTo
+}
+
+// Newer reports that a later HexRex wrote the file. Then the store is empty,
+// and refuses changes.
+func (s *Store) Newer() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.newer
 }
 
 func (s *Store) Favorites() []theme.Theme {
@@ -152,6 +171,9 @@ func (s *Store) SetLastTab(tab string) error {
 
 // The caller holds mu.
 func (s *Store) write(next state) error {
+	if s.newer {
+		return fmt.Errorf("%s was %w", s.file(), ErrNewer)
+	}
 	if err := os.MkdirAll(s.dir, 0o700); err != nil {
 		return err
 	}
