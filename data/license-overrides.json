@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "overrides": [
+    {
+      "theme": "Ember",
+      "license": "MIT",
+      "author": "Mark Badolato",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/pull/768",
+      "checked": "2026-12-30",
+      "colors_compared": true
+    },
+    {
+      "theme": "Dracula",
+      "license": "MIT",
+      "author": "Dracula Theme",
+      "source": "https://github.com/dracula/ghostty",
+      "checked": "2026-12-30",
+      "colors_compared": true,
+      "note": "21 of 22 colors match dracula/ghostty at b0e6459023. Selection text is #ffffff here and #f8f8f2 there."
+    },
+    {
+      "theme": "Night Owl",
+      "license": "MIT",
+      "author": "Sarah Drasner",
+      "source": "https://github.com/sdras/night-owl-vscode-theme",
+      "checked": "2026-12-30",
+      "colors_compared": true,
+      "note": "19 of 22 colors match the VS Code theme at 76743e3b79, including all 16 ANSI colors, background, text and cursor. Cursor text and selection colors differ."
+    },
+    {
+      "theme": "Ayu",
+      "license": "MIT",
+      "author": "Ike Kurghinyan",
+      "source": "https://github.com/ayu-theme/vscode-ayu",
+      "checked": "2026-12-30",
+      "colors_compared": true,
+      "note": "20 of 22 colors match ayu-dark.json at 29e8a12959. The selection background is the same color without its transparency; the source sets no selection text. The owner approved it."
+    },
+    {
+      "theme": "Ayu Light",
+      "license": "MIT",
+      "author": "Ike Kurghinyan",
+      "source": "https://github.com/ayu-theme/vscode-ayu",
+      "checked": "2026-12-30",
+      "colors_compared": true,
+      "note": "19 of 22 colors match ayu-light.json at 29e8a12959. Color 7 is #bababa here and #c7c7c7 there. The selection background is the same color without its transparency; the source sets no selection text. The owner approved it."
+    }
+  ]
+}

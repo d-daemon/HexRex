@@ -1,0 +1,141 @@
+# HexRex
+
+Browse, preview and save color themes for the [Rex](https://www.superlogical.com/rex) terminal.
+
+Move through the list and every terminal pane in the tab changes color as you go. Press Enter to keep a theme, or Esc to get your own colors back.
+
+- 693 themes built in, a third of the popular ones light. Another 618 are one download away.
+- Save a theme for dark mode, for light mode, or a matching pair for both.
+- Search, favorites and recent themes, and one key to compare with your own colors.
+- Make your own theme. Pick a few colors, go color by color, or start from a theme you like. HexRex suggests the rest.
+
+## What you need
+
+A Mac, and Rex 1.0.1 or newer.
+
+## Install
+
+**With Homebrew**
+
+```sh
+brew install d-daemon/tap/hexrex
+hexrex setup
+```
+
+`hexrex setup` shows the lines it wants to add to your Rex config, asks first, and makes a backup.
+
+- Update: `brew upgrade hexrex`
+- Remove: `hexrex uninstall`, then `brew uninstall hexrex`
+
+**By hand**
+
+1. Download the archive for your Mac from [Releases](https://github.com/d-daemon/hexrex/releases): `arm64` for Apple silicon, `amd64` for Intel.
+2. Unpack it into a folder that will stay where it is, such as `~/Apps/hexrex`.
+3. Run `~/Apps/hexrex/hexrex setup`.
+
+To update, replace the folder's contents. To remove HexRex, run `hexrex uninstall` from that folder, then delete the folder. Add `--purge` to delete your favorites, downloaded themes and the themes you made too.
+
+`hexrex setup --dry-run` and `hexrex uninstall --dry-run` show what would change, and change nothing. If something seems wrong, run `hexrex doctor`.
+
+## Use
+
+Open Rex's command palette and choose **HexRex: Browse Themes**.
+
+| Key | Does |
+|---|---|
+| `↑` `↓` or `j` `k` | move through the themes |
+| `Tab` | next list: popular, all, light, dark, favorites, recent, mine |
+| `/` | search |
+| `Enter` | use this theme |
+| `f` | add to favorites, or remove |
+| `p` | use as a light and dark pair |
+| `c` | compare with your original colors |
+| `n` | make a new theme |
+| `e` | make your own version of this theme, or edit it if it's yours |
+| `x` | delete a downloaded theme |
+| `?` | help |
+| `Esc` | back, or close and restore your colors |
+
+If HexRex is ever killed and leaves its colors behind, open it again or run `hexrex restore`.
+
+## Make a theme
+
+*From version 0.2.*
+
+Press `n` and choose how to start. Every change shows in your panes right away.
+
+| Key | Does |
+|---|---|
+| `Tab` | next part: colors, sliders, suggestions, warnings |
+| `←` `→` on a slider | adjust. Hold `Shift` for bigger steps |
+| `[` `]`, `-` `=`, `,` `.` | lightness, strength and hue, from anywhere |
+| `#` | type a color, such as `#7aa2f7` |
+| `1` to `8` | use a suggestion |
+| `l` | mark a color as yours, or give it back |
+| `a`, `r` | turn auto-fill on or off, or refill the other colors once |
+| `u`, `U` | undo, redo |
+| `c` | compare with how it was |
+| `f`, `F`, `m` | fix this warning, fix all, keep mine |
+| `s`, `x` | save, export as a theme file |
+
+- Colors you pick are marked `*`. HexRex never changes them without asking.
+- Unfinished work is kept as a draft. Find it in the Mine tab, where you can also edit (`e`), rename (`R`), export (`x`) and delete (`d`) your themes.
+- HexRex keeps your themes in `~/.local/state/hexrex/mine`.
+- The warnings about contrast and color blindness are a guide. They can't promise that a theme works for everyone.
+- Saving a changed theme again adds a second copy to Rex, because Rex has no way to replace one.
+- Your themes use the standard colors 16 to 255.
+
+## Options
+
+HexRex binds no key unless you ask. To set one, add `key` to the block that `hexrex setup` put in your Rex config, then run `rex config reload`:
+
+```lua
+if ok then pcall(hexrex.setup, { bin = "/path/to/hexrex", key = "cmd+shift+t" }) end
+```
+
+| Option | Default | |
+|---|---|---|
+| `key` | none | opens HexRex |
+| `bin` | filled in by `hexrex setup` | full path to the `hexrex` program |
+| `state_dir` | `~/.local/state/hexrex` | where favorites, downloads and your own themes are kept |
+
+## What it reads, runs and downloads
+
+Rex plugins aren't sandboxed, so here is everything HexRex touches.
+
+- **Reads** the list of panes in the current tab, and Rex's saved theme settings. `setup`, `uninstall` and `doctor` also read your Rex config.
+- **Writes** color codes to the terminals in the current tab during a preview, and its own files in `~/.local/state/hexrex`. Exporting a theme writes one file where you choose. `setup` and `uninstall` change your Rex config, after showing you the change and making a backup.
+- **Asks Rex** to import a theme and to change your light or dark theme, only when you save.
+- **Runs** `rex`, `/bin/ps` and `/usr/bin/defaults`. The plugin's short notices use `/bin/sh` and `/bin/sleep`.
+- **Downloads** nothing unless you say yes to the extra themes. That fetches one file from GitHub and checks it against a known checksum. There is no tracking and no update check.
+
+## Known limits
+
+- macOS and local sessions only.
+- Rex has no command for deleting a theme. Themes you save stay until you delete them in Rex's Settings.
+- A program that set its own terminal colors before a preview may lose them.
+- Someone viewing the same session on another device probably sees the preview too. This hasn't been tested.
+- A pane that is paused or closing may be skipped, and a pane opened during a preview may keep its colors.
+- Rex's saved theme settings aren't documented, so a Rex update could turn off some features.
+- Most of the downloadable themes have no confirmed license. HexRex marks them.
+
+## Other tools
+
+Rex's own theme picker, in its command palette, already previews its built-in themes live. If those are all you need, you don't need HexRex.
+
+## Development
+
+You need Go 1.27.
+
+```sh
+make check   # formatting, tests, and the theme catalog
+make build   # dist/hexrex
+```
+
+Tests use a stand-in for Rex and temporary folders. They never touch your real Rex.
+
+## Credits
+
+The themes come from [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes), collected by Mark Badolato and many contributors. [THEMES.md](THEMES.md) lists the author, license and source of each built-in theme. If one is yours and you'd like the credit changed or the theme removed, please open an issue.
+
+HexRex is [MIT licensed](LICENSE). It is an independent project, not made or endorsed by Superlogical, the makers of Rex.

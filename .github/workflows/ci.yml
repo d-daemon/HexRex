@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # release.yml runs the same checks on a tag
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check the formatting
+        run: |
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then echo "$files"; exit 1; fi
+      - run: go vet ./...
+      - run: go mod verify
+      # Runners don't have Rex, so the tests that need it skip themselves here.
+      # Run "make check" on a Mac with Rex before a release to cover them.
+      - run: go test -race ./...
+      - name: List the tests that were skipped
+        run: go test -v ./tests ./internal/catalog | grep -A2 -e '--- SKIP' || true
+
+  catalog:
+    name: Theme catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Rebuild the catalog from the pinned files
+        run: |
+          go run ./tools/catalog fetch
+          go run ./tools/catalog build
+          go run ./tools/catalog check
+      - name: Check that nothing changed
+        run: git diff --exit-code
+
+  workflows:
+    name: Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/release/check-pins.sh
+      - name: Check the workflows
+        uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
+
+  package:
+    name: Release files
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: tools/release/build.sh 0.0.0-ci "$RUNNER_TEMP/release"
+      - run: ls -l "$RUNNER_TEMP/release"

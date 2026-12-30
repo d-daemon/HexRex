@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "last_tab": "popular",
+  "favorites": [
+    {
+      "id": "golden",
+      "name": "Example golden",
+      "light": true,
+      "background": "#010203",
+      "foreground": "#040000",
+      "cursor": "#000500",
+      "cursor_text": "#000006",
+      "selection_bg": "#070000",
+      "selection_fg": "#000800",
+      "ansi": [
+        "#0064ff",
+        "#0164ff",
+        "#0264ff",
+        "#0364ff",
+        "#0464ff",
+        "#0564ff",
+        "#0664ff",
+        "#0764ff",
+        "#0864ff",
+        "#0964ff",
+        "#0a64ff",
+        "#0b64ff",
+        "#0c64ff",
+        "#0d64ff",
+        "#0e64ff",
+        "#0f64ff"
+      ],
+      "extra": {
+        "16": "#090000",
+        "255": "#0000fa"
+      },
+      "license": "MIT",
+      "author": "Example Author",
+      "source_url": "https://example.com",
+      "pair_id": "pair",
+      "rank": 3,
+      "origin": "builtin"
+    }
+  ],
+  "recents": [
+    {
+      "id": "golden",
+      "name": "Example golden",
+      "light": true,
+      "background": "#010203",
+      "foreground": "#040000",
+      "cursor": "#000500",
+      "cursor_text": "#000006",
+      "selection_bg": "#070000",
+      "selection_fg": "#000800",
+      "ansi": [
+        "#0064ff",
+        "#0164ff",
+        "#0264ff",
+        "#0364ff",
+        "#0464ff",
+        "#0564ff",
+        "#0664ff",
+        "#0764ff",
+        "#0864ff",
+        "#0964ff",
+        "#0a64ff",
+        "#0b64ff",
+        "#0c64ff",
+        "#0d64ff",
+        "#0e64ff",
+        "#0f64ff"
+      ],
+      "extra": {
+        "16": "#090000",
+        "255": "#0000fa"
+      },
+      "license": "MIT",
+      "author": "Example Author",
+      "source_url": "https://example.com",
+      "pair_id": "pair",
+      "rank": 3,
+      "origin": "builtin"
+    }
+  ]
+}

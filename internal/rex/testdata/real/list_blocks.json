@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "block_id": "block:0001",
+   "label": "label:0001",
+   "creator_name": "com.superlogical.terminal",
+   "flavor": "com.superlogical.terminal.shell",
+   "host_id": "host:0001",
+   "placement": "placed",
+   "window_id": "window:0001",
+   "owner": "owner:0001"
+  },
+  {
+   "block_id": "block:0002",
+   "label": "label:0001",
+   "creator_name": "com.superlogical.terminal",
+   "flavor": "com.superlogical.terminal.shell",
+   "host_id": "host:0001",
+   "placement": "placed",
+   "window_id": "window:0002",
+   "owner": "owner:0001"
+  },
+  {
+   "block_id": "block:0003",
+   "label": "label:0001",
+   "creator_name": "com.superlogical.terminal",
+   "flavor": "com.superlogical.terminal.shell",
+   "host_id": "host:0001",
+   "placement": "placed",
+   "window_id": "window:0003",
+   "owner": "owner:0001"
+  },
+  {
+   "block_id": "block:0004",
+   "label": "label:0001",
+   "creator_name": "com.superlogical.terminal",
+   "flavor": "com.superlogical.terminal.shell",
+   "host_id": "host:0001",
+   "placement": "placed",
+   "window_id": "window:0002",
+   "owner": "owner:0001"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+ \x1b[1mFix all\x1b[m                                                                        
+                                                                                
+ Colors you picked:                                                             
+ red            #402020 #a27a79                                                 
+                                                                                
+> \x1b[7mChange all (y)                                                               \x1b[m 
+  Cancel (n)                                                                    
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ Esc back  ↑↓ choose  Enter select                                              

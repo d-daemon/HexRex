@@ -1,0 +1,24 @@
+\x1b[7m Popular 4 \x1b[m  All 12   Light 4   Dark 8   Favorites 0   Recent 0                 
+ / search                                                                       
+  Aurora Night                                                                  
+\x1b[7m> Aurora Day                                                                  ☼ \x1b[m
+  Birch                                                                       ☼ 
+  Cinder                                                                        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+────────────────────────────────────────────────────────────────────────────────
+ \x1b[1mAurora Day\x1b[m                                                              light  
+ Background #fafafa  Text #101010                                               
+ #280578 #280a78 #280f78 #281478 #281978 #281e78                                
+ Pair: Aurora Night                                                             
+ MIT, Author of Aurora Day                                                      
+ ↑↓ browse  Enter use  Esc cancel  f favorite  c compare  ? help                

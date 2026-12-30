@@ -1,0 +1,24 @@
+\x1b[7m Popular 4 \x1b[m  All 12   Light 4   Dark 8   Favorites 0   Recent 0                 
+ / search                                                       Original colors 
+  Aurora Night                                                                  
+\x1b[7m> Aurora Day                                                                  ☼ \x1b[m
+  Birch                                                                       ☼ 
+  Cinder                                                                        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+────────────────────────────────────────────────────────────────────────────────
+ \x1b[1mAurora Day\x1b[m                                                              light  
+ \x1b[48;2;40;0;120m  \x1b[48;2;40;5;120m  \x1b[48;2;40;10;120m  \x1b[48;2;40;15;120m  \x1b[48;2;40;20;120m  \x1b[48;2;40;25;120m  \x1b[48;2;40;30;120m  \x1b[48;2;40;35;120m  \x1b[48;2;40;40;120m  \x1b[48;2;40;45;120m  \x1b[48;2;40;50;120m  \x1b[48;2;40;55;120m  \x1b[48;2;40;60;120m  \x1b[48;2;40;65;120m  \x1b[48;2;40;70;120m  \x1b[48;2;40;75;120m  \x1b[m                                               
+ text \x1b[31mred\x1b[m \x1b[32mgreen\x1b[m \x1b[33myellow\x1b[m \x1b[34mblue\x1b[m \x1b[35mmagenta\x1b[m \x1b[36mcyan\x1b[m                                        
+ Pair: Aurora Night                                                             
+ MIT, Author of Aurora Day                                                      
+ ↑↓ browse  Enter use  Esc cancel  f favorite  c compare  ? help                

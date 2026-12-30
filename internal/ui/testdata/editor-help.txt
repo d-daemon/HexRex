@@ -1,0 +1,12 @@
+ \x1b[1mKeys\x1b[m                                             
+                                                  
+ Tab next part       ↑↓ move   ←→ adjust          
+ [ ] lightness       - = strength    , . hue      
+ Shift               bigger steps                 
+ #  type a color     1-8 use a suggestion         
+ l  yours or not     a  auto-fill on or off       
+ r  refill others    c  compare with before       
+ u  undo             U  redo                      
+ f  fix this         F  fix all    m  keep mine   
+ s  save             x  export                    
+ Esc back                                         

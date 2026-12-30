@@ -1,0 +1,2 @@
+HexRex needs at least 50 by 12. This pane is 49
+by 12.

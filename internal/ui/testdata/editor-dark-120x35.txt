@@ -1,0 +1,35 @@
+ \x1b[1mMy Theme\x1b[m                                                                                            dark, auto-fill on 
+  * background     #1a1b26 \x1b[48;2;26;27;38m  \x1b[m   │ \x1b[1mred\x1b[m #402020                                                                 yours *   
+    text           #d5d6e5 \x1b[48;2;213;214;229m  \x1b[m   │ > \x1b[34;7mLightness\x1b[m -------------------|-----------------------------------------------  29%  
+> * red            #402020 \x1b[48;2;64;32;32m  \x1b[m   │   Strength  ----------|--------------------------------------------------------  15%  
+    green          #61d580 \x1b[48;2;97;213;128m  \x1b[m   │   Hue       ----|--------------------------------------------------------------  21°  
+    yellow         #e7c532 \x1b[48;2;231;197;50m  \x1b[m   │                                                                                       
+  * blue           #7aa2f7 \x1b[48;2;122;162;247m  \x1b[m   │ Suggestions                                                                           
+    magenta        #cf86e5 \x1b[48;2;207;134;229m  \x1b[m   │ 1 \x1b[48;2;252;91;113m  \x1b[m suggested                                                                        
+    cyan           #3ecdda \x1b[48;2;62;205;218m  \x1b[m   │ 2 \x1b[48;2;234;113;109m  \x1b[m typical                                                                          
+    bright black   #828391 \x1b[48;2;130;131;145m  \x1b[m   │ 3 \x1b[48;2;227;116;126m  \x1b[m softer                                                                           
+    bright red     #ff818c \x1b[48;2;255;129;140m  \x1b[m   │ 4 \x1b[48;2;248;91;141m  \x1b[m hue −12°                                                                         
+    bright green   #76e993 \x1b[48;2;118;233;147m  \x1b[m   │ 5 \x1b[48;2;253;95;82m  \x1b[m hue +12°                                                                         
+    bright yellow  #fbd94c \x1b[48;2;251;217;76m  \x1b[m   │ 6 \x1b[48;2;200;128;160m  \x1b[m like Aurora Night                                                                
+    bright blue    #93b6ff \x1b[48;2;147;182;255m  \x1b[m   │                                                                                       
+    bright magenta #e299f9 \x1b[48;2;226;153;249m  \x1b[m   │                                                                                       
+    bright cyan    #57e0ed \x1b[48;2;87;224;237m  \x1b[m   │                                                                                       
+    black          #1a1b26 \x1b[48;2;26;27;38m  \x1b[m   │                                                                                       
+    white          #bbbccb \x1b[48;2;187;188;203m  \x1b[m   │                                                                                       
+    bright white   #d5d6e5 \x1b[48;2;213;214;229m  \x1b[m   │                                                                                       
+    cursor         #7aa2f7 \x1b[48;2;122;162;247m  \x1b[m   │                                                                                       
+    cursor text    #1a1b26 \x1b[48;2;26;27;38m  \x1b[m   │                                                                                       
+    selection      #2f394f \x1b[48;2;47;57;79m  \x1b[m   │                                                                                       
+    selected text  #d5d6e5 \x1b[48;2;213;214;229m  \x1b[m   │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+── 1 to check ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+> ! red: hard to read, 1.1 of 4.5                                                                              \x1b[48;2;64;32;32m  \x1b[m to \x1b[48;2;162;122;121m  \x1b[m 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ Esc back  Tab next part  # type  l keep  u undo  s save  f fix  ? help                                                 

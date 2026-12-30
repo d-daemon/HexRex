@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "release": "release-20261228-150552-7694793",
+  "archive_url": "https://github.com/mbadolato/iTerm2-Color-Schemes/releases/download/release-20261228-150552-7694793/ghostty-themes.tgz",
+  "archive_sha256": "d1def7e4d63429f24e9898ace8e7cc852a9b74e8547e0243bf118a2da2492a29",
+  "archive_size": 182099,
+  "licenses_url": "https://raw.githubusercontent.com/mbadolato/iTerm2-Color-Schemes/76947939522a9f595f907b032e9afc0f9ccdd3d1/licenses.yml",
+  "licenses_sha256": "ff94fbb28de4dcc0b1384d65799b2aa4e96b7896a9708d10b1b9fc868f2cdbc0",
+  "credits_url": "https://raw.githubusercontent.com/mbadolato/iTerm2-Color-Schemes/76947939522a9f595f907b032e9afc0f9ccdd3d1/CREDITS.md",
+  "credits_sha256": "5e07c5eb46a5003d258905aaf1ba75d9d8aeafd67f24aa46b05220b2265184c0"
+}

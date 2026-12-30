@@ -1,0 +1,12 @@
+\x1b[34;7m Popular 4 \x1b[m  All   Light   Dark   Favorites ›     
+ / search                                         
+  Aurora Night                                    
+  Aurora Day                                   ☼★ 
+  Birch                                         ☼ 
+\x1b[34;7m> Cinder                                          \x1b[m
+                                                  
+                                                  
+──────────────────────────────────────────────────
+ \x1b[1mCinder\x1b[m                          \x1b[48;2;200;120;160m  \x1b[48;2;200;128;160m  \x1b[48;2;200;136;160m  \x1b[48;2;200;144;160m  \x1b[48;2;200;152;160m  \x1b[48;2;200;160;160m  \x1b[48;2;200;168;160m  \x1b[48;2;200;176;160m  \x1b[m 
+ No pair. MIT, Author of Cinder                   
+ ↑↓ browse  Enter use  Esc cancel  f favorite     

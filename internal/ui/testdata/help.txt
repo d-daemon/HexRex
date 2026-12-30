@@ -1,0 +1,24 @@
+                                                                                
+ \x1b[1mKeys\x1b[m                                                                           
+ ↑ ↓ PgUp PgDn    Move and preview                                              
+ Tab, Shift-Tab   Next or previous tab                                          
+ /                Search                                                        
+ Enter            Use this theme                                                
+ p                Set a light and dark pair                                     
+ f                Add or remove a favorite                                      
+ c                Compare with the original                                     
+ n, e             Make a theme, or start from this one                          
+ Esc              Back, then quit                                               
+ ★ favorite   ☼ light   ! some text may be hard to read                         
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ Esc back                                                                       

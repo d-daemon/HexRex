@@ -1,0 +1,83 @@
+{
+ "clients": [
+  {
+   "client_id": "client:0001",
+   "info": {
+    "kind": "app",
+    "platform": "platform:0001",
+    "name": "name:0001",
+    "version": "version:0001",
+    "label": "label:0002"
+   },
+   "principal": {
+    "kind": "peer",
+    "transport": "transport:0001",
+    "display": "display:0001",
+    "uid": 1,
+    "gid": 20,
+    "pid": 1
+   },
+   "connected_at": "connected_at:0001",
+   "connection_state": "connection_state:0001",
+   "session_ids": [
+    "session:0001",
+    "session:0002"
+   ]
+  },
+  {
+   "client_id": "client:0002",
+   "principal": {
+    "kind": "peer",
+    "transport": "transport:0001",
+    "display": "display:0001",
+    "uid": 1,
+    "gid": 20,
+    "pid": 1
+   },
+   "connected_at": "connected_at:0002",
+   "connection_state": "connection_state:0001"
+  },
+  {
+   "client_id": "client:0003",
+   "info": {
+    "kind": "cli",
+    "platform": "platform:0001",
+    "name": "name:0002",
+    "version": "version:0002"
+   },
+   "principal": {
+    "kind": "peer",
+    "transport": "transport:0001",
+    "display": "display:0001",
+    "uid": 1,
+    "gid": 20,
+    "pid": 1
+   },
+   "connected_at": "connected_at:0003",
+   "connection_state": "connection_state:0001",
+   "session_ids": [
+    "session:0001",
+    "session:0002"
+   ]
+  },
+  {
+   "client_id": "client:0004",
+   "info": {
+    "kind": "cli",
+    "platform": "platform:0001",
+    "name": "name:0002",
+    "version": "version:0002"
+   },
+   "principal": {
+    "kind": "peer",
+    "transport": "transport:0001",
+    "display": "display:0001",
+    "uid": 1,
+    "gid": 20,
+    "pid": 1
+   },
+   "connected_at": "connected_at:0004",
+   "connection_state": "connection_state:0001"
+  }
+ ]
+}

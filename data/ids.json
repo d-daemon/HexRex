@@ -1,0 +1,5321 @@
+{
+  "version": 1,
+  "ids": {
+    "0x96f": {
+      "name": "0x96f",
+      "colors": "3cfe46ebb3cb0ad5"
+    },
+    "0x96f-darker": {
+      "name": "0x96f Darker",
+      "colors": "4f396afd43ae1913"
+    },
+    "0x96f-lighter": {
+      "name": "0x96f Lighter",
+      "colors": "a369d2ca12bb2bb2"
+    },
+    "12-bit-rainbow": {
+      "name": "12-bit Rainbow",
+      "colors": "cd83815f36863cb8"
+    },
+    "13th-floor": {
+      "name": "13th Floor",
+      "colors": "65a6f7d2dce3f601"
+    },
+    "1k-confetti": {
+      "name": "1K Confetti",
+      "colors": "1a802b18f45b6084"
+    },
+    "3024-day": {
+      "name": "3024 Day",
+      "colors": "4b5028fa20fd3716"
+    },
+    "3024-night": {
+      "name": "3024 Night",
+      "colors": "1a0259601bddc144"
+    },
+    "5150-mode": {
+      "name": "5150 Mode",
+      "colors": "bf678c3cd78d5beb"
+    },
+    "aardvark-blue": {
+      "name": "Aardvark Blue",
+      "colors": "bb7db5f10de88e09"
+    },
+    "aardvark-ink": {
+      "name": "Aardvark Ink",
+      "colors": "ba3ee1723891e40f"
+    },
+    "abandoned": {
+      "name": "Abandoned",
+      "colors": "9d10f1979b20d419"
+    },
+    "abernathy": {
+      "name": "Abernathy",
+      "colors": "e439319f48602480"
+    },
+    "acid-lime": {
+      "name": "Acid Lime",
+      "colors": "7166aa1874f32be3"
+    },
+    "acoustic-alchemy": {
+      "name": "Acoustic Alchemy",
+      "colors": "df1a989aa490df05"
+    },
+    "adobe-moon": {
+      "name": "Adobe Moon",
+      "colors": "1a411c082db37f1c"
+    },
+    "adventure": {
+      "name": "Adventure",
+      "colors": "e77b268f92e44250"
+    },
+    "adventure-time": {
+      "name": "Adventure Time",
+      "colors": "2ddad96031d8d766"
+    },
+    "adwaita": {
+      "name": "Adwaita",
+      "colors": "d89c93ad5f157f00"
+    },
+    "adwaita-dark": {
+      "name": "Adwaita Dark",
+      "colors": "76c7568d58e44b25"
+    },
+    "after-hours": {
+      "name": "After Hours",
+      "colors": "09b7b8ca1999ddee"
+    },
+    "afterglow": {
+      "name": "Afterglow",
+      "colors": "c46e2507f66acc8d"
+    },
+    "afterimage": {
+      "name": "Afterimage",
+      "colors": "4abae78c9a45aa2b"
+    },
+    "agave-dusk": {
+      "name": "Agave Dusk",
+      "colors": "03dad078639af2cc"
+    },
+    "agent-smith": {
+      "name": "Agent Smith",
+      "colors": "b8335e3da5625c62"
+    },
+    "ainu-attus-light": {
+      "name": "Ainu Attus (Light)",
+      "colors": "662c9513c2c94195"
+    },
+    "ainu-kaparamip-dark": {
+      "name": "Ainu Kaparamip (Dark)",
+      "colors": "176795164ac9cc2e"
+    },
+    "aizen-dark": {
+      "name": "Aizen Dark",
+      "colors": "0963eab0d93aaeab"
+    },
+    "aizen-light": {
+      "name": "Aizen Light",
+      "colors": "766f50a515228e6a"
+    },
+    "aizome-kachi-dark": {
+      "name": "Aizome Kachi (Dark)",
+      "colors": "66da3556e89e875f"
+    },
+    "aizome-kamenozoki-light": {
+      "name": "Aizome Kamenozoki (Light)",
+      "colors": "05bfa2237a7bc762"
+    },
+    "alabaster": {
+      "name": "Alabaster",
+      "colors": "e2b05019ae40475b"
+    },
+    "alien-blood": {
+      "name": "Alien Blood",
+      "colors": "16f1058d63a495ad"
+    },
+    "all-nighter": {
+      "name": "All-Nighter",
+      "colors": "9e7ab5ea6f709c3d"
+    },
+    "alpine-milk": {
+      "name": "Alpine Milk",
+      "colors": "5966bd0f89202cfc"
+    },
+    "alxpro-dark": {
+      "name": "AlxPro Dark",
+      "colors": "89d8f286a8276032"
+    },
+    "alxpro-light": {
+      "name": "AlxPro Light",
+      "colors": "12acace63f210dfb"
+    },
+    "amber-crt-retro": {
+      "name": "Amber CRT Retro",
+      "colors": "b9d6de6b25d8e1c9"
+    },
+    "analog-heartbeat": {
+      "name": "Analog Heartbeat",
+      "colors": "5fa2131a7a43caf9"
+    },
+    "analog-heartbeat-phosphor": {
+      "name": "Analog Heartbeat: Phosphor",
+      "colors": "1e904203f0febecd"
+    },
+    "analyzed-dark": {
+      "name": "Analyzed Dark",
+      "colors": "0bb1895894fb2f19"
+    },
+    "analyzed-light": {
+      "name": "Analyzed Light",
+      "colors": "2564c62f6f754a97"
+    },
+    "andromeda": {
+      "name": "Andromeda",
+      "colors": "1914663f60ed7f35"
+    },
+    "apoc": {
+      "name": "Apoc",
+      "colors": "6f4fa544ed77e000"
+    },
+    "apple-classic": {
+      "name": "Apple Classic",
+      "colors": "45a0f73190f9c481"
+    },
+    "apple-pie": {
+      "name": "Apple Pie",
+      "colors": "7d23a4338d00089a"
+    },
+    "apple-system-colors": {
+      "name": "Apple System Colors",
+      "colors": "c710555bb6428c1f"
+    },
+    "apple-system-colors-light": {
+      "name": "Apple System Colors Light",
+      "colors": "c5008917633a6be1"
+    },
+    "apricot-margin": {
+      "name": "Apricot Margin",
+      "colors": "15127547809e760d"
+    },
+    "arabian-knights": {
+      "name": "Arabian Knights",
+      "colors": "22231a502d40ddba"
+    },
+    "arcoiris": {
+      "name": "Arcoiris",
+      "colors": "f225386d6ea85de4"
+    },
+    "ardoise": {
+      "name": "Ardoise",
+      "colors": "57832e34d7959909"
+    },
+    "argonaut": {
+      "name": "Argonaut",
+      "colors": "b102449ca8763375"
+    },
+    "arizona-monsoon": {
+      "name": "Arizona Monsoon",
+      "colors": "a817764a9cbf144d"
+    },
+    "arthur": {
+      "name": "Arthur",
+      "colors": "e4461b9910569784"
+    },
+    "atelier-sulphurpool": {
+      "name": "Atelier Sulphurpool",
+      "colors": "1d6103c8847bb12a"
+    },
+    "atlas-ragnarok": {
+      "name": "Atlas Ragnarok",
+      "colors": "ec482db26b8f2655"
+    },
+    "atom": {
+      "name": "Atom",
+      "colors": "dc356801a9724fd2"
+    },
+    "atom-ant": {
+      "name": "Atom Ant",
+      "colors": "948b3b2469665589"
+    },
+    "atom-one-dark": {
+      "name": "Atom One Dark",
+      "colors": "1ce06fe241207a82"
+    },
+    "atom-one-light": {
+      "name": "Atom One Light",
+      "colors": "9593b8e97104a326"
+    },
+    "aubade": {
+      "name": "Aubade",
+      "colors": "7b3a35ac7e099e1a"
+    },
+    "aubergine-royale": {
+      "name": "Aubergine Royale",
+      "colors": "bd5fd21651ebdcc0"
+    },
+    "aura": {
+      "name": "Aura",
+      "colors": "7d086a3076aac8e6"
+    },
+    "aura-dark": {
+      "name": "Aura Dark",
+      "colors": "8b39ceef5fef92f9"
+    },
+    "aurora": {
+      "name": "Aurora",
+      "colors": "e1f231085d19f7b7"
+    },
+    "aurora-drift": {
+      "name": "Aurora Drift",
+      "colors": "04a146df07435db5"
+    },
+    "aurora-pause": {
+      "name": "Aurora Pause",
+      "colors": "1b9846581b6f3562"
+    },
+    "autumn-after-dark": {
+      "name": "Autumn After Dark",
+      "colors": "b594def0019e0994"
+    },
+    "autumn-quilt": {
+      "name": "Autumn Quilt",
+      "colors": "871e5967ef4086a6"
+    },
+    "ayu": {
+      "name": "Ayu",
+      "colors": "e25221f4dd236557"
+    },
+    "ayu-light": {
+      "name": "Ayu Light",
+      "colors": "b405867eb6553536"
+    },
+    "ayu-mirage": {
+      "name": "Ayu Mirage",
+      "colors": "dbf2197b2406e9cf"
+    },
+    "aztec-sunset": {
+      "name": "Aztec Sunset",
+      "colors": "eaffb9d7a145cc70"
+    },
+    "banana-blueberry": {
+      "name": "Banana Blueberry",
+      "colors": "a8d19cace05cc665"
+    },
+    "banana-buggies": {
+      "name": "Banana Buggies",
+      "colors": "1ebca1f7391259c9"
+    },
+    "banana-vac": {
+      "name": "Banana Vac",
+      "colors": "df9bdaccacd20836"
+    },
+    "barbenheimer-bunker": {
+      "name": "Barbenheimer Bunker",
+      "colors": "e10e42a39225bf75"
+    },
+    "barbenheimer-dreamhouse": {
+      "name": "Barbenheimer Dreamhouse",
+      "colors": "c1b19662258156c0"
+    },
+    "barbenheimer-nuclear-sunrise": {
+      "name": "Barbenheimer Nuclear Sunrise",
+      "colors": "a45dfdc0168b71fa"
+    },
+    "barrel-cactus": {
+      "name": "Barrel Cactus",
+      "colors": "e469be3104b79766"
+    },
+    "base16-icy": {
+      "name": "base16-icy",
+      "colors": "8a81b5b324b1ee9b"
+    },
+    "basileous-dark": {
+      "name": "Basileous Dark",
+      "colors": "41e6a2c1cb9a9e09"
+    },
+    "basileous-light": {
+      "name": "Basileous Light",
+      "colors": "266124786a893182"
+    },
+    "batman": {
+      "name": "Batman",
+      "colors": "aa621446c05c1384"
+    },
+    "bauhaus-dark": {
+      "name": "Bauhaus Dark",
+      "colors": "935a9ec5f5f9be1a"
+    },
+    "bauhaus-light": {
+      "name": "Bauhaus Light",
+      "colors": "ad8a5d9ac8603c58"
+    },
+    "belafonte-day": {
+      "name": "Belafonte Day",
+      "colors": "21e36a7300bc7bb7"
+    },
+    "belafonte-night": {
+      "name": "Belafonte Night",
+      "colors": "df714d9643ad8280"
+    },
+    "belfry": {
+      "name": "Belfry",
+      "colors": "be3517edddcdea16"
+    },
+    "bengal-baluchari-dark": {
+      "name": "Bengal Baluchari (Dark)",
+      "colors": "93d2ddd37a9dd795"
+    },
+    "bengal-laal-paar-light": {
+      "name": "Bengal Laal Paar (Light)",
+      "colors": "7dc6ba99fc6f3541"
+    },
+    "bingo": {
+      "name": "Bingo",
+      "colors": "f9b47971b8e38628"
+    },
+    "birds-of-paradise": {
+      "name": "Birds Of Paradise",
+      "colors": "4260e187605a4827"
+    },
+    "black-box-recorder": {
+      "name": "Black Box Recorder",
+      "colors": "09a920babbf98eab"
+    },
+    "black-cat": {
+      "name": "Black Cat",
+      "colors": "a697d8ff6c0b2aee"
+    },
+    "black-friday": {
+      "name": "Black Friday",
+      "colors": "6f330290d44b6836"
+    },
+    "black-metal": {
+      "name": "Black Metal",
+      "colors": "7b5dea2f32594072"
+    },
+    "black-metal-bathory": {
+      "name": "Black Metal (Bathory)",
+      "colors": "44f843d51f35d42b"
+    },
+    "black-metal-burzum": {
+      "name": "Black Metal (Burzum)",
+      "colors": "79136f6f0abdf77c"
+    },
+    "black-metal-dark-funeral": {
+      "name": "Black Metal (Dark Funeral)",
+      "colors": "c0e56281979789c0"
+    },
+    "black-metal-gorgoroth": {
+      "name": "Black Metal (Gorgoroth)",
+      "colors": "86c4eaeba87070a9"
+    },
+    "black-metal-immortal": {
+      "name": "Black Metal (Immortal)",
+      "colors": "ae498dd75e38071d"
+    },
+    "black-metal-khold": {
+      "name": "Black Metal (Khold)",
+      "colors": "8c94b3c4f46a0a65"
+    },
+    "black-metal-marduk": {
+      "name": "Black Metal (Marduk)",
+      "colors": "c619a90c25b271d0"
+    },
+    "black-metal-mayhem": {
+      "name": "Black Metal (Mayhem)",
+      "colors": "4ba0ac24c9fae4d5"
+    },
+    "black-metal-nile": {
+      "name": "Black Metal (Nile)",
+      "colors": "4b7fb8292d30922f"
+    },
+    "black-metal-venom": {
+      "name": "Black Metal (Venom)",
+      "colors": "96a7d5d4dce1ac36"
+    },
+    "black-tie-starlight": {
+      "name": "Black Tie Starlight",
+      "colors": "4147a586afdf7a4c"
+    },
+    "blade-runner": {
+      "name": "Blade Runner",
+      "colors": "9a87e057052ec8fe"
+    },
+    "blazer": {
+      "name": "Blazer",
+      "colors": "fdf9dbdedc70d9bc"
+    },
+    "blood-moon": {
+      "name": "Blood Moon",
+      "colors": "e46aab492c838047"
+    },
+    "blue-berry-pie": {
+      "name": "Blue Berry Pie",
+      "colors": "0ed980e3e556ef6c"
+    },
+    "blue-dolphin": {
+      "name": "Blue Dolphin",
+      "colors": "baeaf55a03552e0b"
+    },
+    "blue-hour-desk": {
+      "name": "Blue Hour Desk",
+      "colors": "339e2325c666a72c"
+    },
+    "blue-matrix": {
+      "name": "Blue Matrix",
+      "colors": "3d92f03394952306"
+    },
+    "blue-on-blue-hour": {
+      "name": "Blue on Blue Hour",
+      "colors": "a44a42beff6f5506"
+    },
+    "blue-pill": {
+      "name": "Blue Pill",
+      "colors": "0af6a797abe5043e"
+    },
+    "blue-ribbon-turkey": {
+      "name": "Blue Ribbon Turkey",
+      "colors": "608b3aa922555999"
+    },
+    "blueprint": {
+      "name": "Blueprint",
+      "colors": "0443b9ab69bc52fc"
+    },
+    "bluloco-dark": {
+      "name": "Bluloco Dark",
+      "colors": "fbe1aa64fa38af46"
+    },
+    "bluloco-light": {
+      "name": "Bluloco Light",
+      "colors": "ec603c8aeb3b4ec0"
+    },
+    "bobby-b": {
+      "name": "Bobby B",
+      "colors": "697fc5136c462782"
+    },
+    "bone-yard": {
+      "name": "Bone Yard",
+      "colors": "a9236cbeea48c71a"
+    },
+    "bordeaux-bijou": {
+      "name": "Bordeaux Bijou",
+      "colors": "d8a9f6fa74537d27"
+    },
+    "borland": {
+      "name": "Borland",
+      "colors": "f7f514491530bbf4"
+    },
+    "box": {
+      "name": "Box",
+      "colors": "2e6afc7bd0328ce5"
+    },
+    "boxing-day-breather": {
+      "name": "Boxing Day Breather",
+      "colors": "c99061ac4c4c2b62"
+    },
+    "branch": {
+      "name": "branch",
+      "colors": "f8eea10be42fdc20"
+    },
+    "breadog": {
+      "name": "Breadog",
+      "colors": "bfc9dad729fd777d"
+    },
+    "breeze": {
+      "name": "Breeze",
+      "colors": "028bfa358420c412"
+    },
+    "bright-lights": {
+      "name": "Bright Lights",
+      "colors": "106ab0711c1b8e3f"
+    },
+    "broadcast": {
+      "name": "Broadcast",
+      "colors": "97cbb77448b192b6"
+    },
+    "brogrammer": {
+      "name": "Brogrammer",
+      "colors": "4bcf42e2fc26d0af"
+    },
+    "builtin-dark": {
+      "name": "Builtin Dark",
+      "colors": "62c3af35b801edf6"
+    },
+    "builtin-light": {
+      "name": "Builtin Light",
+      "colors": "5f950ad65634ad82"
+    },
+    "builtin-pastel-dark": {
+      "name": "Builtin Pastel Dark",
+      "colors": "e900bd131d758aaf"
+    },
+    "builtin-tango-dark": {
+      "name": "Builtin Tango Dark",
+      "colors": "a3e2ae139634ad07"
+    },
+    "builtin-tango-light": {
+      "name": "Builtin Tango Light",
+      "colors": "9bee03c7ed5744c4"
+    },
+    "burnished-copper": {
+      "name": "Burnished Copper",
+      "colors": "30ae4b6f62f6b510"
+    },
+    "buttercup": {
+      "name": "Buttercup",
+      "colors": "8efd00cb64b8e036"
+    },
+    "butternut-squash": {
+      "name": "Butternut Squash",
+      "colors": "a06cd8be3bf2e1f1"
+    },
+    "c64": {
+      "name": "C64",
+      "colors": "9bd0fc3f5fd17da5"
+    },
+    "cactus-bloom": {
+      "name": "Cactus Bloom",
+      "colors": "fccad01954fc2941"
+    },
+    "calamity": {
+      "name": "Calamity",
+      "colors": "6b49453ec75d8f8c"
+    },
+    "caliche": {
+      "name": "Caliche",
+      "colors": "3c746db4706cfabc"
+    },
+    "callie": {
+      "name": "Callie",
+      "colors": "166365a16437c377"
+    },
+    "callie-light": {
+      "name": "Callie Light",
+      "colors": "a0163629895b85ef"
+    },
+    "campfire": {
+      "name": "Campfire",
+      "colors": "cc499a678b14d384"
+    },
+    "candle-in-the-window": {
+      "name": "Candle in the Window",
+      "colors": "cee297aa09095c80"
+    },
+    "candlelight": {
+      "name": "Candlelight",
+      "colors": "dc70cabfba4001f3"
+    },
+    "candlelit-table": {
+      "name": "Candlelit Table",
+      "colors": "7b203e1e2c100288"
+    },
+    "candy-cane": {
+      "name": "Candy Cane",
+      "colors": "d52901eeb27c7da0"
+    },
+    "candy-corn": {
+      "name": "Candy Corn",
+      "colors": "1a9c929190baaa6f"
+    },
+    "canyon-shadow": {
+      "name": "Canyon Shadow",
+      "colors": "2061d8f3570bb3cf"
+    },
+    "canyon-walnut": {
+      "name": "Canyon Walnut",
+      "colors": "da3d14c1081dac0b"
+    },
+    "carbon-bloom": {
+      "name": "Carbon Bloom",
+      "colors": "c4fdd5499c7e1753"
+    },
+    "carbon-paper": {
+      "name": "Carbon Paper",
+      "colors": "6a404e2cdfebf77d"
+    },
+    "carbonfox": {
+      "name": "Carbonfox",
+      "colors": "a888d951d7ad365d"
+    },
+    "cassette-tape": {
+      "name": "Cassette Tape",
+      "colors": "d9018c318cc3b8e6"
+    },
+    "catppuccin-frappe": {
+      "name": "Catppuccin Frappe",
+      "colors": "3b567f6d026b02d4"
+    },
+    "catppuccin-latte": {
+      "name": "Catppuccin Latte",
+      "colors": "de3e61fce3876b35"
+    },
+    "catppuccin-macchiato": {
+      "name": "Catppuccin Macchiato",
+      "colors": "7f4b46ee776a3b34"
+    },
+    "catppuccin-mocha": {
+      "name": "Catppuccin Mocha",
+      "colors": "9a84ba97147259c7"
+    },
+    "catthode": {
+      "name": "Catthode",
+      "colors": "0126a9db01c69344"
+    },
+    "celadon-halo": {
+      "name": "Celadon Halo",
+      "colors": "4e1d50cc9be52525"
+    },
+    "cga": {
+      "name": "CGA",
+      "colors": "e423918a941c0f8c"
+    },
+    "chalk": {
+      "name": "Chalk",
+      "colors": "f8dfcc87ea4e6842"
+    },
+    "chalkboard": {
+      "name": "Chalkboard",
+      "colors": "a766c217b1b41615"
+    },
+    "challenger-deep": {
+      "name": "Challenger Deep",
+      "colors": "af515ce865d13720"
+    },
+    "champagne": {
+      "name": "Champagne",
+      "colors": "92b4e9efb3fe4888"
+    },
+    "champagne-buffer": {
+      "name": "Champagne Buffer",
+      "colors": "9ced5ad12119cfd0"
+    },
+    "charcoal": {
+      "name": "Charcoal",
+      "colors": "a54f20c6ffff0985"
+    },
+    "chester": {
+      "name": "Chester",
+      "colors": "99e123d11e9477c0"
+    },
+    "cholla": {
+      "name": "Cholla",
+      "colors": "d9fa00a437ced5b9"
+    },
+    "ciapre": {
+      "name": "Ciapre",
+      "colors": "0aac6c714188aa43"
+    },
+    "cider-press": {
+      "name": "Cider Press",
+      "colors": "15210bcab3e63526"
+    },
+    "citrus-ink": {
+      "name": "Citrus Ink",
+      "colors": "6f726e60bf32e2c8"
+    },
+    "citruszest": {
+      "name": "Citruszest",
+      "colors": "19f80ebdf74bd6a1"
+    },
+    "claude": {
+      "name": "Claude",
+      "colors": "f1f0dbbbc51ec07f"
+    },
+    "claude-dark": {
+      "name": "Claude Dark",
+      "colors": "6e305ca11ca497f7"
+    },
+    "claude-light": {
+      "name": "Claude Light",
+      "colors": "4ec417e4cdef56ce"
+    },
+    "clay-notebook": {
+      "name": "Clay Notebook",
+      "colors": "8eb625ffffdf551c"
+    },
+    "clear-dark": {
+      "name": "Clear Dark",
+      "colors": "5b172351777ccee7"
+    },
+    "clear-light": {
+      "name": "Clear Light",
+      "colors": "95f53a7c9a481661"
+    },
+    "clear-paper": {
+      "name": "Clear Paper",
+      "colors": "f1582812f4a9d769"
+    },
+    "clearsight": {
+      "name": "Clearsight",
+      "colors": "9eb4220c8eb7adce"
+    },
+    "clearsight-light": {
+      "name": "Clearsight Light",
+      "colors": "125fa1bfb3880044"
+    },
+    "clearsight-soft": {
+      "name": "Clearsight Soft",
+      "colors": "116ed1df0c6d320c"
+    },
+    "clockwork-gold": {
+      "name": "Clockwork Gold",
+      "colors": "8f463965576fa2c1"
+    },
+    "clrs": {
+      "name": "CLRS",
+      "colors": "d88a895a66fd8ec0"
+    },
+    "clu": {
+      "name": "Clu",
+      "colors": "f8c10ee4272ab644"
+    },
+    "coal-in-the-console": {
+      "name": "Coal in the Console",
+      "colors": "2f140a722dd78c41"
+    },
+    "cobalt-foundry": {
+      "name": "Cobalt Foundry",
+      "colors": "c71f46e05157a489"
+    },
+    "cobalt-neon": {
+      "name": "Cobalt Neon",
+      "colors": "c9144a7c7a27600e"
+    },
+    "cobalt-next": {
+      "name": "Cobalt Next",
+      "colors": "57806025fd77de4d"
+    },
+    "cobalt-next-dark": {
+      "name": "Cobalt Next Dark",
+      "colors": "f31fc16e9dc46437"
+    },
+    "cobalt-next-minimal": {
+      "name": "Cobalt Next Minimal",
+      "colors": "27b8fecd29a389ab"
+    },
+    "cobalt-reverie": {
+      "name": "Cobalt Reverie",
+      "colors": "56967d64f081ae99"
+    },
+    "cobalt2": {
+      "name": "Cobalt2",
+      "colors": "83204d8285357f8c"
+    },
+    "cobweb": {
+      "name": "Cobweb",
+      "colors": "0fa1b82760eef499"
+    },
+    "code-2026-dark": {
+      "name": "Code 2026 Dark",
+      "colors": "3a23c5ea1cf91d65"
+    },
+    "code-2026-light": {
+      "name": "Code 2026 Light",
+      "colors": "a59cfaa30f43ca12"
+    },
+    "coffee-theme": {
+      "name": "Coffee Theme",
+      "colors": "75208bfff1ee9c74"
+    },
+    "cold-storage": {
+      "name": "Cold Storage",
+      "colors": "8cb32d262455b6b0"
+    },
+    "comma-club": {
+      "name": "Comma Club",
+      "colors": "98afec9706c86646"
+    },
+    "condo-couple-on-blue-striped-chair": {
+      "name": "Condo — Couple on Blue Striped Chair",
+      "colors": "fca7fd7cc82b451d"
+    },
+    "condo-dancing-to-miles": {
+      "name": "Condo — Dancing to Miles",
+      "colors": "6d0d00157b07212f"
+    },
+    "condo-green-and-purple-head": {
+      "name": "Condo — Green and Purple Head",
+      "colors": "6586d1f85b80cc15"
+    },
+    "condo-lost-at-sea": {
+      "name": "Condo — Lost at Sea",
+      "colors": "6647d9dde3292db7"
+    },
+    "condo-nude-33": {
+      "name": "Condo — Nude 33",
+      "colors": "e76468e1eaa0f290"
+    },
+    "condo-the-fallen-butler": {
+      "name": "Condo — The Fallen Butler",
+      "colors": "15df98b64b52e5be"
+    },
+    "condo-untitled-1983": {
+      "name": "Condo — Untitled 1983",
+      "colors": "67101f7042be54a0"
+    },
+    "confetti-countdown": {
+      "name": "Confetti Countdown",
+      "colors": "a1905e8f1bda89e1"
+    },
+    "cool-night": {
+      "name": "Cool Night",
+      "colors": "04fbe0005d6269eb"
+    },
+    "copper-canyon": {
+      "name": "Copper Canyon",
+      "colors": "257a91f520c05735"
+    },
+    "copper-cuvee": {
+      "name": "Copper Cuvée",
+      "colors": "9b46c5d295f96ac6"
+    },
+    "coral-cameo": {
+      "name": "Coral Cameo",
+      "colors": "a1e9ccd13de3c02f"
+    },
+    "corn": {
+      "name": "Corn",
+      "colors": "61ec4257b57f5a98"
+    },
+    "cornucopia": {
+      "name": "Cornucopia",
+      "colors": "f906afed605c1eb1"
+    },
+    "count-terminal": {
+      "name": "Count Terminal",
+      "colors": "dbac58f939a7cc54"
+    },
+    "cranberry-sauce": {
+      "name": "Cranberry Sauce",
+      "colors": "86dacdcec61180b7"
+    },
+    "crayon-pony-fish": {
+      "name": "Crayon Pony Fish",
+      "colors": "9a2d3d8484ae3118"
+    },
+    "crt-afterglow": {
+      "name": "CRT Afterglow",
+      "colors": "69990d1e38a805d4"
+    },
+    "crt-amber": {
+      "name": "CRT Amber",
+      "colors": "0c73a61dffb3aa20"
+    },
+    "crufty": {
+      "name": "Crufty",
+      "colors": "54f8ee377d54adb2"
+    },
+    "crypt-keeper": {
+      "name": "Crypt Keeper",
+      "colors": "51b7e8ecc7b4ef47"
+    },
+    "crystal-ball": {
+      "name": "Crystal Ball",
+      "colors": "41562cfe25e9c5c8"
+    },
+    "cursed-vhs": {
+      "name": "Cursed VHS",
+      "colors": "dc72eb4dc79063c8"
+    },
+    "cursor-dark": {
+      "name": "Cursor Dark",
+      "colors": "c6fefeb2c9716722"
+    },
+    "cursor-light": {
+      "name": "Cursor Light",
+      "colors": "b85232967070388f"
+    },
+    "cutie-pro": {
+      "name": "Cutie Pro",
+      "colors": "3c0cfcba2146afb8"
+    },
+    "cyberdyne": {
+      "name": "Cyberdyne",
+      "colors": "3320ddaf9cc68387"
+    },
+    "cyberpunk": {
+      "name": "Cyberpunk",
+      "colors": "c0da63b312ef9d1e"
+    },
+    "cyberpunk-icy": {
+      "name": "cyberpunk-icy",
+      "colors": "5f3329ead0f6020d"
+    },
+    "cyberpunk-scarlet-protocol": {
+      "name": "Cyberpunk Scarlet Protocol",
+      "colors": "d3f382f0fcf354da"
+    },
+    "cypher": {
+      "name": "Cypher",
+      "colors": "7b55a501d3508072"
+    },
+    "dalton-dark": {
+      "name": "Dalton Dark",
+      "colors": "0332bfde9abffb04"
+    },
+    "damson": {
+      "name": "Damson",
+      "colors": "b7a0b66326866db3"
+    },
+    "danger-island": {
+      "name": "Danger Island",
+      "colors": "789c78878ff78010"
+    },
+    "danqing-ink-dark": {
+      "name": "Danqing Ink (Dark)",
+      "colors": "60eccfb42e6bf5fc"
+    },
+    "danqing-paper-light": {
+      "name": "Danqing Paper (Light)",
+      "colors": "51f95e6470fe6465"
+    },
+    "dark-2026": {
+      "name": "Dark 2026",
+      "colors": "740d51e3215281eb"
+    },
+    "dark-modern": {
+      "name": "Dark Modern",
+      "colors": "033d4d5ecb2ce12d"
+    },
+    "dark-pastel": {
+      "name": "Dark Pastel",
+      "colors": "c9d0376df0f598b0"
+    },
+    "dark-plus": {
+      "name": "Dark+",
+      "colors": "95e419cc545092ac"
+    },
+    "darkermatrix": {
+      "name": "Darkermatrix",
+      "colors": "f6607ec76864df65"
+    },
+    "darkmatrix": {
+      "name": "Darkmatrix",
+      "colors": "c3cfba794e2a075e"
+    },
+    "darkside": {
+      "name": "Darkside",
+      "colors": "aa593b99fffd71eb"
+    },
+    "datum-dark": {
+      "name": "datum (dark)",
+      "colors": "e1d077cd53130777"
+    },
+    "datum-light": {
+      "name": "datum (light)",
+      "colors": "d0f496bafe208be0"
+    },
+    "dawnfox": {
+      "name": "Dawnfox",
+      "colors": "c91fc2a811b7cd84"
+    },
+    "daybreak": {
+      "name": "Daybreak",
+      "colors": "3288ef98cb817543"
+    },
+    "daybreaker": {
+      "name": "Daybreaker",
+      "colors": "a82bcc441033c4a1"
+    },
+    "dayfox": {
+      "name": "Dayfox",
+      "colors": "a1ce8f30b19aee16"
+    },
+    "daylight": {
+      "name": "Daylight",
+      "colors": "ab630fce53c64acb"
+    },
+    "de-amaral-alquimia-plata": {
+      "name": "De Amaral — Alquimia Plata",
+      "colors": "ad11df398865b4c9"
+    },
+    "de-amaral-bruma-d1": {
+      "name": "De Amaral — Bruma D1",
+      "colors": "8791a23d814d15e2"
+    },
+    "de-amaral-cenit-2": {
+      "name": "De Amaral — Cenit 2",
+      "colors": "2e9a70b3f989303a"
+    },
+    "de-amaral-lienzo-b": {
+      "name": "De Amaral — Lienzo B",
+      "colors": "488a0c9240c1cf41"
+    },
+    "de-amaral-moya-f": {
+      "name": "De Amaral — Moya F",
+      "colors": "18b8502e1736d3d1"
+    },
+    "de-amaral-nebula-8": {
+      "name": "De Amaral — Nébula 8",
+      "colors": "d683fd09538bf263"
+    },
+    "de-amaral-piramide-d": {
+      "name": "De Amaral — Pirámide D",
+      "colors": "1ee472e8bda8f304"
+    },
+    "dead-letter-office": {
+      "name": "Dead Letter Office",
+      "colors": "b46c1bca0029615d"
+    },
+    "deep": {
+      "name": "Deep",
+      "colors": "890f82f78d5853f7"
+    },
+    "deep-current": {
+      "name": "Deep Current",
+      "colors": "84c47731a3ddeff4"
+    },
+    "deep-in-purple": {
+      "name": "Deep In Purple",
+      "colors": "06e59a5c60110425"
+    },
+    "deep-laurel": {
+      "name": "Deep Laurel",
+      "colors": "dd5bbf71068491ba"
+    },
+    "deep-orchard": {
+      "name": "Deep Orchard",
+      "colors": "214a5c0330e8e1e6"
+    },
+    "demuth-buildings-lancaster": {
+      "name": "Demuth — Buildings Lancaster",
+      "colors": "8ec3fad4308a72b3"
+    },
+    "demuth-calla-lilies": {
+      "name": "Demuth — Calla Lilies",
+      "colors": "16e415101eedce94"
+    },
+    "demuth-end-of-the-parade": {
+      "name": "Demuth — End of the Parade",
+      "colors": "a6336aaceddf4b1c"
+    },
+    "demuth-my-egypt": {
+      "name": "Demuth — My Egypt",
+      "colors": "e214108605e75a66"
+    },
+    "demuth-provincetown-dunes": {
+      "name": "Demuth — Provincetown Dunes",
+      "colors": "c9c3dcf685d169a2"
+    },
+    "demuth-sail-in-two-movements": {
+      "name": "Demuth — Sail in Two Movements",
+      "colors": "97cc04d79b26e8fb"
+    },
+    "demuth-welcome-to-our-city": {
+      "name": "Demuth — Welcome to Our City",
+      "colors": "7fad1693589ecd8f"
+    },
+    "desert": {
+      "name": "Desert",
+      "colors": "6e4d7801d1dd02d1"
+    },
+    "desert-bloom": {
+      "name": "Desert Bloom",
+      "colors": "060092335ede95d2"
+    },
+    "desert-moon": {
+      "name": "Desert Moon",
+      "colors": "c68e391578aeb2ea"
+    },
+    "desert-morning": {
+      "name": "Desert Morning",
+      "colors": "7e5c870a39229431"
+    },
+    "desert-rose": {
+      "name": "Desert Rose",
+      "colors": "c3a5b4ffbab2b932"
+    },
+    "desert-thunder": {
+      "name": "Desert Thunder",
+      "colors": "251484480c677899"
+    },
+    "detroit-after-dark": {
+      "name": "Detroit After Dark",
+      "colors": "740b545f55211ae0"
+    },
+    "detuned": {
+      "name": "Detuned",
+      "colors": "8021a7489714a757"
+    },
+    "diary-of-a-lunatic": {
+      "name": "Diary of a Lunatic",
+      "colors": "e9dc4481addbd1cb"
+    },
+    "dimidium": {
+      "name": "Dimidium",
+      "colors": "b222cf362419db4e"
+    },
+    "dimmed-monokai": {
+      "name": "Dimmed Monokai",
+      "colors": "26720f02c9159593"
+    },
+    "disco-diff": {
+      "name": "Disco Diff",
+      "colors": "97ac8373b735df13"
+    },
+    "django": {
+      "name": "Django",
+      "colors": "b83d95488abfc5e2"
+    },
+    "django-reborn-again": {
+      "name": "Django Reborn Again",
+      "colors": "98a8b51e7609ba2b"
+    },
+    "django-smooth": {
+      "name": "Django Smooth",
+      "colors": "653900b7229bce89"
+    },
+    "dogbody": {
+      "name": "Dogbody",
+      "colors": "27aa6e5b4a5e9975"
+    },
+    "dogxi-misty": {
+      "name": "Dogxi Misty",
+      "colors": "0af30989f881a7ea"
+    },
+    "don-t-panic": {
+      "name": "Don't Panic",
+      "colors": "df528251f4309d4c"
+    },
+    "doom-one": {
+      "name": "Doom One",
+      "colors": "30451c91c38962a9"
+    },
+    "doom-peacock": {
+      "name": "Doom Peacock",
+      "colors": "be69de15a41f1753"
+    },
+    "dot-gov": {
+      "name": "Dot Gov",
+      "colors": "8c60d8112e8373af"
+    },
+    "dozer": {
+      "name": "Dozer",
+      "colors": "a4069ac7adada527"
+    },
+    "dracula": {
+      "name": "Dracula",
+      "colors": "e6990f485cb0001c"
+    },
+    "dracula-plus": {
+      "name": "Dracula+",
+      "colors": "39d8456b2dfece28"
+    },
+    "dracula-plus-high-contrast": {
+      "name": "Dracula+ High Contrast",
+      "colors": "6ad28e02746d37dc"
+    },
+    "dream-onward": {
+      "name": "Dream Onward",
+      "colors": "e0ed094c73aca7c0"
+    },
+    "dreidel-spin": {
+      "name": "Dreidel Spin",
+      "colors": "33bf2437968729b4"
+    },
+    "driftwood": {
+      "name": "Driftwood",
+      "colors": "c1a6cbcdfa3776a4"
+    },
+    "drooper": {
+      "name": "Drooper",
+      "colors": "a845ac6bea05264e"
+    },
+    "duckbones": {
+      "name": "Duckbones",
+      "colors": "9d231d0af1193631"
+    },
+    "duotone-dark": {
+      "name": "Duotone Dark",
+      "colors": "bdbc094af1348695"
+    },
+    "dusk-in-cashmere": {
+      "name": "Dusk in Cashmere",
+      "colors": "606104b55b252e3f"
+    },
+    "duskfox": {
+      "name": "Duskfox",
+      "colors": "88ebf06f1ec5fb10"
+    },
+    "duskwater": {
+      "name": "Duskwater",
+      "colors": "e6cf8a4a7a715971"
+    },
+    "earl-grey": {
+      "name": "Earl Grey",
+      "colors": "198d3d1192c14f57"
+    },
+    "earthsong": {
+      "name": "Earthsong",
+      "colors": "6d7ae6442abc0fc4"
+    },
+    "eclipse": {
+      "name": "Eclipse",
+      "colors": "d5cc473695a1f7c8"
+    },
+    "ectoplasm": {
+      "name": "Ectoplasm",
+      "colors": "a6304589a769b242"
+    },
+    "edge-light": {
+      "name": "Edge Light",
+      "colors": "f6c8b56e748bedd9"
+    },
+    "edo-cha-dark": {
+      "name": "Edo Cha (Dark)",
+      "colors": "b92b11881fe412c2"
+    },
+    "edo-nezumi-light": {
+      "name": "Edo Nezumi (Light)",
+      "colors": "3a9d5bf60b69cab3"
+    },
+    "eight-bright-nights": {
+      "name": "Eight Bright Nights",
+      "colors": "af2b9358e50e0ee6"
+    },
+    "eight-hundred": {
+      "name": "Eight Hundred",
+      "colors": "82328e8ad9ccc135"
+    },
+    "electric-mayhem": {
+      "name": "Electric Mayhem",
+      "colors": "1a2e5106291cd6dc"
+    },
+    "electric-voodoo": {
+      "name": "Electric Voodoo",
+      "colors": "ad939ecce51a1809"
+    },
+    "electron-highlighter": {
+      "name": "Electron Highlighter",
+      "colors": "e9d6acbed5e15c84"
+    },
+    "electron-highlighter-day": {
+      "name": "Electron Highlighter Day",
+      "colors": "4eea195f1055ac58"
+    },
+    "elegant": {
+      "name": "Elegant",
+      "colors": "cf2bbd8a37aa6e1d"
+    },
+    "elemental": {
+      "name": "Elemental",
+      "colors": "683cb2c38a8e171b"
+    },
+    "elementary": {
+      "name": "Elementary",
+      "colors": "31abb0d69b37388f"
+    },
+    "embark": {
+      "name": "Embark",
+      "colors": "7d738e9d09ed903f"
+    },
+    "ember": {
+      "name": "Ember",
+      "colors": "36b4438c52058951"
+    },
+    "ember-peak": {
+      "name": "Ember Peak",
+      "colors": "b659f2e7c749b18f"
+    },
+    "emberglass": {
+      "name": "Emberglass",
+      "colors": "ebabea520d1d7710"
+    },
+    "embers-dark": {
+      "name": "Embers Dark",
+      "colors": "c7dde0b0ae10a93b"
+    },
+    "emerald-encore": {
+      "name": "Emerald Encore",
+      "colors": "65f547eccd52a090"
+    },
+    "emerald-synth": {
+      "name": "Emerald Synth",
+      "colors": "67906be191ae04ec"
+    },
+    "encom": {
+      "name": "ENCOM",
+      "colors": "102a1deb0ecc868f"
+    },
+    "espresso": {
+      "name": "Espresso",
+      "colors": "644a1b33302a0bf6"
+    },
+    "espresso-afterglow": {
+      "name": "Espresso Afterglow",
+      "colors": "07881111d26406c5"
+    },
+    "espresso-libre": {
+      "name": "Espresso Libre",
+      "colors": "8e82fa90085ab43f"
+    },
+    "evening-iris": {
+      "name": "Evening Iris",
+      "colors": "8509e596abd2dd29"
+    },
+    "eventide": {
+      "name": "Eventide",
+      "colors": "c4ac143a5b89aac7"
+    },
+    "everblush": {
+      "name": "Everblush",
+      "colors": "c7902df2bcdb4e0c"
+    },
+    "everforest-dark-hard": {
+      "name": "Everforest Dark Hard",
+      "colors": "d21fd3710cb32772"
+    },
+    "everforest-dark-med": {
+      "name": "Everforest Dark Med",
+      "colors": "7bddf7b3bf4b8bd0"
+    },
+    "everforest-dark-soft": {
+      "name": "Everforest Dark Soft",
+      "colors": "2abdda5c58db49be"
+    },
+    "everforest-light-hard": {
+      "name": "Everforest Light Hard",
+      "colors": "d946d0f234997397"
+    },
+    "everforest-light-med": {
+      "name": "Everforest Light Med",
+      "colors": "fbb0758322e3e2bf"
+    },
+    "everforest-light-soft": {
+      "name": "Everforest Light Soft",
+      "colors": "bf51b9f48172fb21"
+    },
+    "evergreen": {
+      "name": "Evergreen",
+      "colors": "4cba73742b8eba85"
+    },
+    "evergreen-escape": {
+      "name": "Evergreen Escape",
+      "colors": "165345dce335ea64"
+    },
+    "everslate": {
+      "name": "everslate",
+      "colors": "e0ae34c3ad63e455"
+    },
+    "evh-frankentone": {
+      "name": "EVH FrankenTone",
+      "colors": "9ad29702a6d9cfa0"
+    },
+    "eyesclosed": {
+      "name": "eyesclosed",
+      "colors": "afda8dbca5a46ca5"
+    },
+    "fahrenheit": {
+      "name": "Fahrenheit",
+      "colors": "11d9bcdf66aaae1a"
+    },
+    "fairyfloss": {
+      "name": "Fairyfloss",
+      "colors": "81519fbc129e6d9a"
+    },
+    "farmhouse-dark": {
+      "name": "Farmhouse Dark",
+      "colors": "d377247dcb585545"
+    },
+    "farmhouse-light": {
+      "name": "Farmhouse Light",
+      "colors": "7f4f6aee83dd4119"
+    },
+    "festival-of-bytes": {
+      "name": "Festival of Bytes",
+      "colors": "50239a989d58f062"
+    },
+    "fideloper": {
+      "name": "Fideloper",
+      "colors": "ce62266e7aca45bd"
+    },
+    "firefly-traditional": {
+      "name": "Firefly Traditional",
+      "colors": "c8c2e276965827bf"
+    },
+    "firefox-dev": {
+      "name": "Firefox Dev",
+      "colors": "a7be7c1360d2a10f"
+    },
+    "fireside-feast": {
+      "name": "Fireside Feast",
+      "colors": "adc5f606674d7fd3"
+    },
+    "firewatch": {
+      "name": "Firewatch",
+      "colors": "6f5aaa75a96f0d6e"
+    },
+    "first-frost": {
+      "name": "First Frost",
+      "colors": "1a2bf48d7a90af2b"
+    },
+    "fish-tank": {
+      "name": "Fish Tank",
+      "colors": "8a42ea7b41eb31f6"
+    },
+    "flat": {
+      "name": "Flat",
+      "colors": "504b82bd29564301"
+    },
+    "flatland": {
+      "name": "Flatland",
+      "colors": "7a25ac24f34b8095"
+    },
+    "fleegle": {
+      "name": "Fleegle",
+      "colors": "2ed6233e0bc5ccc1"
+    },
+    "flexoki-dark": {
+      "name": "Flexoki Dark",
+      "colors": "3233c16df109cf6b"
+    },
+    "flexoki-light": {
+      "name": "Flexoki Light",
+      "colors": "7c18396cf68a4373"
+    },
+    "floraverse": {
+      "name": "Floraverse",
+      "colors": "4114e05473829198"
+    },
+    "forest-blue": {
+      "name": "Forest Blue",
+      "colors": "14fbadf10741f675"
+    },
+    "forge-ember": {
+      "name": "Forge Ember",
+      "colors": "f9cff5d9e4ca6edb"
+    },
+    "forged-in-steel": {
+      "name": "Forged in Steel",
+      "colors": "2895e56536bb9243"
+    },
+    "framer": {
+      "name": "Framer",
+      "colors": "6eb781a0c2b1b034"
+    },
+    "freak-show": {
+      "name": "Freak Show",
+      "colors": "1623e651abe63f8a"
+    },
+    "fresh-page-pending": {
+      "name": "Fresh Page Pending",
+      "colors": "3ef55afbc4f1ffd7"
+    },
+    "front-end-delight": {
+      "name": "Front End Delight",
+      "colors": "55aa19a716ba733b"
+    },
+    "frostbyte": {
+      "name": "Frostbyte",
+      "colors": "7c7958c7af012a83"
+    },
+    "frosted-fern": {
+      "name": "Frosted Fern",
+      "colors": "135b32ab4776ab59"
+    },
+    "frostline": {
+      "name": "Frostline",
+      "colors": "f4eb0d7f7ce45eb5"
+    },
+    "frosty-the-snowterminal": {
+      "name": "Frosty the Snowterminal",
+      "colors": "b8bf63ffb5ee6970"
+    },
+    "fun-forrest": {
+      "name": "Fun Forrest",
+      "colors": "7d4b59976f3dfa7b"
+    },
+    "galaxy": {
+      "name": "Galaxy",
+      "colors": "a6c98dde7d867203"
+    },
+    "galizur": {
+      "name": "Galizur",
+      "colors": "c984a263502707fa"
+    },
+    "gelt-trip": {
+      "name": "Gelt Trip",
+      "colors": "033eb6f754e99be8"
+    },
+    "ghost-circuit": {
+      "name": "Ghost Circuit",
+      "colors": "0efd74a559f7ed0b"
+    },
+    "ghostty-default-style-dark": {
+      "name": "Ghostty Default Style Dark",
+      "colors": "6af5446d2ef6538e"
+    },
+    "gift-wrap-party": {
+      "name": "Gift Wrap Party",
+      "colors": "f02c99b6c8db03d8"
+    },
+    "gilded-forest-dark": {
+      "name": "Gilded-Forest-Dark",
+      "colors": "6d24a94c815425cb"
+    },
+    "gilded-porcelain": {
+      "name": "Gilded Porcelain",
+      "colors": "87b24f91ec7bec0e"
+    },
+    "gingerbread-debugger": {
+      "name": "Gingerbread Debugger",
+      "colors": "b7bcb29e3a56ebbd"
+    },
+    "github": {
+      "name": "GitHub",
+      "colors": "5d1ff9d502c049c6"
+    },
+    "github-dark": {
+      "name": "GitHub Dark",
+      "colors": "b9eadd8b80da2a3a"
+    },
+    "github-dark-colorblind": {
+      "name": "GitHub Dark Colorblind",
+      "colors": "1702ab4221eec6a4"
+    },
+    "github-dark-default": {
+      "name": "GitHub Dark Default",
+      "colors": "e296e1ed0f74adf2"
+    },
+    "github-dark-dimmed": {
+      "name": "GitHub Dark Dimmed",
+      "colors": "3eb8d040746f0886"
+    },
+    "github-dark-high-contrast": {
+      "name": "GitHub Dark High Contrast",
+      "colors": "38693814b95f55fb"
+    },
+    "github-light-colorblind": {
+      "name": "GitHub Light Colorblind",
+      "colors": "470bcb47893cbef4"
+    },
+    "github-light-default": {
+      "name": "GitHub Light Default",
+      "colors": "49ba88bef465625d"
+    },
+    "github-light-high-contrast": {
+      "name": "GitHub Light High Contrast",
+      "colors": "0cb6273ce2226fee"
+    },
+    "gitlab-dark": {
+      "name": "GitLab Dark",
+      "colors": "28add37585954c76"
+    },
+    "gitlab-dark-grey": {
+      "name": "GitLab Dark Grey",
+      "colors": "01bf6722d0f2c271"
+    },
+    "gitlab-light": {
+      "name": "GitLab Light",
+      "colors": "1d2595c9f0d7d7fa"
+    },
+    "glacier": {
+      "name": "Glacier",
+      "colors": "b1dc26212d1edb8e"
+    },
+    "glacier-mint": {
+      "name": "Glacier Mint",
+      "colors": "76f6eb25b5387937"
+    },
+    "glacier-sorbet": {
+      "name": "Glacier Sorbet",
+      "colors": "3dfbf0a95ef9e79c"
+    },
+    "gleam": {
+      "name": "Gleam",
+      "colors": "c7f8260b30e0b093"
+    },
+    "gleam-classic": {
+      "name": "Gleam Classic",
+      "colors": "175dfe705ed84e52"
+    },
+    "golden-hush": {
+      "name": "Golden Hush",
+      "colors": "5f84c5280f0bb7ff"
+    },
+    "golden-mischief": {
+      "name": "Golden Mischief",
+      "colors": "e0d79626bf5b5baa"
+    },
+    "golden-retriever-cream": {
+      "name": "Golden Retriever Cream",
+      "colors": "7e972cdce07db9a9"
+    },
+    "golden-retriever-honey": {
+      "name": "Golden Retriever Honey",
+      "colors": "0f78e6a0aa20cd73"
+    },
+    "golden-retriever-red": {
+      "name": "Golden Retriever Red",
+      "colors": "72ccf0e6ebf7d0bf"
+    },
+    "golden-stocking": {
+      "name": "Golden Stocking",
+      "colors": "dfb44ad11c709f84"
+    },
+    "gotham-noir-arkham-slate": {
+      "name": "Gotham Noir - Arkham Slate",
+      "colors": "2d392053f88291f1"
+    },
+    "gotham-noir-batcomputer": {
+      "name": "Gotham Noir - Batcomputer",
+      "colors": "b5f3b65218c4d2b1"
+    },
+    "gotham-noir-vengeance": {
+      "name": "Gotham Noir - Vengeance",
+      "colors": "da8bd5024b3490ec"
+    },
+    "gotham-noir-year-one": {
+      "name": "Gotham Noir - Year One",
+      "colors": "36a4604a7246b2f2"
+    },
+    "grand-terminal": {
+      "name": "Grand Terminal",
+      "colors": "61264e379b91fe31"
+    },
+    "grape": {
+      "name": "Grape",
+      "colors": "2ae3e5d9ca4dbd37"
+    },
+    "graphite": {
+      "name": "Graphite",
+      "colors": "eec481facf492b13"
+    },
+    "grass": {
+      "name": "Grass",
+      "colors": "b86cb1c8403f05af"
+    },
+    "graveyard-shift": {
+      "name": "Graveyard Shift",
+      "colors": "53ab66bd69a3bce0"
+    },
+    "gravy": {
+      "name": "Gravy",
+      "colors": "97d1784741895571"
+    },
+    "great-hall": {
+      "name": "Great Hall",
+      "colors": "0ab57a3aa398b77e"
+    },
+    "great-pumpkin": {
+      "name": "Great Pumpkin",
+      "colors": "71a2f2cd99703601"
+    },
+    "green-bean-casserole": {
+      "name": "Green Bean Casserole",
+      "colors": "ba5d1ba0993cb9b4"
+    },
+    "green-phosphor-crt": {
+      "name": "Green Phosphor CRT",
+      "colors": "d427339c6c717974"
+    },
+    "green-screen": {
+      "name": "Green Screen",
+      "colors": "dbc1f5409c2925bf"
+    },
+    "grey-green": {
+      "name": "Grey Green",
+      "colors": "852d562525036da3"
+    },
+    "grok-day": {
+      "name": "Grok Day",
+      "colors": "7e94fb95d4f21565"
+    },
+    "grok-night": {
+      "name": "Grok Night",
+      "colors": "c16904a89628e415"
+    },
+    "gruber-darker": {
+      "name": "Gruber Darker",
+      "colors": "61c159d15692c86b"
+    },
+    "gruber-darker-legacy": {
+      "name": "Gruber Darker Legacy",
+      "colors": "498518d4e8b5dfbc"
+    },
+    "gruvbox-dark": {
+      "name": "Gruvbox Dark",
+      "colors": "2f9ea0d3bc429e78"
+    },
+    "gruvbox-dark-hard": {
+      "name": "Gruvbox Dark Hard",
+      "colors": "a1acf6ba9fd44db5"
+    },
+    "gruvbox-light": {
+      "name": "Gruvbox Light",
+      "colors": "79bcb924ea79bfb5"
+    },
+    "gruvbox-light-hard": {
+      "name": "Gruvbox Light Hard",
+      "colors": "4a667281f4a355fd"
+    },
+    "gruvbox-material": {
+      "name": "Gruvbox Material",
+      "colors": "ccd994bccf038d0f"
+    },
+    "gruvbox-material-dark": {
+      "name": "Gruvbox Material Dark",
+      "colors": "89333dfac47645ac"
+    },
+    "gruvbox-material-light": {
+      "name": "Gruvbox Material Light",
+      "colors": "0e6252c1b1ec3343"
+    },
+    "guezwhoz": {
+      "name": "Guezwhoz",
+      "colors": "b76c8409c7d0a97d"
+    },
+    "gujarat-navratri-dark": {
+      "name": "Gujarat Navratri (Dark)",
+      "colors": "a81e031325f4f056"
+    },
+    "gujarat-rann-light": {
+      "name": "Gujarat Rann (Light)",
+      "colors": "16555deffadac3c5"
+    },
+    "hacktober": {
+      "name": "Hacktober",
+      "colors": "6c4651bc50ac1814"
+    },
+    "hadal-bloom": {
+      "name": "Hadal Bloom",
+      "colors": "df7f6d40144cc72f"
+    },
+    "happy-new-year": {
+      "name": "Happy New Year",
+      "colors": "48d89b5b10dc9bca"
+    },
+    "hardcore": {
+      "name": "Hardcore",
+      "colors": "869e536de52fc62d"
+    },
+    "harper": {
+      "name": "Harper",
+      "colors": "d4ca6b6c96a3c789"
+    },
+    "harvest-moon": {
+      "name": "Harvest Moon",
+      "colors": "f0aaae5e82bce44b"
+    },
+    "harvest-time-moon": {
+      "name": "Harvest Time Moon",
+      "colors": "c956f7b15f08a60a"
+    },
+    "haunted-house": {
+      "name": "Haunted House",
+      "colors": "f7884159ad9680fb"
+    },
+    "havn-daggry": {
+      "name": "Havn Daggry",
+      "colors": "06131936beea80d8"
+    },
+    "havn-skumring": {
+      "name": "Havn Skumring",
+      "colors": "efb81c49a2b680e5"
+    },
+    "hax0r-blue": {
+      "name": "HaX0R Blue",
+      "colors": "8d294ef0c0037797"
+    },
+    "hax0r-gr33n": {
+      "name": "HaX0R Gr33N",
+      "colors": "ae6a7e5032d4e85c"
+    },
+    "hax0r-r3d": {
+      "name": "HaX0R R3D",
+      "colors": "f2c4765ade57bbd7"
+    },
+    "hazyland": {
+      "name": "hazyland",
+      "colors": "760a43624a889d09"
+    },
+    "hearthside-pages": {
+      "name": "Hearthside Pages",
+      "colors": "13ff4586b704e37c"
+    },
+    "heeler": {
+      "name": "Heeler",
+      "colors": "63c4fee491a35f9f"
+    },
+    "hellfire": {
+      "name": "Hellfire",
+      "colors": "64f6bc2a3e3cdc7d"
+    },
+    "high-desert-snow": {
+      "name": "High Desert Snow",
+      "colors": "53d12c444e34d0a5"
+    },
+    "high-ocean": {
+      "name": "High Ocean",
+      "colors": "5e359dba0c14d587"
+    },
+    "high-voltage-highway": {
+      "name": "High Voltage Highway",
+      "colors": "2c97b534f5b64aa5"
+    },
+    "highway": {
+      "name": "Highway",
+      "colors": "12e32a32caf9ce7c"
+    },
+    "hipster-green": {
+      "name": "Hipster Green",
+      "colors": "cfdcfee61344638d"
+    },
+    "hivacruz": {
+      "name": "Hivacruz",
+      "colors": "91d3a08719dc2a12"
+    },
+    "hmong-batik-dark": {
+      "name": "Hmong Batik (Dark)",
+      "colors": "efbb240b79fd42e6"
+    },
+    "hmong-hemp-light": {
+      "name": "Hmong Hemp (Light)",
+      "colors": "998a830535db3c97"
+    },
+    "hn-after-dark": {
+      "name": "HN After Dark",
+      "colors": "fa17a5f3bfa5dc95"
+    },
+    "hn-classic": {
+      "name": "HN Classic",
+      "colors": "48b5c2a2e45a9250"
+    },
+    "hocus-pocus": {
+      "name": "Hocus Pocus",
+      "colors": "1fab97eee6c8027b"
+    },
+    "holi-day": {
+      "name": "Holi Day",
+      "colors": "c1f73c61a20f6748"
+    },
+    "holi-night": {
+      "name": "Holi Night",
+      "colors": "c95749be09a982ec"
+    },
+    "homebrew": {
+      "name": "Homebrew",
+      "colors": "48ede84c67410136"
+    },
+    "hopscotch": {
+      "name": "Hopscotch",
+      "colors": "9e9eff962aa31dc4"
+    },
+    "hopscotch-256": {
+      "name": "Hopscotch.256",
+      "colors": "450adc219beab650"
+    },
+    "horizon": {
+      "name": "Horizon",
+      "colors": "07d3892e10dbf306"
+    },
+    "horizon-bright": {
+      "name": "Horizon Bright",
+      "colors": "f87e4ac0f876a16e"
+    },
+    "horizons": {
+      "name": "Horizons",
+      "colors": "4da7204f1da1bbe0"
+    },
+    "hot-dog-stand": {
+      "name": "Hot Dog Stand",
+      "colors": "e4227e4b4903b6d9"
+    },
+    "hot-dog-stand-mustard": {
+      "name": "Hot Dog Stand (Mustard)",
+      "colors": "d7e46c780a42e58f"
+    },
+    "hurtado": {
+      "name": "Hurtado",
+      "colors": "b5a385b95a1e9be0"
+    },
+    "hybrid": {
+      "name": "Hybrid",
+      "colors": "d42396ab731e1a24"
+    },
+    "hyper": {
+      "name": "Hyper",
+      "colors": "5e8e0b662f0b0454"
+    },
+    "hysterical-frequency": {
+      "name": "Hysterical Frequency",
+      "colors": "4380fd079bf2bf46"
+    },
+    "ibm-5153-cga": {
+      "name": "IBM 5153 CGA",
+      "colors": "6e59cd9c8a6ba7c4"
+    },
+    "ibm-5153-cga-black": {
+      "name": "IBM 5153 CGA (Black)",
+      "colors": "3bc414424d415b45"
+    },
+    "ic-green-ppl": {
+      "name": "IC Green PPL",
+      "colors": "f0dbac9bf0644d00"
+    },
+    "ic-orange-ppl": {
+      "name": "IC Orange PPL",
+      "colors": "648a97569656d7f5"
+    },
+    "iceberg-dark": {
+      "name": "Iceberg Dark",
+      "colors": "ee644d504ef66c96"
+    },
+    "iceberg-light": {
+      "name": "Iceberg Light",
+      "colors": "186664df871f8a75"
+    },
+    "icy-glacier": {
+      "name": "Icy Glacier",
+      "colors": "6a181561f41f8046"
+    },
+    "idea": {
+      "name": "Idea",
+      "colors": "8fb07c72c64bd81c"
+    },
+    "idle-toes": {
+      "name": "Idle Toes",
+      "colors": "a00a84ce3902461b"
+    },
+    "iglass-dark": {
+      "name": "iglass Dark",
+      "colors": "2cbad135003d34e5"
+    },
+    "iglass-light": {
+      "name": "iglass Light",
+      "colors": "7877d7ff5018b36a"
+    },
+    "imani-dawn": {
+      "name": "Imani Dawn",
+      "colors": "6203d698097319e6"
+    },
+    "inkstone": {
+      "name": "Inkstone",
+      "colors": "09e8ae82010eee72"
+    },
+    "inside-the-cabins": {
+      "name": "Inside the Cabins",
+      "colors": "fa0ad83117a72e4e"
+    },
+    "ir-black": {
+      "name": "IR Black",
+      "colors": "d30ccb4e64fd5179"
+    },
+    "irix-console": {
+      "name": "IRIX Console",
+      "colors": "e0704f9108b6d435"
+    },
+    "irix-terminal": {
+      "name": "IRIX Terminal",
+      "colors": "a690a2f0df84a2dd"
+    },
+    "isocon-dark": {
+      "name": "Isocon Dark",
+      "colors": "946267a0366dea40"
+    },
+    "isocon-light": {
+      "name": "Isocon Light",
+      "colors": "b10f306f502fd15d"
+    },
+    "iterm2-dark-background": {
+      "name": "iTerm2 Dark Background",
+      "colors": "28c7394e5ccb742e"
+    },
+    "iterm2-default": {
+      "name": "iTerm2 Default",
+      "colors": "e96a01b38ea06eef"
+    },
+    "iterm2-light-background": {
+      "name": "iTerm2 Light Background",
+      "colors": "d77946017458a8df"
+    },
+    "iterm2-pastel-dark-background": {
+      "name": "iTerm2 Pastel Dark Background",
+      "colors": "58e5b34045c3c81e"
+    },
+    "iterm2-smoooooth": {
+      "name": "iTerm2 Smoooooth",
+      "colors": "57f532fe2794cfca"
+    },
+    "iterm2-solarized-dark": {
+      "name": "iTerm2 Solarized Dark",
+      "colors": "9da77ad112701ac5"
+    },
+    "iterm2-solarized-light": {
+      "name": "iTerm2 Solarized Light",
+      "colors": "5a374b2770f74abe"
+    },
+    "iterm2-tango-dark": {
+      "name": "iTerm2 Tango Dark",
+      "colors": "67771dd4f27b3c35"
+    },
+    "iterm2-tango-light": {
+      "name": "iTerm2 Tango Light",
+      "colors": "26c8390f6d0e32f3"
+    },
+    "jack-o-lantern": {
+      "name": "Jack O' Lantern",
+      "colors": "755e108bbabdc2ff"
+    },
+    "jackie-brown": {
+      "name": "Jackie Brown",
+      "colors": "79cd3d20f7e02d7c"
+    },
+    "japanesque": {
+      "name": "Japanesque",
+      "colors": "f19066c9727f740e"
+    },
+    "jellybeans": {
+      "name": "Jellybeans",
+      "colors": "ea03fef401cb048b"
+    },
+    "jetbrains-darcula": {
+      "name": "JetBrains Darcula",
+      "colors": "898e5f16e1b3e0c7"
+    },
+    "jetbrains-islands-dark": {
+      "name": "JetBrains Islands Dark",
+      "colors": "04765f88467eb50c"
+    },
+    "jetcalm-light": {
+      "name": "JetCalm Light",
+      "colors": "d42180fa27d1966e"
+    },
+    "jingle-bells": {
+      "name": "Jingle Bells",
+      "colors": "1afd580aaded95d3"
+    },
+    "jubi": {
+      "name": "Jubi",
+      "colors": "1959a2e5a605d3e3"
+    },
+    "jump-start": {
+      "name": "Jump Start",
+      "colors": "a09002c9683ebb59"
+    },
+    "juniper-glass": {
+      "name": "Juniper Glass",
+      "colors": "35a9493d88b57200"
+    },
+    "jute-espresso": {
+      "name": "Jute Espresso",
+      "colors": "5529aa4802629d6c"
+    },
+    "kalaallisuut-qaqortoq-light": {
+      "name": "Kalaallisuut Qaqortoq (Light)",
+      "colors": "a4037732e5f89f1a"
+    },
+    "kalaallisuut-qernertoq-dark": {
+      "name": "Kalaallisuut Qernertoq (Dark)",
+      "colors": "aeddcd4b190bc75b"
+    },
+    "kalamkari-cotton-light": {
+      "name": "Kalamkari Cotton (Light)",
+      "colors": "938fd1a9a25dc22b"
+    },
+    "kalamkari-indigo-dark": {
+      "name": "Kalamkari Indigo (Dark)",
+      "colors": "fd2386c2041c0e74"
+    },
+    "kanagawa-dragon": {
+      "name": "Kanagawa Dragon",
+      "colors": "917b0296454c5e80"
+    },
+    "kanagawa-lotus": {
+      "name": "Kanagawa Lotus",
+      "colors": "0b811d030d6d5771"
+    },
+    "kanagawa-wave": {
+      "name": "Kanagawa Wave",
+      "colors": "eca86ffb7a43cce3"
+    },
+    "kanagawabones": {
+      "name": "Kanagawabones",
+      "colors": "f827429e8b03d286"
+    },
+    "kanso-ink": {
+      "name": "Kanso Ink",
+      "colors": "668de27fa5791053"
+    },
+    "kanso-mist": {
+      "name": "Kanso Mist",
+      "colors": "7ae28827a3abc9e1"
+    },
+    "kanso-pearl": {
+      "name": "Kanso Pearl",
+      "colors": "097b2a4aeb246c8e"
+    },
+    "kanso-zen": {
+      "name": "Kanso Zen",
+      "colors": "7fa6321d3a2b4d3a"
+    },
+    "karasu-night": {
+      "name": "Karasu Night",
+      "colors": "ed768b678395b382"
+    },
+    "karasu-snow": {
+      "name": "Karasu Snow",
+      "colors": "2d3b2bca0ddb8a21"
+    },
+    "karawang-industrial": {
+      "name": "Karawang Industrial",
+      "colors": "f62005a6e7b4b008"
+    },
+    "karawang-pakisjaya": {
+      "name": "Karawang Pakisjaya",
+      "colors": "3b3a6fde57a782e8"
+    },
+    "karawang-sanggabuana": {
+      "name": "Karawang Sanggabuana",
+      "colors": "c6122d1dbe76bf87"
+    },
+    "karazuri-kami": {
+      "name": "Karazuri Kami",
+      "colors": "20fcf9dbf4a4c13f"
+    },
+    "karazuri-umi": {
+      "name": "Karazuri Umi",
+      "colors": "3847eb6a26739979"
+    },
+    "karazuri-yoru": {
+      "name": "Karazuri Yoru",
+      "colors": "1759a9096c70ce12"
+    },
+    "karma-dark": {
+      "name": "Karma Dark",
+      "colors": "46dda59231f537bc"
+    },
+    "karma-dark-dimmed": {
+      "name": "Karma Dark Dimmed",
+      "colors": "38e8c2436d736c67"
+    },
+    "karma-dark-hc": {
+      "name": "Karma Dark HC",
+      "colors": "db754a328f6a60b2"
+    },
+    "karma-light": {
+      "name": "Karma Light",
+      "colors": "151e60fe2e95b0eb"
+    },
+    "karma-light-dimmed": {
+      "name": "Karma Light Dimmed",
+      "colors": "6b78dbd5a554d912"
+    },
+    "karma-light-hc": {
+      "name": "Karma Light HC",
+      "colors": "d922f359cdd8534a"
+    },
+    "kashmir-nights": {
+      "name": "Kashmir Nights",
+      "colors": "91b587652610650a"
+    },
+    "kashubia-niebo-light": {
+      "name": "Kashubia Niebò (Light)",
+      "colors": "652e86e9e9dd6bdf"
+    },
+    "kashubia-zemia-dark": {
+      "name": "Kashubia Zemia (Dark)",
+      "colors": "a913b3e7553da0ee"
+    },
+    "kente-cadence": {
+      "name": "Kente Cadence",
+      "colors": "f10359585025e1c0"
+    },
+    "kerala-backwaters-dark": {
+      "name": "Kerala Backwaters (Dark)",
+      "colors": "335678933aec4ccd"
+    },
+    "kerala-kasavu-light": {
+      "name": "Kerala Kasavu (Light)",
+      "colors": "1788a253030b7048"
+    },
+    "keys-ocean-sunset": {
+      "name": "Keys Ocean Sunset",
+      "colors": "7f3a97284fd3ed67"
+    },
+    "keys-ocean-sunset-hc": {
+      "name": "Keys Ocean Sunset HC",
+      "colors": "4c2f0c1e7a4c56d9"
+    },
+    "kibble": {
+      "name": "Kibble",
+      "colors": "fe26126953332f09"
+    },
+    "kinara-glow": {
+      "name": "Kinara Glow",
+      "colors": "3f6d1a4d8c904538"
+    },
+    "kitty-default": {
+      "name": "Kitty Default",
+      "colors": "6479431d212eb58e"
+    },
+    "kitty-low-contrast": {
+      "name": "Kitty Low Contrast",
+      "colors": "edcc8a174244adf9"
+    },
+    "kizz": {
+      "name": "KIZZ",
+      "colors": "1d3d774407f3aad8"
+    },
+    "klein-void": {
+      "name": "Klein Void",
+      "colors": "7b96e29aa94a1375"
+    },
+    "knafeh": {
+      "name": "Knafeh",
+      "colors": "2ee9b6caff7361e3"
+    },
+    "knurl-brass-dark": {
+      "name": "Knurl Brass Dark",
+      "colors": "c8e132cbfbbc494b"
+    },
+    "knurl-brass-light": {
+      "name": "Knurl Brass Light",
+      "colors": "1f424986fc1f988d"
+    },
+    "knurl-enamel-dark": {
+      "name": "Knurl Enamel Dark",
+      "colors": "f5e4c0d666e2baae"
+    },
+    "knurl-enamel-light": {
+      "name": "Knurl Enamel Light",
+      "colors": "cbd80e50edddf94c"
+    },
+    "knurl-patina-dark": {
+      "name": "Knurl Patina Dark",
+      "colors": "0bcf91184c2ff0ea"
+    },
+    "knurl-patina-light": {
+      "name": "Knurl Patina Light",
+      "colors": "c2c1967b04832dbb"
+    },
+    "knurl-poster-dark": {
+      "name": "Knurl Poster Dark",
+      "colors": "2932d04d24dee1e3"
+    },
+    "knurl-poster-light": {
+      "name": "Knurl Poster Light",
+      "colors": "8308a65193261c8e"
+    },
+    "kolorit": {
+      "name": "Kolorit",
+      "colors": "f5c80a3508a22d7a"
+    },
+    "konsolas": {
+      "name": "Konsolas",
+      "colors": "877ba36fa3f55292"
+    },
+    "kujichagulia": {
+      "name": "Kujichagulia",
+      "colors": "9ee2a0df5da5ab4e"
+    },
+    "kurayami-original": {
+      "name": "Kurayami Original",
+      "colors": "3337d39d742b6a59"
+    },
+    "kurokula": {
+      "name": "Kurokula",
+      "colors": "67b7b98603e962e4"
+    },
+    "kuumba-canvas": {
+      "name": "Kuumba Canvas",
+      "colors": "40e32ffe3841dfbc"
+    },
+    "kwyjibo": {
+      "name": "Kwyjibo",
+      "colors": "6f662b1715c314d6"
+    },
+    "lab-fox": {
+      "name": "Lab Fox",
+      "colors": "346a207c5347140f"
+    },
+    "las-posadas-lanterns": {
+      "name": "Las Posadas Lanterns",
+      "colors": "b8c6f8afe23a2a75"
+    },
+    "laser": {
+      "name": "Laser",
+      "colors": "d4724bed3bfc0ba6"
+    },
+    "last-broadcast": {
+      "name": "Last Broadcast",
+      "colors": "84001e6dca6d454c"
+    },
+    "last-save-of-the-year": {
+      "name": "Last Save of the Year",
+      "colors": "02ffa29c0b9636c4"
+    },
+    "later-this-evening": {
+      "name": "Later This Evening",
+      "colors": "20247c037b9fadf4"
+    },
+    "latke-break": {
+      "name": "Latke Break",
+      "colors": "afd1c9875c6f987e"
+    },
+    "laughing-loon": {
+      "name": "Laughing Loon",
+      "colors": "c4b3faf05623cade"
+    },
+    "lavandula": {
+      "name": "Lavandula",
+      "colors": "871e3da4cf5c0057"
+    },
+    "leftover-sandwich": {
+      "name": "Leftover Sandwich",
+      "colors": "e3ed2e8eb8c7abbe"
+    },
+    "lemon-graphite": {
+      "name": "Lemon Graphite",
+      "colors": "e8c1de4d9770df16"
+    },
+    "lemon-linen": {
+      "name": "Lemon Linen",
+      "colors": "4c27104b83562fcc"
+    },
+    "letterpress": {
+      "name": "Letterpress",
+      "colors": "265d58342373c88e"
+    },
+    "light-2026": {
+      "name": "Light 2026",
+      "colors": "1236fe0ae989809f"
+    },
+    "light-owl": {
+      "name": "Light Owl",
+      "colors": "53090e04107174ee"
+    },
+    "lilac-chandelier": {
+      "name": "Lilac Chandelier",
+      "colors": "b74dccd956a41e06"
+    },
+    "lilac-paper": {
+      "name": "Lilac Paper",
+      "colors": "3e06aa8c0adee6be"
+    },
+    "liquid-carbon": {
+      "name": "Liquid Carbon",
+      "colors": "5f7eb83ad03f4ae3"
+    },
+    "liquid-carbon-transparent": {
+      "name": "Liquid Carbon Transparent",
+      "colors": "c00b31dfeff04546"
+    },
+    "lit-cell": {
+      "name": "Lit Cell",
+      "colors": "17c2d518d12b3b48"
+    },
+    "lit-cell-light": {
+      "name": "Lit Cell Light",
+      "colors": "52598e5ef32e5c18"
+    },
+    "london-bonfire-night": {
+      "name": "London Bonfire Night",
+      "colors": "5dba924d6af10793"
+    },
+    "london-columbia-road": {
+      "name": "London Columbia Road",
+      "colors": "11def307fb5f32a3"
+    },
+    "london-embankment-dusk": {
+      "name": "London Embankment Dusk",
+      "colors": "066b0e6c7377143d"
+    },
+    "london-soho-night": {
+      "name": "London Soho Night",
+      "colors": "723078f9fed5a39e"
+    },
+    "longest-night": {
+      "name": "Longest Night",
+      "colors": "b3f8fb84f337ae28"
+    },
+    "lovelace": {
+      "name": "Lovelace",
+      "colors": "db91d0ded5a39888"
+    },
+    "lowicz-kodra-light": {
+      "name": "Łowicz Kodra (Light)",
+      "colors": "239075b7ab88b0d7"
+    },
+    "lowicz-wycinanka-dark": {
+      "name": "Łowicz Wycinanka (Dark)",
+      "colors": "4ee5be2a97059d64"
+    },
+    "lucky-thirteen-hundred": {
+      "name": "Lucky Thirteen Hundred",
+      "colors": "791cce84890abc54"
+    },
+    "lumina-aurora-dark": {
+      "name": "Lumina Aurora Dark",
+      "colors": "043faa96451eeb41"
+    },
+    "lumina-aurora-light": {
+      "name": "Lumina Aurora Light",
+      "colors": "e7748669e4449cdf"
+    },
+    "lumina-canopy-dark": {
+      "name": "Lumina Canopy Dark",
+      "colors": "25b701d00afe6305"
+    },
+    "lumina-canopy-light": {
+      "name": "Lumina Canopy Light",
+      "colors": "a0efb44b5d31dd8b"
+    },
+    "lumina-cherenkov-dark": {
+      "name": "Lumina Cherenkov Dark",
+      "colors": "853f270283cda233"
+    },
+    "lumina-cherenkov-light": {
+      "name": "Lumina Cherenkov Light",
+      "colors": "ba93599935b349a7"
+    },
+    "lumina-dusk-dark": {
+      "name": "Lumina Dusk Dark",
+      "colors": "b72052d2b811604d"
+    },
+    "lumina-dusk-light": {
+      "name": "Lumina Dusk Light",
+      "colors": "25b77d45bc46d012"
+    },
+    "lumina-ember-dark": {
+      "name": "Lumina Ember Dark",
+      "colors": "c06e7bf97f9982ab"
+    },
+    "lumina-ember-light": {
+      "name": "Lumina Ember Light",
+      "colors": "5d324fc5ca3cdbad"
+    },
+    "lumina-espresso-dark": {
+      "name": "Lumina Espresso Dark",
+      "colors": "3b38c51fb2a90d97"
+    },
+    "lumina-espresso-light": {
+      "name": "Lumina Espresso Light",
+      "colors": "7df44421aa5f7c44"
+    },
+    "lumina-harbor-dark": {
+      "name": "Lumina Harbor Dark",
+      "colors": "b66d67403668b398"
+    },
+    "lumina-harbor-light": {
+      "name": "Lumina Harbor Light",
+      "colors": "d7cb488049d7a39a"
+    },
+    "lumina-lagoon-dark": {
+      "name": "Lumina Lagoon Dark",
+      "colors": "8648ae5a8eb06c48"
+    },
+    "lumina-lagoon-light": {
+      "name": "Lumina Lagoon Light",
+      "colors": "6cede21594e33b61"
+    },
+    "lumina-nebula-dark": {
+      "name": "Lumina Nebula Dark",
+      "colors": "23ded53764896d53"
+    },
+    "lumina-nebula-light": {
+      "name": "Lumina Nebula Light",
+      "colors": "a9d7e51a8c351860"
+    },
+    "lumina-olive-dark": {
+      "name": "Lumina Olive Dark",
+      "colors": "48c1a14683ce3367"
+    },
+    "lumina-olive-light": {
+      "name": "Lumina Olive Light",
+      "colors": "64887422e6d65839"
+    },
+    "lumina-oxblood-dark": {
+      "name": "Lumina Oxblood Dark",
+      "colors": "80fa07fd3877a9ee"
+    },
+    "lumina-oxblood-light": {
+      "name": "Lumina Oxblood Light",
+      "colors": "96b27369e0023635"
+    },
+    "lumina-parchment-dark": {
+      "name": "Lumina Parchment Dark",
+      "colors": "ca4b09a31cf44da9"
+    },
+    "lumina-parchment-light": {
+      "name": "Lumina Parchment Light",
+      "colors": "624dfc0aa5c1320a"
+    },
+    "lumina-polaire-dark": {
+      "name": "Lumina Polaire Dark",
+      "colors": "8918183b7cef7bd4"
+    },
+    "lumina-polaire-light": {
+      "name": "Lumina Polaire Light",
+      "colors": "5f9796c3a986fa99"
+    },
+    "lumina-quartz-dark": {
+      "name": "Lumina Quartz Dark",
+      "colors": "1c6403e200c47140"
+    },
+    "lumina-quartz-light": {
+      "name": "Lumina Quartz Light",
+      "colors": "9e69411dc0c84140"
+    },
+    "lumina-rayleigh-dark": {
+      "name": "Lumina Rayleigh Dark",
+      "colors": "638fba30d2792db3"
+    },
+    "lumina-rayleigh-light": {
+      "name": "Lumina Rayleigh Light",
+      "colors": "d0396dca3aa73576"
+    },
+    "lumina-vitrail-dark": {
+      "name": "Lumina Vitrail Dark",
+      "colors": "cb53b0d9f3d5661d"
+    },
+    "lumina-vitrail-light": {
+      "name": "Lumina Vitrail Light",
+      "colors": "b26b28a1316292b6"
+    },
+    "lunar-dust": {
+      "name": "Lunar Dust",
+      "colors": "853a18279d9615c4"
+    },
+    "madman-s-diary": {
+      "name": "Madman's Diary",
+      "colors": "6fce1c211a251d41"
+    },
+    "malachite-moon": {
+      "name": "Malachite Moon",
+      "colors": "b9e87054ee5d517b"
+    },
+    "man-page": {
+      "name": "Man Page",
+      "colors": "bc1eac7995923fb6"
+    },
+    "maple-glaze": {
+      "name": "Maple Glaze",
+      "colors": "fc70990f6b8c54e9"
+    },
+    "maple-jute": {
+      "name": "Maple Jute",
+      "colors": "36b1738b214fe3b6"
+    },
+    "maramures-canepa-light": {
+      "name": "Maramureș Cânepă (Light)",
+      "colors": "ac82eb388c3cec09"
+    },
+    "maramures-zadie-dark": {
+      "name": "Maramureș Zadie (Dark)",
+      "colors": "03b31303c5522ab0"
+    },
+    "mariana": {
+      "name": "Mariana",
+      "colors": "78c5ac7bc8467dd9"
+    },
+    "mashed-potatoes": {
+      "name": "Mashed Potatoes",
+      "colors": "f49cb57bad56e5aa"
+    },
+    "matcha-zen": {
+      "name": "Matcha Zen",
+      "colors": "2b6dac6f02310d4c"
+    },
+    "material": {
+      "name": "Material",
+      "colors": "c8297a506347291e"
+    },
+    "material-dark": {
+      "name": "Material Dark",
+      "colors": "bfd7792858b0f8b8"
+    },
+    "material-darker": {
+      "name": "Material Darker",
+      "colors": "3b50c57b1fd51910"
+    },
+    "material-design-colors": {
+      "name": "Material Design Colors",
+      "colors": "00593149e6ab843f"
+    },
+    "material-ocean": {
+      "name": "Material Ocean",
+      "colors": "e2405a3d518f6ebe"
+    },
+    "mathias": {
+      "name": "Mathias",
+      "colors": "4b05d909a4c20459"
+    },
+    "matrix": {
+      "name": "Matrix",
+      "colors": "debc68d8ec65a5ea"
+    },
+    "matte-black": {
+      "name": "Matte Black",
+      "colors": "e0d9f4b171a12854"
+    },
+    "mauve-mirage": {
+      "name": "Mauve Mirage",
+      "colors": "8359a8200dced50d"
+    },
+    "maya-corte-dark": {
+      "name": "Maya Corte (Dark)",
+      "colors": "1ec8c848ff9dc307"
+    },
+    "maya-huipil-light": {
+      "name": "Maya Huipil (Light)",
+      "colors": "b92360f1d620e03b"
+    },
+    "mayflower": {
+      "name": "Mayflower",
+      "colors": "e7462a5dd301fe6f"
+    },
+    "mazao-morning": {
+      "name": "Mazao Morning",
+      "colors": "c5181f3fbc52f4c9"
+    },
+    "medallion": {
+      "name": "Medallion",
+      "colors": "6bad131d5f36dea9"
+    },
+    "melange-dark": {
+      "name": "Melange Dark",
+      "colors": "b7dad7b7bd6c7aa1"
+    },
+    "melange-light": {
+      "name": "Melange Light",
+      "colors": "19b9577ff0cb18ca"
+    },
+    "mellifluous": {
+      "name": "Mellifluous",
+      "colors": "6d9f65fee6d542c1"
+    },
+    "mellow": {
+      "name": "Mellow",
+      "colors": "9fafb20df6d119b4"
+    },
+    "merino-dark": {
+      "name": "Merino Dark",
+      "colors": "3a9c83614c448913"
+    },
+    "merino-light": {
+      "name": "Merino Light",
+      "colors": "d14a4330760adb7c"
+    },
+    "mesa-blue": {
+      "name": "Mesa Blue",
+      "colors": "8d237e5ed73c2616"
+    },
+    "mesa-twilight": {
+      "name": "Mesa Twilight",
+      "colors": "17ef2cf8fa35437b"
+    },
+    "mesila-one": {
+      "name": "Mesila One",
+      "colors": "5cddb6d16643e587"
+    },
+    "miami-heat": {
+      "name": "Miami Heat",
+      "colors": "b12f8303aa2eea39"
+    },
+    "miasma": {
+      "name": "Miasma",
+      "colors": "90c98fa97f08031a"
+    },
+    "micro-ventures": {
+      "name": "Micro Ventures",
+      "colors": "ed3a895122b8f9c7"
+    },
+    "midnight-arcade": {
+      "name": "Midnight Arcade",
+      "colors": "57762147dedeb78d"
+    },
+    "midnight-commit": {
+      "name": "Midnight Commit",
+      "colors": "09af1dcd3ea16798"
+    },
+    "midnight-in-mojave": {
+      "name": "Midnight In Mojave",
+      "colors": "c0b725274944f93c"
+    },
+    "midnight-rambler": {
+      "name": "Midnight Rambler",
+      "colors": "ce862ebefadd87b0"
+    },
+    "midnight-tundra": {
+      "name": "Midnight Tundra",
+      "colors": "2b498932d2aa608e"
+    },
+    "midwinter-moss": {
+      "name": "Midwinter Moss",
+      "colors": "bfa789974e20ceb8"
+    },
+    "mindcrime": {
+      "name": "Mindcrime",
+      "colors": "99c9c507f6fe78b2"
+    },
+    "mirage": {
+      "name": "Mirage",
+      "colors": "5f4c904dbc2a231f"
+    },
+    "misterioso": {
+      "name": "Misterioso",
+      "colors": "9aa86feaebc8bd31"
+    },
+    "mistletoe-mode": {
+      "name": "Mistletoe Mode",
+      "colors": "0c8e2770a17785e8"
+    },
+    "mistpine": {
+      "name": "mistpine",
+      "colors": "b0a4f85dfbf6319b"
+    },
+    "modus-operandi": {
+      "name": "Modus Operandi",
+      "colors": "fa047d6efb4f3620"
+    },
+    "modus-operandi-deuteranopia": {
+      "name": "Modus Operandi Deuteranopia",
+      "colors": "60c8d5fe0b9385f5"
+    },
+    "modus-operandi-tinted": {
+      "name": "Modus Operandi Tinted",
+      "colors": "670b0fce2079f689"
+    },
+    "modus-operandi-tritanopia": {
+      "name": "Modus Operandi Tritanopia",
+      "colors": "85da30c137f346a7"
+    },
+    "modus-vivendi": {
+      "name": "Modus Vivendi",
+      "colors": "3bfe28c8b3bcc5f2"
+    },
+    "modus-vivendi-deuteranopia": {
+      "name": "Modus Vivendi Deuteranopia",
+      "colors": "ba57f231196fc6ea"
+    },
+    "modus-vivendi-tinted": {
+      "name": "Modus Vivendi Tinted",
+      "colors": "f39f8b1f6eeffb9d"
+    },
+    "modus-vivendi-tritanopia": {
+      "name": "Modus Vivendi Tritanopia",
+      "colors": "54c88d42583a44a3"
+    },
+    "molokai": {
+      "name": "Molokai",
+      "colors": "d0e971e4a74def44"
+    },
+    "molten-core": {
+      "name": "Molten Core",
+      "colors": "1aa239fa53a0f1ac"
+    },
+    "mona-lisa": {
+      "name": "Mona Lisa",
+      "colors": "11223ebd6e779bc5"
+    },
+    "monet-brume": {
+      "name": "Monet — Brume",
+      "colors": "0bc7eef61c0f5637"
+    },
+    "monet-crepuscule": {
+      "name": "Monet — Crépuscule",
+      "colors": "d53fab1c57f71420"
+    },
+    "monet-effet-du-matin": {
+      "name": "Monet — Effet du Matin",
+      "colors": "52039288e249473e"
+    },
+    "monet-lumiere-doree": {
+      "name": "Monet — Lumière Dorée",
+      "colors": "eae23d8bd0fab109"
+    },
+    "monet-nympheas": {
+      "name": "Monet — Nymphéas",
+      "colors": "bfaa17677882c153"
+    },
+    "monet-plein-soleil": {
+      "name": "Monet — Plein Soleil",
+      "colors": "0bc7e5f0b8cd4625"
+    },
+    "monet-soleil-couchant": {
+      "name": "Monet — Soleil Couchant",
+      "colors": "4e557af0a69f971d"
+    },
+    "monokai-classic": {
+      "name": "Monokai Classic",
+      "colors": "78cf0958f5e57750"
+    },
+    "monokai-pro": {
+      "name": "Monokai Pro",
+      "colors": "6de9423387955a07"
+    },
+    "monokai-pro-light": {
+      "name": "Monokai Pro Light",
+      "colors": "9eefcb6a323edbf5"
+    },
+    "monokai-pro-light-sun": {
+      "name": "Monokai Pro Light Sun",
+      "colors": "0fc4972f1d3e593a"
+    },
+    "monokai-pro-machine": {
+      "name": "Monokai Pro Machine",
+      "colors": "f245f0ce95bf792a"
+    },
+    "monokai-pro-octagon": {
+      "name": "Monokai Pro Octagon",
+      "colors": "be8402ae10bd825e"
+    },
+    "monokai-pro-ristretto": {
+      "name": "Monokai Pro Ristretto",
+      "colors": "91d159e78bc7ff9d"
+    },
+    "monokai-pro-spectrum": {
+      "name": "Monokai Pro Spectrum",
+      "colors": "43a19e6121654e1d"
+    },
+    "monokai-remastered": {
+      "name": "Monokai Remastered",
+      "colors": "51c0b8c2431d282b"
+    },
+    "monokai-soda": {
+      "name": "Monokai Soda",
+      "colors": "bd2c9082df502fc4"
+    },
+    "monokai-sublimetext": {
+      "name": "Monokai SublimeText",
+      "colors": "f0c6b1c1375399cc"
+    },
+    "monokai-vivid": {
+      "name": "Monokai Vivid",
+      "colors": "c948da4591f1a12e"
+    },
+    "monospace-dark": {
+      "name": "Monospace Dark",
+      "colors": "5dc974bdac4c0197"
+    },
+    "monospace-light": {
+      "name": "Monospace Light",
+      "colors": "27e4b8e8958ae0cc"
+    },
+    "monsoon-mesa": {
+      "name": "Monsoon Mesa",
+      "colors": "c633c6ab0945a4a9"
+    },
+    "monster-mash": {
+      "name": "Monster Mash",
+      "colors": "d1c2f128b9dde4ba"
+    },
+    "moonfly": {
+      "name": "Moonfly",
+      "colors": "a9e6482ebad6971e"
+    },
+    "moonlit-graphite": {
+      "name": "Moonlit Graphite",
+      "colors": "9b9a7f9e5b1cd20e"
+    },
+    "moonwalk": {
+      "name": "Moonwalk",
+      "colors": "505d75343665b765"
+    },
+    "morocco-majorelle-dark": {
+      "name": "Morocco Majorelle (Dark)",
+      "colors": "1aa5ec6317d79290"
+    },
+    "morocco-marrakech-dark": {
+      "name": "Morocco Marrakech (Dark)",
+      "colors": "2b634e51d6ba15da"
+    },
+    "morocco-zellige-dark": {
+      "name": "Morocco Zellige (Dark)",
+      "colors": "ee231e3d1c01899b"
+    },
+    "morpheus": {
+      "name": "Morpheus",
+      "colors": "cbc09c59a807e395"
+    },
+    "moss-ember": {
+      "name": "Moss \u0026 Ember",
+      "colors": "375a0f45d954e312"
+    },
+    "moss-rose": {
+      "name": "Moss Rose",
+      "colors": "01c613fb0fda101a"
+    },
+    "moss-rose-light": {
+      "name": "Moss Rose Light",
+      "colors": "1bf7fd854160e1e2"
+    },
+    "mosslight": {
+      "name": "Mosslight",
+      "colors": "23e0b94e9ae2b82c"
+    },
+    "motel-vacancy": {
+      "name": "Motel Vacancy",
+      "colors": "7be5d9c460c06779"
+    },
+    "mouse": {
+      "name": "Mouse",
+      "colors": "59bb5ea5811d6e1e"
+    },
+    "moving-signals": {
+      "name": "Moving Signals",
+      "colors": "6c059ef8f9c19b18"
+    },
+    "mudhif-qasab-light": {
+      "name": "Mudhif Qasab (Light)",
+      "colors": "f239da7279c21d78"
+    },
+    "mudhif-qir-dark": {
+      "name": "Mudhif Qir (Dark)",
+      "colors": "64621e44d847150e"
+    },
+    "mughal-night": {
+      "name": "Mughal Night",
+      "colors": "293f777e885646e9"
+    },
+    "mughal-wasli-light": {
+      "name": "Mughal Wasli (Light)",
+      "colors": "69e484fb7a9b67fb"
+    },
+    "mulberry-room": {
+      "name": "Mulberry Room",
+      "colors": "5f97a4b594df9e17"
+    },
+    "mulberry-static": {
+      "name": "Mulberry Static",
+      "colors": "60021005cdc6146d"
+    },
+    "n0tch2k": {
+      "name": "N0Tch2K",
+      "colors": "0ad9dcfc8070a76e"
+    },
+    "nachtschicht": {
+      "name": "Nachtschicht",
+      "colors": "85a938714a206368"
+    },
+    "ndebele-mhlophe-light": {
+      "name": "Ndebele Mhlophe (Light)",
+      "colors": "675f3049fe87e137"
+    },
+    "ndebele-nzima-dark": {
+      "name": "Ndebele Nzima (Dark)",
+      "colors": "c09cd503da25047a"
+    },
+    "nebuchadnezzar": {
+      "name": "Nebuchadnezzar",
+      "colors": "c3b35bf3daec3e26"
+    },
+    "nebula-drift": {
+      "name": "Nebula Drift",
+      "colors": "8ae638b0cf8d83b3"
+    },
+    "neo": {
+      "name": "Neo",
+      "colors": "096ec02478bb5f0e"
+    },
+    "neobones-dark": {
+      "name": "Neobones Dark",
+      "colors": "95e2bc572c7cd3f7"
+    },
+    "neobones-light": {
+      "name": "Neobones Light",
+      "colors": "f62dc71a747b068d"
+    },
+    "neon": {
+      "name": "Neon",
+      "colors": "f1d2359d8479b71d"
+    },
+    "neon-analog": {
+      "name": "Neon Analog",
+      "colors": "0d086ea76f0d20b5"
+    },
+    "neon-arcade": {
+      "name": "Neon Arcade",
+      "colors": "a0c3ec35dab35694"
+    },
+    "neon-purple": {
+      "name": "Neon Purple",
+      "colors": "c72497bad9511f4f"
+    },
+    "neon-raincheck": {
+      "name": "Neon Raincheck",
+      "colors": "ac2de3ac2b66267a"
+    },
+    "neon-raincheck-after-hours": {
+      "name": "Neon Raincheck: After Hours",
+      "colors": "3c457ddf1a265ab5"
+    },
+    "neopolitan": {
+      "name": "Neopolitan",
+      "colors": "04400628329d8c3e"
+    },
+    "nephrite-forest": {
+      "name": "Nephrite Forest",
+      "colors": "093b2a59b808a8c1"
+    },
+    "nephrite-jade": {
+      "name": "Nephrite Jade",
+      "colors": "c648b269065441ac"
+    },
+    "nephrite-mint": {
+      "name": "Nephrite Mint",
+      "colors": "00e5a67e81fedb03"
+    },
+    "neutron": {
+      "name": "Neutron",
+      "colors": "84ea5e8de355021f"
+    },
+    "newsprint-fog": {
+      "name": "Newsprint Fog",
+      "colors": "56a4a7392cdb6523"
+    },
+    "nia-by-night": {
+      "name": "Nia by Night",
+      "colors": "5b5d216afc50d747"
+    },
+    "night-lion-v1": {
+      "name": "Night Lion V1",
+      "colors": "9ddc02329258fd8e"
+    },
+    "night-lion-v2": {
+      "name": "Night Lion V2",
+      "colors": "7a2dc8788e74f4f8"
+    },
+    "night-owl": {
+      "name": "Night Owl",
+      "colors": "84af7c33504aa769"
+    },
+    "night-owlish-light": {
+      "name": "Night Owlish Light",
+      "colors": "1b6dadb72a96ae63"
+    },
+    "night-pharmacy": {
+      "name": "Night Pharmacy",
+      "colors": "3d498f27ac8b6f4c"
+    },
+    "nightfall": {
+      "name": "Nightfall",
+      "colors": "aec87895fab08a6d"
+    },
+    "nightfox": {
+      "name": "Nightfox",
+      "colors": "86da2844f0728bdb"
+    },
+    "nightjar": {
+      "name": "Nightjar",
+      "colors": "748e779abee63b4d"
+    },
+    "niji": {
+      "name": "Niji",
+      "colors": "a04e52125f19f636"
+    },
+    "no-clown-fiesta": {
+      "name": "No Clown Fiesta",
+      "colors": "27dd5d18437f83bf"
+    },
+    "no-clown-fiesta-light": {
+      "name": "No Clown Fiesta Light",
+      "colors": "ba8d2ff38cd4ade3"
+    },
+    "noctis": {
+      "name": "Noctis",
+      "colors": "b662ee1478ca87fc"
+    },
+    "noctis-azureus": {
+      "name": "Noctis Azureus",
+      "colors": "7b67712bb8c53e59"
+    },
+    "noctis-bordo": {
+      "name": "Noctis Bordo",
+      "colors": "1f2ccf9fc25a064c"
+    },
+    "noctis-hibernus": {
+      "name": "Noctis Hibernus",
+      "colors": "db47912536010fd2"
+    },
+    "noctis-lilac": {
+      "name": "Noctis Lilac",
+      "colors": "6a32722892b75aca"
+    },
+    "noctis-lux": {
+      "name": "Noctis Lux",
+      "colors": "4ca0b14bd3044218"
+    },
+    "noctis-minimus": {
+      "name": "Noctis Minimus",
+      "colors": "4cc94ca409276d82"
+    },
+    "noctis-obscuro": {
+      "name": "Noctis Obscuro",
+      "colors": "98f0d5e85c3baba6"
+    },
+    "noctis-sereno": {
+      "name": "Noctis Sereno",
+      "colors": "a1f745c20287cde0"
+    },
+    "noctis-uva": {
+      "name": "Noctis Uva",
+      "colors": "010fc9f725a48fd1"
+    },
+    "noctis-viola": {
+      "name": "Noctis Viola",
+      "colors": "61cad93dbda192b7"
+    },
+    "nocturnal-winter": {
+      "name": "Nocturnal Winter",
+      "colors": "5c235a28f6f305ea"
+    },
+    "nord": {
+      "name": "Nord",
+      "colors": "2e6664c01db6a651"
+    },
+    "nord-light": {
+      "name": "Nord Light",
+      "colors": "082e23cdf82b897d"
+    },
+    "nord-wave": {
+      "name": "Nord Wave",
+      "colors": "6ca072cdb6f60229"
+    },
+    "nordfox": {
+      "name": "Nordfox",
+      "colors": "1534411af6580dd7"
+    },
+    "north-pole-post-office": {
+      "name": "North Pole Post Office",
+      "colors": "8a076081d0aa4604"
+    },
+    "north-woods": {
+      "name": "North Woods",
+      "colors": "e0ea1f08fcde6924"
+    },
+    "northstar": {
+      "name": "Northstar",
+      "colors": "507a759fe03ae6fe"
+    },
+    "nott-dagr": {
+      "name": "NOTT Dagr",
+      "colors": "5f8d657f066faa80"
+    },
+    "nott-nott": {
+      "name": "NOTT Nótt",
+      "colors": "62b38c45ae057f90"
+    },
+    "nott-rokkr": {
+      "name": "NOTT Rökkr",
+      "colors": "efe98c8e9fbd904b"
+    },
+    "novel": {
+      "name": "Novel",
+      "colors": "b879761904edf786"
+    },
+    "november-night": {
+      "name": "November Night",
+      "colors": "4877e929299aef53"
+    },
+    "novmbr": {
+      "name": "novmbr",
+      "colors": "4131de5c2754e88f"
+    },
+    "nudisia": {
+      "name": "Nudisia",
+      "colors": "408bd8b165155509"
+    },
+    "numbers-station": {
+      "name": "Numbers Station",
+      "colors": "68a382dadfa60b17"
+    },
+    "numix-dark": {
+      "name": "Numix Dark",
+      "colors": "1f9ec810891c0ce7"
+    },
+    "numix-light": {
+      "name": "Numix Light",
+      "colors": "68332a04586faaa1"
+    },
+    "nvim-dark": {
+      "name": "Nvim Dark",
+      "colors": "76d3be83ec6594f6"
+    },
+    "nvim-light": {
+      "name": "Nvim Light",
+      "colors": "0c78ed81920b27d8"
+    },
+    "oatmilk": {
+      "name": "Oatmilk",
+      "colors": "b53cf0b4789422bf"
+    },
+    "obsidian": {
+      "name": "Obsidian",
+      "colors": "6691a6424073d507"
+    },
+    "obsidian-afterhours": {
+      "name": "Obsidian Afterhours",
+      "colors": "a1fe64864df42f83"
+    },
+    "obsurdian": {
+      "name": "Obsurdian",
+      "colors": "0331716bf69699e7"
+    },
+    "ocean": {
+      "name": "Ocean",
+      "colors": "9df41e326f6e8aa0"
+    },
+    "oceanic-material": {
+      "name": "Oceanic Material",
+      "colors": "59e00b1b9170b983"
+    },
+    "oceanic-next": {
+      "name": "Oceanic Next",
+      "colors": "2790407a30d1ba03"
+    },
+    "ocotillo": {
+      "name": "Ocotillo",
+      "colors": "5d835c9c223bf041"
+    },
+    "olive-grove": {
+      "name": "Olive Grove",
+      "colors": "f534d5211a069fc6"
+    },
+    "ollie": {
+      "name": "Ollie",
+      "colors": "de16f8cef1a807f7"
+    },
+    "omisoka-quiet": {
+      "name": "Ōmisoka Quiet",
+      "colors": "768bcb0d7789f8d0"
+    },
+    "one-dark-classic-cool": {
+      "name": "One Dark Classic - Cool",
+      "colors": "ef732cb918c8ef15"
+    },
+    "one-dark-classic-cool-light": {
+      "name": "One Dark Classic - Cool Light",
+      "colors": "c1a661b18011cb1d"
+    },
+    "one-dark-classic-dark": {
+      "name": "One Dark Classic - Dark",
+      "colors": "b3cb32076b38c637"
+    },
+    "one-dark-classic-darker": {
+      "name": "One Dark Classic - Darker",
+      "colors": "506e8f344b619579"
+    },
+    "one-dark-classic-darker-light": {
+      "name": "One Dark Classic - Darker Light",
+      "colors": "e932383fd589af5b"
+    },
+    "one-dark-classic-deep": {
+      "name": "One Dark Classic - Deep",
+      "colors": "59d1dea9504cf851"
+    },
+    "one-dark-classic-deep-light": {
+      "name": "One Dark Classic - Deep Light",
+      "colors": "4e7a12a4e633c0cd"
+    },
+    "one-dark-classic-light": {
+      "name": "One Dark Classic - Light",
+      "colors": "31297a2b07685fba"
+    },
+    "one-dark-classic-warm": {
+      "name": "One Dark Classic - Warm",
+      "colors": "7fc6bd5cf5dbf5f0"
+    },
+    "one-dark-classic-warm-light": {
+      "name": "One Dark Classic - Warm Light",
+      "colors": "1f80c230fb061eb2"
+    },
+    "one-dark-classic-warmer": {
+      "name": "One Dark Classic - Warmer",
+      "colors": "84c8783cae58761c"
+    },
+    "one-dark-classic-warmer-light": {
+      "name": "One Dark Classic - Warmer Light",
+      "colors": "1093a2cf8c95ccc7"
+    },
+    "one-dark-two": {
+      "name": "One Dark Two",
+      "colors": "9f3c31859a9e38ad"
+    },
+    "one-double-dark": {
+      "name": "One Double Dark",
+      "colors": "a85a50a2aa20dba1"
+    },
+    "one-double-light": {
+      "name": "One Double Light",
+      "colors": "58db7caade387fdb"
+    },
+    "one-half-dark": {
+      "name": "One Half Dark",
+      "colors": "e2296672f089d847"
+    },
+    "one-half-light": {
+      "name": "One Half Light",
+      "colors": "40e330a892c8f27b"
+    },
+    "one-more-candle": {
+      "name": "One More Candle",
+      "colors": "13d272c20c7dbbcf"
+    },
+    "onedark-pro": {
+      "name": "OneDark-Pro",
+      "colors": "61a08fb9e03f6c6b"
+    },
+    "onenord": {
+      "name": "Onenord",
+      "colors": "030995e4d678fbe1"
+    },
+    "onenord-light": {
+      "name": "Onenord Light",
+      "colors": "a26b6138ba6506ee"
+    },
+    "opaline": {
+      "name": "Opaline",
+      "colors": "eda21bb307afdbf8"
+    },
+    "opaline-hour": {
+      "name": "Opaline Hour",
+      "colors": "7e7b444cde676623"
+    },
+    "open-sky": {
+      "name": "Open Sky",
+      "colors": "813a11516d01b79d"
+    },
+    "opencode-dark": {
+      "name": "OpenCode Dark",
+      "colors": "e537b984507e7a0f"
+    },
+    "opencode-light": {
+      "name": "OpenCode Light",
+      "colors": "914a6b3cb0e814b6"
+    },
+    "operator-mono-dark": {
+      "name": "Operator Mono Dark",
+      "colors": "8e20d05cbbc373a8"
+    },
+    "outrun-electric": {
+      "name": "Outrun Electric",
+      "colors": "fd7280107209cb2d"
+    },
+    "overnight-slumber": {
+      "name": "Overnight Slumber",
+      "colors": "3e5a6161053183cb"
+    },
+    "overprint-night": {
+      "name": "Overprint Night",
+      "colors": "471a0004511900ec"
+    },
+    "owl": {
+      "name": "owl",
+      "colors": "3625eed543d11e0d"
+    },
+    "oxblood": {
+      "name": "Oxblood",
+      "colors": "853ca4868b0170f8"
+    },
+    "oxide": {
+      "name": "Oxide",
+      "colors": "e8c740e65fe75d73"
+    },
+    "oxocarbon": {
+      "name": "Oxocarbon",
+      "colors": "66b4639853e5b6fc"
+    },
+    "oxocarbon-grey": {
+      "name": "Oxocarbon Grey",
+      "colors": "03aab080a1ad25e3"
+    },
+    "ozz-s-blizzard": {
+      "name": "Ozz's Blizzard",
+      "colors": "c6963a3fa8f5aa62"
+    },
+    "painted-desert": {
+      "name": "Painted Desert",
+      "colors": "48b4603e7b0b1d3c"
+    },
+    "pale-night-hc": {
+      "name": "Pale Night Hc",
+      "colors": "2f363a25f30cda9a"
+    },
+    "pandora": {
+      "name": "Pandora",
+      "colors": "7bc07c4344befa05"
+    },
+    "paper-crane": {
+      "name": "Paper Crane",
+      "colors": "6d3c590002dcc98c"
+    },
+    "paper-crane-midnight-ink": {
+      "name": "Paper Crane: Midnight Ink",
+      "colors": "d4a97ccad2825c69"
+    },
+    "paper-tiger": {
+      "name": "Paper Tiger",
+      "colors": "89e1a8faeecdaa42"
+    },
+    "paraiso-dark": {
+      "name": "Paraiso Dark",
+      "colors": "a3b7f26e78041272"
+    },
+    "paranoid-circuit": {
+      "name": "Paranoid Circuit",
+      "colors": "a25aefe28aa4dedd"
+    },
+    "parchment": {
+      "name": "Parchment",
+      "colors": "f008c53518fbe412"
+    },
+    "patina": {
+      "name": "Patina",
+      "colors": "4950383c9592c7ea"
+    },
+    "patina-dark": {
+      "name": "Patina Dark",
+      "colors": "7b753f50f752792e"
+    },
+    "patina-dark-soft": {
+      "name": "Patina Dark Soft",
+      "colors": "9ef5b601216c4374"
+    },
+    "patina-lichen": {
+      "name": "Patina Lichen",
+      "colors": "4746f33dd85c6278"
+    },
+    "patina-light": {
+      "name": "Patina Light",
+      "colors": "1719d3d92c64c4e7"
+    },
+    "patina-moss": {
+      "name": "Patina Moss",
+      "colors": "3ecfeed8cef6e53b"
+    },
+    "patina-stellar": {
+      "name": "Patina Stellar",
+      "colors": "12a07bdd0b5f268f"
+    },
+    "paul-millr": {
+      "name": "Paul Millr",
+      "colors": "cd99e69bd40b0359"
+    },
+    "peach-parasol": {
+      "name": "Peach Parasol",
+      "colors": "45eeb1075b2ebb4e"
+    },
+    "peacock-soiree": {
+      "name": "Peacock Soirée",
+      "colors": "c0202558aa9dd3b4"
+    },
+    "pecan-pie": {
+      "name": "Pecan Pie",
+      "colors": "4844b49ea502b0ed"
+    },
+    "pelton-ahmi-in-egypt": {
+      "name": "Pelton — Ahmi in Egypt",
+      "colors": "6b69e1395b580a73"
+    },
+    "pelton-messengers": {
+      "name": "Pelton — Messengers",
+      "colors": "843245e2cca3a8e3"
+    },
+    "pelton-orbits": {
+      "name": "Pelton — Orbits",
+      "colors": "3177b034aacaa7ef"
+    },
+    "pelton-sea-change": {
+      "name": "Pelton — Sea Change",
+      "colors": "b2df04bbb0b2a889"
+    },
+    "pelton-tall-ginger": {
+      "name": "Pelton — Tall Ginger",
+      "colors": "50a4706d96e0c56c"
+    },
+    "pelton-the-fountains": {
+      "name": "Pelton — The Fountains",
+      "colors": "0128d19a309645ef"
+    },
+    "pelton-winter": {
+      "name": "Pelton — Winter",
+      "colors": "6e40b328ca130373"
+    },
+    "pencil-dark": {
+      "name": "Pencil Dark",
+      "colors": "a329d22d11e3bd4b"
+    },
+    "pencil-light": {
+      "name": "Pencil Light",
+      "colors": "70493c5586640c41"
+    },
+    "penumbra-dark": {
+      "name": "Penumbra Dark",
+      "colors": "872b8790df9f41e7"
+    },
+    "penumbra-dark-plus": {
+      "name": "Penumbra Dark+",
+      "colors": "37da37b39572096e"
+    },
+    "penumbra-dark-plus-plus": {
+      "name": "Penumbra Dark++",
+      "colors": "0801994f970ba9d0"
+    },
+    "penumbra-dark-plus-plus-semantic-6": {
+      "name": "Penumbra Dark++ (Semantic 6)",
+      "colors": "5a110f74679d6aeb"
+    },
+    "penumbra-dark-plus-semantic-6": {
+      "name": "Penumbra Dark+ (Semantic 6)",
+      "colors": "2a68b48bea9840a9"
+    },
+    "penumbra-dark-semantic-6": {
+      "name": "Penumbra Dark (Semantic 6)",
+      "colors": "addf295a0c37cb86"
+    },
+    "penumbra-light": {
+      "name": "Penumbra Light",
+      "colors": "aa8004f5832e7f6c"
+    },
+    "penumbra-light-semantic-6": {
+      "name": "Penumbra Light (Semantic 6)",
+      "colors": "14cc8c58f196d882"
+    },
+    "peppermint": {
+      "name": "Peppermint",
+      "colors": "28ee9ad530ad13e8"
+    },
+    "peppermint-plot": {
+      "name": "Peppermint Plot",
+      "colors": "51d050308a2bdb14"
+    },
+    "periwinkle-postscript": {
+      "name": "Periwinkle Postscript",
+      "colors": "7523bcbfe0a20057"
+    },
+    "peru-kulli-dark": {
+      "name": "Peru Kulli (Dark)",
+      "colors": "6109c8b1cb9b4099"
+    },
+    "peru-puka-dark": {
+      "name": "Peru Puka (Dark)",
+      "colors": "1fc49a46a2c3ea7a"
+    },
+    "petrified": {
+      "name": "Petrified",
+      "colors": "2731cc2a6ed36049"
+    },
+    "petrol-hours": {
+      "name": "Petrol Hours",
+      "colors": "870f20d8e3e46f14"
+    },
+    "petrol-lagoon": {
+      "name": "Petrol Lagoon",
+      "colors": "9e48efb9771b51dc"
+    },
+    "phala-green-dark": {
+      "name": "Phala Green Dark",
+      "colors": "aacfae6d56315d5a"
+    },
+    "pharaoh-s-voltage": {
+      "name": "Pharaoh's Voltage",
+      "colors": "2b737367d5259e48"
+    },
+    "phosglow": {
+      "name": "Phosglow",
+      "colors": "5437f84866b22c25"
+    },
+    "piatto-light": {
+      "name": "Piatto Light",
+      "colors": "c429c7690837aa7c"
+    },
+    "pierre-dark": {
+      "name": "Pierre Dark",
+      "colors": "06207ce3c2d770b1"
+    },
+    "pierre-light": {
+      "name": "Pierre Light",
+      "colors": "cac37acbb2756142"
+    },
+    "pigment-ink": {
+      "name": "Pigment Ink",
+      "colors": "7795ba9f5323a1c7"
+    },
+    "pigment-paper": {
+      "name": "Pigment Paper",
+      "colors": "a4f774e0e2831a43"
+    },
+    "pilgrim-hat": {
+      "name": "Pilgrim Hat",
+      "colors": "bc67b68c258c8b18"
+    },
+    "pilgrim-linen": {
+      "name": "Pilgrim Linen",
+      "colors": "d4e9414672504438"
+    },
+    "pissed-off-pancakes": {
+      "name": "Pissed Off Pancakes",
+      "colors": "b194cf6b7e559295"
+    },
+    "pistachio-prive": {
+      "name": "Pistachio Prive",
+      "colors": "8f12b00dcde097ca"
+    },
+    "pnevma": {
+      "name": "Pnevma",
+      "colors": "b72ec90f008b047f"
+    },
+    "podhale-klobuk-dark": {
+      "name": "Podhale Kłobuk (Dark)",
+      "colors": "b9c18697da216d28"
+    },
+    "podhale-sukno-light": {
+      "name": "Podhale Sukno (Light)",
+      "colors": "35daeda28eefc609"
+    },
+    "poimandres": {
+      "name": "Poimandres",
+      "colors": "b840ea9c2b0efe2b"
+    },
+    "poimandres-darker": {
+      "name": "Poimandres Darker",
+      "colors": "cd995030ed86662f"
+    },
+    "poimandres-storm": {
+      "name": "Poimandres Storm",
+      "colors": "b952392494c0101c"
+    },
+    "poimandres-white": {
+      "name": "Poimandres White",
+      "colors": "021132bb359d517d"
+    },
+    "poison-apple": {
+      "name": "Poison Apple",
+      "colors": "b5b151807459c18c"
+    },
+    "poltergeist": {
+      "name": "Poltergeist",
+      "colors": "d2699bf8c692b8a9"
+    },
+    "pomelo-terrace": {
+      "name": "Pomelo Terrace",
+      "colors": "3f8396aab7864554"
+    },
+    "popping-and-locking": {
+      "name": "Popping And Locking",
+      "colors": "2bc75fd8ec67d4bf"
+    },
+    "porcelain": {
+      "name": "Porcelain",
+      "colors": "17dff5c5c80173b2"
+    },
+    "porcelain-field": {
+      "name": "Porcelain Field",
+      "colors": "409ff836c4a8850c"
+    },
+    "possessed-toaster": {
+      "name": "Possessed Toaster",
+      "colors": "fb814fc6ec24ee60"
+    },
+    "powershell": {
+      "name": "Powershell",
+      "colors": "33e69baa3f6ddc67"
+    },
+    "precious-pupp": {
+      "name": "Precious Pupp",
+      "colors": "8a123c45652a6db3"
+    },
+    "presents-tense": {
+      "name": "Presents Tense",
+      "colors": "984f76ae247cb31a"
+    },
+    "prickly-pear": {
+      "name": "Prickly Pear",
+      "colors": "010fe11057b24f2d"
+    },
+    "primary": {
+      "name": "Primary",
+      "colors": "7e8a3ddf8304a632"
+    },
+    "prince-of-barkness": {
+      "name": "Prince of Barkness",
+      "colors": "dc63bd9c903a7a36"
+    },
+    "prince-of-darkness": {
+      "name": "Prince of Darkness",
+      "colors": "236436a632107bab"
+    },
+    "prism": {
+      "name": "Prism",
+      "colors": "fa9ad4f0873a988e"
+    },
+    "prismatica": {
+      "name": "Prismatica",
+      "colors": "43e54f760a3776c3"
+    },
+    "pro": {
+      "name": "Pro",
+      "colors": "0627a06befe1dc0c"
+    },
+    "pro-light": {
+      "name": "Pro Light",
+      "colors": "3d1e12fab579dc64"
+    },
+    "pueblo-night": {
+      "name": "Pueblo Night",
+      "colors": "0b757c08ab2a24e7"
+    },
+    "pumpkin-patch": {
+      "name": "Pumpkin Patch",
+      "colors": "aec2b22e11360fcc"
+    },
+    "pumpkin-pie": {
+      "name": "Pumpkin Pie",
+      "colors": "7259e0728f544c07"
+    },
+    "pumpkin-spice": {
+      "name": "Pumpkin Spice",
+      "colors": "f2097a569fe51ae5"
+    },
+    "punjab-basant-light": {
+      "name": "Punjab Basant (Light)",
+      "colors": "186d575045313b0b"
+    },
+    "punjab-phulkari-dark": {
+      "name": "Punjab Phulkari (Dark)",
+      "colors": "2900d2da04da3149"
+    },
+    "puppet-s-master": {
+      "name": "Puppet's Master",
+      "colors": "f27adde92c595817"
+    },
+    "purple-portal": {
+      "name": "Purple Portal",
+      "colors": "75b5678f03add11c"
+    },
+    "purple-rain": {
+      "name": "Purple Rain",
+      "colors": "b91b806ddff3c694"
+    },
+    "purplepeter": {
+      "name": "Purplepeter",
+      "colors": "860bb3219055d1b2"
+    },
+    "pyrokai": {
+      "name": "Pyrokai",
+      "colors": "9666ffb229d0a2f7"
+    },
+    "pyrokai-light": {
+      "name": "Pyrokai Light",
+      "colors": "55ec766c573003fb"
+    },
+    "quiet-momentum": {
+      "name": "Quiet Momentum",
+      "colors": "14b7c0887ef74de3"
+    },
+    "quiet-momentum-lavender": {
+      "name": "Quiet Momentum Lavender",
+      "colors": "fdbb4d7020c3c65f"
+    },
+    "quiet-sage": {
+      "name": "Quiet Sage",
+      "colors": "982ff087ddce2f29"
+    },
+    "radicalreborn": {
+      "name": "RadicalReborn",
+      "colors": "77a8d5fb65489521"
+    },
+    "rain-on-zinc": {
+      "name": "Rain on Zinc",
+      "colors": "f66543ca8d2b816d"
+    },
+    "rainbows-and-unicorns": {
+      "name": "Rainbows and Unicorns",
+      "colors": "0d19e410092d8651"
+    },
+    "rainbows-and-unicorns-arcade": {
+      "name": "Rainbows and Unicorns Arcade",
+      "colors": "ac61c7ca16b4ef3f"
+    },
+    "rainbows-and-unicorns-den": {
+      "name": "Rainbows and Unicorns Den",
+      "colors": "d462f05e8a049018"
+    },
+    "rainbows-and-unicorns-ega-85": {
+      "name": "Rainbows and Unicorns EGA 85",
+      "colors": "f37a472aa55fcf4c"
+    },
+    "rainbows-and-unicorns-mane": {
+      "name": "Rainbows and Unicorns Mane",
+      "colors": "5c5f3a019889e151"
+    },
+    "rainbows-and-unicorns-miami": {
+      "name": "Rainbows and Unicorns Miami",
+      "colors": "c6976be18ffb126c"
+    },
+    "rainbows-and-unicorns-paper-white": {
+      "name": "Rainbows and Unicorns Paper White",
+      "colors": "c4b9a1c1979ba8fd"
+    },
+    "rainbows-and-unicorns-sorbet": {
+      "name": "Rainbows and Unicorns Sorbet",
+      "colors": "ca38ef164f6349c5"
+    },
+    "rainbows-and-unicorns-vhs": {
+      "name": "Rainbows and Unicorns VHS",
+      "colors": "d70bba5dee6711cd"
+    },
+    "rainbows-and-unicorns-workbench": {
+      "name": "Rainbows and Unicorns Workbench",
+      "colors": "223952eb591ae4aa"
+    },
+    "rajasthan-blue-city-dark": {
+      "name": "Rajasthan Blue City (Dark)",
+      "colors": "cf43b2dc861ce33e"
+    },
+    "rajasthan-pink-city-light": {
+      "name": "Rajasthan Pink City (Light)",
+      "colors": "a9a4308f47f5d843"
+    },
+    "rapture": {
+      "name": "Rapture",
+      "colors": "33944cf1c39e753a"
+    },
+    "raycast-dark": {
+      "name": "Raycast Dark",
+      "colors": "9363c17b7c2668c3"
+    },
+    "raycast-light": {
+      "name": "Raycast Light",
+      "colors": "48ebaa81d8f6d6b2"
+    },
+    "rebecca": {
+      "name": "Rebecca",
+      "colors": "d52e536b111b71d2"
+    },
+    "red-alert": {
+      "name": "Red Alert",
+      "colors": "48974b15395a1ed3"
+    },
+    "red-pill": {
+      "name": "Red Pill",
+      "colors": "de677939c57f041e"
+    },
+    "red-planet": {
+      "name": "Red Planet",
+      "colors": "0fefc3af1d3f4e09"
+    },
+    "red-rock": {
+      "name": "Red Rock",
+      "colors": "60331f27f649bcad"
+    },
+    "red-sands": {
+      "name": "Red Sands",
+      "colors": "61d7e9eb35e3b3bd"
+    },
+    "redacted": {
+      "name": "Redacted",
+      "colors": "0322c95ad5e55f67"
+    },
+    "relaxed": {
+      "name": "Relaxed",
+      "colors": "6caac2c971f433e3"
+    },
+    "retro": {
+      "name": "Retro",
+      "colors": "8baee6972d7c51ae"
+    },
+    "retro-legends": {
+      "name": "Retro Legends",
+      "colors": "5bb79b813110b7d5"
+    },
+    "returning-light": {
+      "name": "Returning Light",
+      "colors": "f9e9d1d3290915f9"
+    },
+    "rhoads-concord": {
+      "name": "Rhoads Concord",
+      "colors": "65930f94c263a5a3"
+    },
+    "rhoads-insipired": {
+      "name": "Rhoads Insipired",
+      "colors": "b9e66f6a5014faf3"
+    },
+    "rhoads-legacy": {
+      "name": "Rhoads Legacy",
+      "colors": "ada1fbf98445cb52"
+    },
+    "rhoads-lp": {
+      "name": "Rhoads LP",
+      "colors": "91667a593f03f973"
+    },
+    "rhoads-rr-black": {
+      "name": "Rhoads RR Black",
+      "colors": "4e27adc1838a78fe"
+    },
+    "rhoads-tribute": {
+      "name": "Rhoads Tribute",
+      "colors": "951c92c3918600e0"
+    },
+    "ribbon-return": {
+      "name": "Ribbon \u0026 Return",
+      "colors": "1502dad5510f9fca"
+    },
+    "ride-the-current": {
+      "name": "Ride the Current",
+      "colors": "984a6042cb84e34b"
+    },
+    "riley-cataract": {
+      "name": "Riley — Cataract",
+      "colors": "5e9db3aa81b8822c"
+    },
+    "riley-fall": {
+      "name": "Riley — Fall",
+      "colors": "7d1087cca4a78b91"
+    },
+    "riley-ka": {
+      "name": "Riley — Ka",
+      "colors": "d6c77a1a4c18fe56"
+    },
+    "riley-late-morning": {
+      "name": "Riley — Late Morning",
+      "colors": "ed5bdcf4b0cd8b8c"
+    },
+    "riley-nataraja": {
+      "name": "Riley — Nataraja",
+      "colors": "05c660cbc74a12f1"
+    },
+    "riley-red-with-red-1": {
+      "name": "Riley — Red with Red 1",
+      "colors": "7c53594525901316"
+    },
+    "riley-to-a-summer-s-day": {
+      "name": "Riley — To a Summer's Day",
+      "colors": "166d6325444ed42e"
+    },
+    "rippedcasts": {
+      "name": "Rippedcasts",
+      "colors": "5fa76fd82f8c87c3"
+    },
+    "roast-turkey": {
+      "name": "Roast Turkey",
+      "colors": "97ae348fdb6516be"
+    },
+    "rose-pine": {
+      "name": "Rose Pine",
+      "colors": "23075d6407b3e9f0"
+    },
+    "rose-pine-dawn": {
+      "name": "Rose Pine Dawn",
+      "colors": "4b9d68bc9f5ed906"
+    },
+    "rose-pine-moon": {
+      "name": "Rose Pine Moon",
+      "colors": "09969baac980a7e1"
+    },
+    "rose-quartz-fizz": {
+      "name": "Rose Quartz Fizz",
+      "colors": "96429488b94ca61a"
+    },
+    "rosewater": {
+      "name": "Rosewater",
+      "colors": "ae1ce0aef7e33ec6"
+    },
+    "rosewood-ink": {
+      "name": "Rosewood Ink",
+      "colors": "6181bc5eea099e34"
+    },
+    "rothko-black-and-gray": {
+      "name": "Rothko — Black and Gray",
+      "colors": "080439eb611abba9"
+    },
+    "rothko-blue-and-gray": {
+      "name": "Rothko — Blue and Gray",
+      "colors": "d146f0dad44ac080"
+    },
+    "rothko-blue-divided-by-blue": {
+      "name": "Rothko — Blue Divided by Blue",
+      "colors": "ccc2f7feb861be91"
+    },
+    "rothko-four-darks-in-red": {
+      "name": "Rothko — Four Darks in Red",
+      "colors": "b562d27f539684c8"
+    },
+    "rothko-no-4": {
+      "name": "Rothko — No. 4",
+      "colors": "010cf811c99349c1"
+    },
+    "rothko-untitled-1957": {
+      "name": "Rothko — Untitled 1957",
+      "colors": "de104cf0b4dd9b38"
+    },
+    "rothko-untitled-1969": {
+      "name": "Rothko — Untitled 1969",
+      "colors": "aa5a49b9d2c787cf"
+    },
+    "rouge-2": {
+      "name": "Rouge 2",
+      "colors": "0ea3846da22471c4"
+    },
+    "royal": {
+      "name": "Royal",
+      "colors": "4139d116007083be"
+    },
+    "royal-rhapsody": {
+      "name": "Royal Rhapsody",
+      "colors": "21a8c48112410385"
+    },
+    "rudolph-the-red-nosed-renderer": {
+      "name": "Rudolph the Red-Nosed Renderer",
+      "colors": "8c2363445cb00921"
+    },
+    "ryuuko": {
+      "name": "Ryuuko",
+      "colors": "b912f8c90eb11a8b"
+    },
+    "safety-glass": {
+      "name": "Safety Glass",
+      "colors": "22ba0bc303ef99f8"
+    },
+    "saffron-nightfall": {
+      "name": "Saffron Nightfall",
+      "colors": "2474b196e99a1e6f"
+    },
+    "sage-stuffing": {
+      "name": "Sage Stuffing",
+      "colors": "548345965f30aca2"
+    },
+    "saguaro": {
+      "name": "Saguaro",
+      "colors": "c25ca63a549096b4"
+    },
+    "saint-lucia-morning": {
+      "name": "Saint Lucia Morning",
+      "colors": "97917ba8ad6e0489"
+    },
+    "sakura": {
+      "name": "Sakura",
+      "colors": "1d012102328de7f9"
+    },
+    "salem": {
+      "name": "Salem",
+      "colors": "e6ec23ee6a579797"
+    },
+    "sandstone": {
+      "name": "Sandstone",
+      "colors": "cb90b84d25dea037"
+    },
+    "sandstone-classic": {
+      "name": "Sandstone Classic",
+      "colors": "be67dd9cbaaa6f05"
+    },
+    "sandstone-ink": {
+      "name": "Sandstone Ink",
+      "colors": "fec1def8ede27a3b"
+    },
+    "sandstone-warm": {
+      "name": "Sandstone Warm",
+      "colors": "98b98058328ee9d0"
+    },
+    "santa-syntax": {
+      "name": "Santa Syntax",
+      "colors": "461ab0806626f880"
+    },
+    "sapphire-marquee": {
+      "name": "Sapphire Marquee",
+      "colors": "4231c45507a2935a"
+    },
+    "sardinia-camisa-light": {
+      "name": "Sardinia Camisa (Light)",
+      "colors": "723ba11d1211857d"
+    },
+    "sardinia-orbace-dark": {
+      "name": "Sardinia Orbace (Dark)",
+      "colors": "3c433a1b7cc35096"
+    },
+    "sauber": {
+      "name": "Sauber",
+      "colors": "a41db8d2a96db7f6"
+    },
+    "scabos-sand": {
+      "name": "Scabos Sand",
+      "colors": "6e940b1224f03280"
+    },
+    "scarlet-protocol": {
+      "name": "Scarlet Protocol",
+      "colors": "4a7ee62b78acc68c"
+    },
+    "sea-glass": {
+      "name": "Sea Glass",
+      "colors": "6e2ffe863b62b6a6"
+    },
+    "sea-shells": {
+      "name": "Sea Shells",
+      "colors": "a8be1f7b66dd2df3"
+    },
+    "seafoam-pastel": {
+      "name": "Seafoam Pastel",
+      "colors": "001e57f7a6d2605c"
+    },
+    "seance": {
+      "name": "Seance",
+      "colors": "eda1427f2b863ec4"
+    },
+    "secret-squirrel": {
+      "name": "Secret Squirrel",
+      "colors": "fb8e9802fcf89b92"
+    },
+    "sedona": {
+      "name": "Sedona",
+      "colors": "91af42d3e4e674d3"
+    },
+    "seedflip-abyss": {
+      "name": "SeedFlip Abyss",
+      "colors": "cddd339dd1e7c668"
+    },
+    "seedflip-amethyst": {
+      "name": "SeedFlip Amethyst",
+      "colors": "541a13fd2aa9c47a"
+    },
+    "seedflip-canopy": {
+      "name": "SeedFlip Canopy",
+      "colors": "a16229ae63dfc3ee"
+    },
+    "seedflip-carbon": {
+      "name": "SeedFlip Carbon",
+      "colors": "e1d28ef7d9c91599"
+    },
+    "seedflip-coral": {
+      "name": "SeedFlip Coral",
+      "colors": "39db9cb465916daa"
+    },
+    "seedflip-ember": {
+      "name": "SeedFlip Ember",
+      "colors": "1805112cd5c45dc4"
+    },
+    "seedflip-glacier": {
+      "name": "SeedFlip Glacier",
+      "colors": "847b86b4cb6b4485"
+    },
+    "seedflip-inkwell": {
+      "name": "SeedFlip Inkwell",
+      "colors": "1db213a254fa6bbe"
+    },
+    "seedflip-ivory": {
+      "name": "SeedFlip Ivory",
+      "colors": "ffe46ab955b74660"
+    },
+    "seedflip-nightfall": {
+      "name": "SeedFlip Nightfall",
+      "colors": "539b418f8d13e7ba"
+    },
+    "seedflip-phosphor": {
+      "name": "SeedFlip Phosphor",
+      "colors": "3259cff230f49e4a"
+    },
+    "seedflip-pulse": {
+      "name": "SeedFlip Pulse",
+      "colors": "fb633be914c86cee"
+    },
+    "seedflip-ultraviolet": {
+      "name": "SeedFlip Ultraviolet",
+      "colors": "36487070ebb766d1"
+    },
+    "seedflip-voltage": {
+      "name": "SeedFlip Voltage",
+      "colors": "1458dc4c2f6e382e"
+    },
+    "seedflip-wavelength": {
+      "name": "SeedFlip Wavelength",
+      "colors": "79fd660d0007a6e0"
+    },
+    "selenized-black": {
+      "name": "Selenized Black",
+      "colors": "b57db4c88be59016"
+    },
+    "selenized-dark": {
+      "name": "Selenized Dark",
+      "colors": "fee3774e8c192dd4"
+    },
+    "selenized-light": {
+      "name": "Selenized Light",
+      "colors": "bacd8641a7b0bfc9"
+    },
+    "seoulbones-dark": {
+      "name": "Seoulbones Dark",
+      "colors": "dc17ece21281c33c"
+    },
+    "seoulbones-light": {
+      "name": "Seoulbones Light",
+      "colors": "1bdf3d1c293d13b7"
+    },
+    "sequoia-monochrome-dark": {
+      "name": "Sequoia Monochrome Dark",
+      "colors": "ce93f1a70e3aa760"
+    },
+    "sequoia-monochrome-light": {
+      "name": "Sequoia Monochrome Light",
+      "colors": "42e4e62e24830279"
+    },
+    "sequoia-moonlight-dark": {
+      "name": "Sequoia Moonlight Dark",
+      "colors": "fb424dfbfe819c32"
+    },
+    "sequoia-moonlight-light": {
+      "name": "Sequoia Moonlight Light",
+      "colors": "66d308e48aea3a78"
+    },
+    "sequoia-retro-dark": {
+      "name": "Sequoia Retro Dark",
+      "colors": "c77502ed29be9f19"
+    },
+    "sequoia-retro-light": {
+      "name": "Sequoia Retro Light",
+      "colors": "bdfec20e590abf94"
+    },
+    "serendipity-midnight": {
+      "name": "Serendipity Midnight",
+      "colors": "e4f59544705b87a9"
+    },
+    "serendipity-morning": {
+      "name": "Serendipity Morning",
+      "colors": "537a869e60c5a16d"
+    },
+    "serendipity-sunset": {
+      "name": "Serendipity Sunset",
+      "colors": "aa46e9521b382704"
+    },
+    "seti": {
+      "name": "Seti",
+      "colors": "ec7743940f19a5a8"
+    },
+    "shades-of-purple": {
+      "name": "Shades Of Purple",
+      "colors": "22bee16d7a86ccaf"
+    },
+    "shaker-plaster-light": {
+      "name": "Shaker Plaster (Light)",
+      "colors": "59a44a3ed21b54aa"
+    },
+    "shaker-prussian-dark": {
+      "name": "Shaker Prussian (Dark)",
+      "colors": "790584279484a44b"
+    },
+    "shaman": {
+      "name": "Shaman",
+      "colors": "42a848f1f724e711"
+    },
+    "shirley-s-shop": {
+      "name": "Shirley's Shop",
+      "colors": "7d681d6077aec0fa"
+    },
+    "shokunin": {
+      "name": "Shokunin",
+      "colors": "01e56ca0cc10fbc6"
+    },
+    "shuimo-day": {
+      "name": "Shuimo Day",
+      "colors": "f863fea4fbcc8ce8"
+    },
+    "shuimo-night": {
+      "name": "Shuimo Night",
+      "colors": "cc0705b2e5fc03e6"
+    },
+    "sierra-gold": {
+      "name": "Sierra Gold",
+      "colors": "5122a007b29fd3bb"
+    },
+    "signal-ghost": {
+      "name": "Signal Ghost",
+      "colors": "f6036a233dff0ff4"
+    },
+    "silent-empire": {
+      "name": "Silent Empire",
+      "colors": "8fc056b342da3cab"
+    },
+    "silent-night-shift": {
+      "name": "Silent Night Shift",
+      "colors": "ffa547db2584ce2d"
+    },
+    "silkcircuit-dawn": {
+      "name": "SilkCircuit Dawn",
+      "colors": "7d2256029b5df51b"
+    },
+    "silkcircuit-glow": {
+      "name": "SilkCircuit Glow",
+      "colors": "4b097dfde3c409bb"
+    },
+    "silkcircuit-neon": {
+      "name": "SilkCircuit Neon",
+      "colors": "f0af412c0df76833"
+    },
+    "silkcircuit-soft": {
+      "name": "SilkCircuit Soft",
+      "colors": "102c2020baa7835b"
+    },
+    "silkcircuit-vibrant": {
+      "name": "SilkCircuit Vibrant",
+      "colors": "e1c68b16f09a2fc7"
+    },
+    "silver-shamash": {
+      "name": "Silver Shamash",
+      "colors": "e5140bca77d81d4b"
+    },
+    "skylark": {
+      "name": "Skylark",
+      "colors": "c94722865de217af"
+    },
+    "slate": {
+      "name": "Slate",
+      "colors": "d58a7fea15041bc1"
+    },
+    "sleepy-hollow": {
+      "name": "Sleepy Hollow",
+      "colors": "3788ec5cdf3990c2"
+    },
+    "sleigh-ride": {
+      "name": "Sleigh Ride",
+      "colors": "9268a5d2d0f36c6e"
+    },
+    "slomp": {
+      "name": "SLOMP",
+      "colors": "7a6d5e35e3dd5410"
+    },
+    "smartphone": {
+      "name": "Smartphone",
+      "colors": "9098972a0d9b8a9f"
+    },
+    "smoke-on-the-terminal": {
+      "name": "Smoke on the Terminal",
+      "colors": "66973a18ac2ea8d9"
+    },
+    "smyck": {
+      "name": "Smyck",
+      "colors": "ec51b7c251f6768c"
+    },
+    "snazzy": {
+      "name": "Snazzy",
+      "colors": "34a55d1b0385be83"
+    },
+    "snazzy-soft": {
+      "name": "Snazzy Soft",
+      "colors": "5311deab8a51b08c"
+    },
+    "snipe": {
+      "name": "Snipe",
+      "colors": "c33c36e9363b18ba"
+    },
+    "snorky": {
+      "name": "Snorky",
+      "colors": "28f44725aa2ca253"
+    },
+    "snowglobe-stories": {
+      "name": "Snowglobe Stories",
+      "colors": "7fdab5dcd85c5375"
+    },
+    "soft-server": {
+      "name": "Soft Server",
+      "colors": "b06b5503eb0b0886"
+    },
+    "solar-flare": {
+      "name": "Solar Flare",
+      "colors": "1f6fbd55cbcdf230"
+    },
+    "solarized-darcula": {
+      "name": "Solarized Darcula",
+      "colors": "401b5e105133d15f"
+    },
+    "solarized-dark-higher-contrast": {
+      "name": "Solarized Dark Higher Contrast",
+      "colors": "7bb4e9c606dd238c"
+    },
+    "solarized-dark-patched": {
+      "name": "Solarized Dark Patched",
+      "colors": "bcc624e0b4ab453c"
+    },
+    "solarized-osaka-night": {
+      "name": "Solarized Osaka Night",
+      "colors": "b4890703f0b18394"
+    },
+    "sonokai": {
+      "name": "Sonokai",
+      "colors": "788cd27a7758c452"
+    },
+    "sonoran-afterglow": {
+      "name": "Sonoran Afterglow",
+      "colors": "13e2da3f8f088dd0"
+    },
+    "sonoran-blue-hour": {
+      "name": "Sonoran Blue Hour",
+      "colors": "fc449f090c1d7cb3"
+    },
+    "sonoran-dusk": {
+      "name": "Sonoran Dusk",
+      "colors": "182f7e555813806b"
+    },
+    "sour-grapes": {
+      "name": "Sour Grapes",
+      "colors": "1136b17e888ecd34"
+    },
+    "spacedust": {
+      "name": "Spacedust",
+      "colors": "b837fadba871d0d2"
+    },
+    "spacegray": {
+      "name": "Spacegray",
+      "colors": "ba701d4071c6cc6c"
+    },
+    "spacegray-bright": {
+      "name": "Spacegray Bright",
+      "colors": "e6d42d9982067c7f"
+    },
+    "spacegray-eighties": {
+      "name": "Spacegray Eighties",
+      "colors": "3346f0d7625bf445"
+    },
+    "spacegray-eighties-dull": {
+      "name": "Spacegray Eighties Dull",
+      "colors": "9bd63a27a18a7457"
+    },
+    "spiderman": {
+      "name": "Spiderman",
+      "colors": "8f4f1083c6577028"
+    },
+    "splits-clubhouse": {
+      "name": "Splits Clubhouse",
+      "colors": "bfe87f11e9c3eb77"
+    },
+    "spring": {
+      "name": "Spring",
+      "colors": "8cbe65af94700ea8"
+    },
+    "springfield-resident": {
+      "name": "Springfield Resident",
+      "colors": "b18565e8828ce029"
+    },
+    "springfield-resident-hight-contrast": {
+      "name": "Springfield Resident Hight Contrast",
+      "colors": "efafbc18bd85feda"
+    },
+    "square": {
+      "name": "Square",
+      "colors": "cc6824716211c594"
+    },
+    "squintless": {
+      "name": "Squintless",
+      "colors": "ea786742cb3ab629"
+    },
+    "squirrelsong-dark": {
+      "name": "Squirrelsong Dark",
+      "colors": "08631329512e17c5"
+    },
+    "srcery": {
+      "name": "Srcery",
+      "colors": "a211a8f47cd573f5"
+    },
+    "stag-dark": {
+      "name": "Stag Dark",
+      "colors": "839924036afef468"
+    },
+    "stairway-skies": {
+      "name": "Stairway Skies",
+      "colors": "1a475891b99f9ca3"
+    },
+    "stardust-voltage": {
+      "name": "Stardust Voltage",
+      "colors": "659bd1330701e27f"
+    },
+    "starlight": {
+      "name": "Starlight",
+      "colors": "e1cf4b882defe6f1"
+    },
+    "static-memory": {
+      "name": "Static Memory",
+      "colors": "d5f2566919a3e056"
+    },
+    "static-noir": {
+      "name": "Static Noir",
+      "colors": "784317ddee7482ac"
+    },
+    "stillwater": {
+      "name": "Stillwater",
+      "colors": "c6b04c0a1760c448"
+    },
+    "stone": {
+      "name": "Stone",
+      "colors": "b20d31035d2a1c51"
+    },
+    "stranger-theme-dimension-x": {
+      "name": "Stranger Theme Dimension X",
+      "colors": "18ae1a3d68cdc51e"
+    },
+    "stranger-theme-hawkins": {
+      "name": "Stranger Theme Hawkins",
+      "colors": "98fb7460a358d24c"
+    },
+    "stranger-theme-starcourt": {
+      "name": "Stranger Theme Starcourt",
+      "colors": "d45170eaff410ce7"
+    },
+    "stranger-theme-the-lab": {
+      "name": "Stranger Theme The Lab",
+      "colors": "8852b4a7fefe34a0"
+    },
+    "stranger-theme-tigers": {
+      "name": "Stranger Theme Tigers",
+      "colors": "0346dd1b7f016dfe"
+    },
+    "stranger-theme-upside-down": {
+      "name": "Stranger Theme Upside Down",
+      "colors": "2aea55d1002d4495"
+    },
+    "sublette": {
+      "name": "Sublette",
+      "colors": "aad36f4878750775"
+    },
+    "subliminal": {
+      "name": "Subliminal",
+      "colors": "12e7e6204fa0242f"
+    },
+    "sugarplum": {
+      "name": "Sugarplum",
+      "colors": "5eaa13eba381ddb2"
+    },
+    "sugarplum-syntax": {
+      "name": "Sugarplum Syntax",
+      "colors": "b764087f7d233994"
+    },
+    "sumi-ink": {
+      "name": "Sumi Ink",
+      "colors": "b3b59da0fbf8c58f"
+    },
+    "sumi-linen": {
+      "name": "Sumi Linen",
+      "colors": "f952f503928bc727"
+    },
+    "sumi-phosphor": {
+      "name": "Sumi Phosphor",
+      "colors": "37c53c204aa22879"
+    },
+    "sun-bleached": {
+      "name": "Sun Bleached",
+      "colors": "458ab5b7d20be669"
+    },
+    "sundried": {
+      "name": "Sundried",
+      "colors": "409e15cfc5c13d5f"
+    },
+    "sunset-copper-relay": {
+      "name": "Sunset Copper Relay",
+      "colors": "3dbef801d57bb8f8"
+    },
+    "sunset-drive": {
+      "name": "Sunset Drive",
+      "colors": "1d45fc00f9b044a6"
+    },
+    "sunset-strip": {
+      "name": "Sunset Strip",
+      "colors": "ece41c11c355822b"
+    },
+    "sweet-emotion": {
+      "name": "Sweet Emotion",
+      "colors": "803d250fcff465da"
+    },
+    "sweet-potato-casserole": {
+      "name": "Sweet Potato Casserole",
+      "colors": "073f5353094e0b0b"
+    },
+    "switch": {
+      "name": "Switch",
+      "colors": "495231d607a9c1db"
+    },
+    "symfonic": {
+      "name": "Symfonic",
+      "colors": "20f8754c7bd412c4"
+    },
+    "syncopation": {
+      "name": "Syncopation",
+      "colors": "6ebb26e88f04ad93"
+    },
+    "synthwave": {
+      "name": "Synthwave",
+      "colors": "b5dbf13363e3b9a5"
+    },
+    "synthwave-alpha": {
+      "name": "Synthwave Alpha",
+      "colors": "38b729b05b2f9f2a"
+    },
+    "synthwave-everything": {
+      "name": "Synthwave Everything",
+      "colors": "170cde64e73e7833"
+    },
+    "tailwind-dark": {
+      "name": "Tailwind Dark",
+      "colors": "cb73b7ebd99d6902"
+    },
+    "tailwind-light": {
+      "name": "Tailwind Light",
+      "colors": "e414a28d94e5fca8"
+    },
+    "tamil-kolam-dark": {
+      "name": "Tamil Kolam (Dark)",
+      "colors": "09ecf823931b3c42"
+    },
+    "tamil-olai-light": {
+      "name": "Tamil Olai (Light)",
+      "colors": "8140499e3000d988"
+    },
+    "tanaka-electric-dress": {
+      "name": "Tanaka — Electric Dress",
+      "colors": "0f006a0cc9c31e3a"
+    },
+    "tanaka-gate-of-hell": {
+      "name": "Tanaka — Gate of Hell",
+      "colors": "5a2dcd4878e003bd"
+    },
+    "tanaka-late-clarity": {
+      "name": "Tanaka — Late Clarity",
+      "colors": "e3bd294fdb5ce768"
+    },
+    "tanaka-neon-district": {
+      "name": "Tanaka — Neon District",
+      "colors": "89d9c8baf779ca61"
+    },
+    "tanaka-red-and-black": {
+      "name": "Tanaka — Red and Black",
+      "colors": "8be27a5367cd585a"
+    },
+    "tanaka-thanks-sam": {
+      "name": "Tanaka — Thanks Sam",
+      "colors": "0fd5822116ecf34e"
+    },
+    "tanaka-the-void": {
+      "name": "Tanaka — The Void",
+      "colors": "33da9ed788e694bf"
+    },
+    "tango-adapted": {
+      "name": "Tango Adapted",
+      "colors": "ebb49b529c44d2aa"
+    },
+    "tango-half-adapted": {
+      "name": "Tango Half Adapted",
+      "colors": "d79215d917f7fec6"
+    },
+    "tank": {
+      "name": "Tank",
+      "colors": "ae05a9a9cb27602c"
+    },
+    "tearout": {
+      "name": "Tearout",
+      "colors": "12024938546c3dd5"
+    },
+    "teerb": {
+      "name": "Teerb",
+      "colors": "131b00a1eeb42c3b"
+    },
+    "terafox": {
+      "name": "Terafox",
+      "colors": "6115b792ed73fecf"
+    },
+    "terminal-basic": {
+      "name": "Terminal Basic",
+      "colors": "25dcae95f38b4ee7"
+    },
+    "terminal-basic-dark": {
+      "name": "Terminal Basic Dark",
+      "colors": "56c35c4c31fa4df6"
+    },
+    "terminal-green-1999": {
+      "name": "Terminal Green 1999",
+      "colors": "72a2d7c6606a4d74"
+    },
+    "termius-dark": {
+      "name": "Termius Dark",
+      "colors": "0d4e9733912cde4e"
+    },
+    "termius-light": {
+      "name": "Termius Light",
+      "colors": "8339b8b050aae308"
+    },
+    "terracotta-radio": {
+      "name": "Terracotta Radio",
+      "colors": "588ac2471a82723e"
+    },
+    "thankful-twilight": {
+      "name": "Thankful Twilight",
+      "colors": "72f4c385f1398b5b"
+    },
+    "thayer-bright": {
+      "name": "Thayer Bright",
+      "colors": "f494bebe0c9a97f4"
+    },
+    "the-adventures-of-gulliver": {
+      "name": "The Adventures of Gulliver",
+      "colors": "125487fc68b314c2"
+    },
+    "the-construct": {
+      "name": "The Construct",
+      "colors": "0324ca31ca27f8e4"
+    },
+    "the-fog": {
+      "name": "The Fog",
+      "colors": "7c48bb16f86a4a9b"
+    },
+    "the-great-road": {
+      "name": "The Great Road",
+      "colors": "e5f8386d6ad6c605"
+    },
+    "the-hillbilly-bears": {
+      "name": "The Hillbilly Bears",
+      "colors": "e3bb18e1ac6281d4"
+    },
+    "the-hulk": {
+      "name": "The Hulk",
+      "colors": "caed1f4adc36780d"
+    },
+    "the-matrix": {
+      "name": "The Matrix",
+      "colors": "e90cdefdc60565cb"
+    },
+    "the-new-adventures-of-huckleberry-finn": {
+      "name": "The New Adventures of Huckleberry Finn",
+      "colors": "ea990041d52a9860"
+    },
+    "the-oracle": {
+      "name": "The Oracle",
+      "colors": "e9b2e3116b08d9fb"
+    },
+    "the-three-musketeers": {
+      "name": "The Three Musketeers",
+      "colors": "050c70ddf0b972d4"
+    },
+    "the-waterfront": {
+      "name": "The Waterfront",
+      "colors": "a59ab95e8cb14aef"
+    },
+    "thermal-receipt": {
+      "name": "Thermal Receipt",
+      "colors": "c2bfd2efa127198b"
+    },
+    "thirteen": {
+      "name": "Thirteen",
+      "colors": "746771423c4b0b87"
+    },
+    "this-one-goes-to-11": {
+      "name": "This One Goes to 11",
+      "colors": "bf5b884d5dd776b9"
+    },
+    "tideglass": {
+      "name": "Tideglass",
+      "colors": "fb9e91df4cd500b8"
+    },
+    "tinacious-design-dark": {
+      "name": "Tinacious Design Dark",
+      "colors": "c40fce783cd73547"
+    },
+    "tinacious-design-light": {
+      "name": "Tinacious Design Light",
+      "colors": "a0bb35122b348755"
+    },
+    "tinsel-town": {
+      "name": "Tinsel Town",
+      "colors": "0f0c14c8375175ec"
+    },
+    "token-dark": {
+      "name": "Token Dark",
+      "colors": "26e7671374ce1fa5"
+    },
+    "token-light": {
+      "name": "Token Light",
+      "colors": "992e82c0011d0ae4"
+    },
+    "tokyonight": {
+      "name": "TokyoNight",
+      "colors": "feae1e57e9edff61"
+    },
+    "tokyonight-day": {
+      "name": "TokyoNight Day",
+      "colors": "fd19061fc1366e7f"
+    },
+    "tokyonight-moon": {
+      "name": "TokyoNight Moon",
+      "colors": "c9946d13f9bb458b"
+    },
+    "tokyonight-night": {
+      "name": "TokyoNight Night",
+      "colors": "05dc71aa64a751a2"
+    },
+    "tokyonight-storm": {
+      "name": "TokyoNight Storm",
+      "colors": "018cf9425d48ff73"
+    },
+    "tomorrow": {
+      "name": "Tomorrow",
+      "colors": "a03cfa084054a9bf"
+    },
+    "tomorrow-night": {
+      "name": "Tomorrow Night",
+      "colors": "7bd24b6b394b7344"
+    },
+    "tomorrow-night-blue": {
+      "name": "Tomorrow Night Blue",
+      "colors": "a31178812cfadeb0"
+    },
+    "tomorrow-night-bright": {
+      "name": "Tomorrow Night Bright",
+      "colors": "5ec61b3a593307c7"
+    },
+    "tomorrow-night-burns": {
+      "name": "Tomorrow Night Burns",
+      "colors": "54a665be6f04e00e"
+    },
+    "tomorrow-night-eighties": {
+      "name": "Tomorrow Night Eighties",
+      "colors": "ce6e0177fafbd4fc"
+    },
+    "towering-pines": {
+      "name": "Towering Pines",
+      "colors": "efeb6cfe30183e48"
+    },
+    "toy-chest": {
+      "name": "Toy Chest",
+      "colors": "b564725cf1c1c6dc"
+    },
+    "tra-la-la": {
+      "name": "Tra La La",
+      "colors": "a64da2ceeeee4b05"
+    },
+    "traffic": {
+      "name": "traffic",
+      "colors": "f1c027f43e957efa"
+    },
+    "trapped-in-amber": {
+      "name": "Trapped in Amber",
+      "colors": "23e912392881ca0c"
+    },
+    "treehouse": {
+      "name": "Treehouse",
+      "colors": "cec68b4ad011156a"
+    },
+    "trick-or-treat": {
+      "name": "Trick or Treat",
+      "colors": "27862734cf5570d4"
+    },
+    "trinity": {
+      "name": "Trinity",
+      "colors": "56a2feb504745925"
+    },
+    "tumbling-stones": {
+      "name": "Tumbling Stones",
+      "colors": "614ed9aa4c7e2df5"
+    },
+    "turkey-trot": {
+      "name": "Turkey Trot",
+      "colors": "0170ff041130c56d"
+    },
+    "turquoise-trail": {
+      "name": "Turquoise Trail",
+      "colors": "a6313c403a527bf5"
+    },
+    "twilight": {
+      "name": "Twilight",
+      "colors": "fd5efd9ffb20fde5"
+    },
+    "u-s-air-force": {
+      "name": "🇺🇸 U.S. Air Force",
+      "colors": "d2630a0dc0ae6cf6"
+    },
+    "u-s-army": {
+      "name": "🇺🇸 U.S. Army",
+      "colors": "e6443366265c9321"
+    },
+    "u-s-coast-guard": {
+      "name": "🇺🇸 U.S. Coast Guard",
+      "colors": "6941b61b4d6ec832"
+    },
+    "u-s-marine-corps": {
+      "name": "🇺🇸 U.S. Marine Corps",
+      "colors": "fdb7c8f81854ff07"
+    },
+    "u-s-navy": {
+      "name": "🇺🇸 U.S. Navy",
+      "colors": "b3373c6d55db3dcc"
+    },
+    "u-s-space-force": {
+      "name": "🇺🇸 U.S. Space Force",
+      "colors": "d362de33c613a2cf"
+    },
+    "ubuntu": {
+      "name": "Ubuntu",
+      "colors": "2d169dae785b0ed7"
+    },
+    "ujamaa-market": {
+      "name": "Ujamaa Market",
+      "colors": "f191e64a3498be42"
+    },
+    "ujima-workshop": {
+      "name": "Ujima Workshop",
+      "colors": "450926de7df18cf6"
+    },
+    "ultra-dark": {
+      "name": "Ultra Dark",
+      "colors": "0897982433927d02"
+    },
+    "ultra-violent": {
+      "name": "Ultra Violent",
+      "colors": "05315833a28e2888"
+    },
+    "umoja-afterglow": {
+      "name": "Umoja Afterglow",
+      "colors": "6855f6d64acb9411"
+    },
+    "unalive-em-all": {
+      "name": "Unalive 'Em All",
+      "colors": "49fe4c3e75e5b904"
+    },
+    "undead": {
+      "name": "Undead",
+      "colors": "869b74ef3fa3d0e4"
+    },
+    "under-the-sea": {
+      "name": "Under The Sea",
+      "colors": "fc8da6ab5213f0cc"
+    },
+    "unikitty": {
+      "name": "Unikitty",
+      "colors": "712a6c7888c685c5"
+    },
+    "urban": {
+      "name": "urban",
+      "colors": "63e960c9d4648768"
+    },
+    "urple": {
+      "name": "Urple",
+      "colors": "80df2c1296f977e1"
+    },
+    "vacuum-tube": {
+      "name": "Vacuum Tube",
+      "colors": "4b148369ec1a5fba"
+    },
+    "vague": {
+      "name": "Vague",
+      "colors": "03547480f3c02cda"
+    },
+    "vaporwave-sunset": {
+      "name": "Vaporwave Sunset",
+      "colors": "ce7238d534201968"
+    },
+    "vaughn": {
+      "name": "Vaughn",
+      "colors": "6e5d180858f04e09"
+    },
+    "velvet-court": {
+      "name": "Velvet Court",
+      "colors": "3587c3af5b96a6a9"
+    },
+    "velvet-noel": {
+      "name": "Velvet Noel",
+      "colors": "26874f7191a4a6ab"
+    },
+    "velvet-slate": {
+      "name": "Velvet Slate",
+      "colors": "9a167f15da0de88d"
+    },
+    "velvet-undertow": {
+      "name": "Velvet Undertow",
+      "colors": "f0b311c6da0f0796"
+    },
+    "vercel": {
+      "name": "Vercel",
+      "colors": "1e3e213fc70d56af"
+    },
+    "vercel-light": {
+      "name": "Vercel Light",
+      "colors": "c190648a4475dfa0"
+    },
+    "verdigris": {
+      "name": "Verdigris",
+      "colors": "d6ec7a3be522d9aa"
+    },
+    "vesper": {
+      "name": "Vesper",
+      "colors": "65dba977d18e3af6"
+    },
+    "vibrant-ink": {
+      "name": "Vibrant Ink",
+      "colors": "94c04ab99c55bb48"
+    },
+    "vimbones": {
+      "name": "Vimbones",
+      "colors": "142372b250de6aff"
+    },
+    "violet-dark": {
+      "name": "Violet Dark",
+      "colors": "2f4355e0a705edf3"
+    },
+    "violet-light": {
+      "name": "Violet Light",
+      "colors": "169334a997fe1ced"
+    },
+    "violite": {
+      "name": "Violite",
+      "colors": "bfbdc5da8ea0da38"
+    },
+    "wake-up-bell": {
+      "name": "Wake Up Bell",
+      "colors": "e545b786ba2e9629"
+    },
+    "warm-burnout-dark": {
+      "name": "Warm Burnout Dark",
+      "colors": "0dcced2efc7ab681"
+    },
+    "warm-burnout-light": {
+      "name": "Warm Burnout Light",
+      "colors": "64b0824c5ded5c8a"
+    },
+    "warm-neon": {
+      "name": "Warm Neon",
+      "colors": "54382e32a93e480e"
+    },
+    "wasteland-terminal": {
+      "name": "Wasteland Terminal",
+      "colors": "0ed1bb2f0aba2bba"
+    },
+    "wez": {
+      "name": "Wez",
+      "colors": "34004dcdfd6ce48a"
+    },
+    "whimsy": {
+      "name": "Whimsy",
+      "colors": "6bc40db266763213"
+    },
+    "white-sands": {
+      "name": "White Sands",
+      "colors": "3078c379675611c6"
+    },
+    "wild-charm-dark": {
+      "name": "Wild Charm Dark",
+      "colors": "564d71405e370dba"
+    },
+    "wild-charm-light": {
+      "name": "Wild Charm Light",
+      "colors": "e0dea73a8c52b76c"
+    },
+    "wild-cherry": {
+      "name": "Wild Cherry",
+      "colors": "2042995873de132c"
+    },
+    "willow-grove": {
+      "name": "Willow Grove",
+      "colors": "433e45c910a38a75"
+    },
+    "wilmersdorf": {
+      "name": "Wilmersdorf",
+      "colors": "fd3bf4b17157ec3a"
+    },
+    "wishbone": {
+      "name": "Wishbone",
+      "colors": "b625eabd190634ed"
+    },
+    "wisteria-waltz": {
+      "name": "Wisteria Waltz",
+      "colors": "53fccbcf0a9cfaa4"
+    },
+    "witches-brew": {
+      "name": "Witches' Brew",
+      "colors": "76ca935bacd5ed23"
+    },
+    "witching-hour": {
+      "name": "Witching Hour",
+      "colors": "2615d3efddd9b21d"
+    },
+    "wixarika-haramara-dark": {
+      "name": "Wixárika Haramara (Dark)",
+      "colors": "bf16555d19564e0d"
+    },
+    "wixarika-wirikuta-light": {
+      "name": "Wixárika Wirikuta (Light)",
+      "colors": "6f45a0b6598bd4fe"
+    },
+    "wombat": {
+      "name": "Wombat",
+      "colors": "1c392b234bd5b776"
+    },
+    "wryan": {
+      "name": "Wryan",
+      "colors": "97b82f568cd4b9fd"
+    },
+    "wuxing-day": {
+      "name": "Wuxing Day",
+      "colors": "b3c2a37f8f0e473a"
+    },
+    "wuxing-night": {
+      "name": "Wuxing Night",
+      "colors": "7496e834f9ea755f"
+    },
+    "x": {
+      "name": "X",
+      "colors": "db1299f3b53a9a9d"
+    },
+    "x-berlin": {
+      "name": "X Berlin",
+      "colors": "1c60664a9f09ce0b"
+    },
+    "x-bogota": {
+      "name": "X Bogota",
+      "colors": "d1cd91a681d2f2dd"
+    },
+    "x-helsinki": {
+      "name": "X Helsinki",
+      "colors": "9c2a652d703c8e1d"
+    },
+    "x-lahabana": {
+      "name": "X Lahabana",
+      "colors": "1f3289a647f77f4b"
+    },
+    "x-london": {
+      "name": "X London",
+      "colors": "8b596d0da117e75f"
+    },
+    "x-madrid": {
+      "name": "X Madrid",
+      "colors": "5021e880e1089155"
+    },
+    "x-miami": {
+      "name": "X Miami",
+      "colors": "91408d074fec0e9b"
+    },
+    "x-oslo": {
+      "name": "X Oslo",
+      "colors": "bd03d4066de927be"
+    },
+    "x-paris": {
+      "name": "X Paris",
+      "colors": "29f3cb9b68564170"
+    },
+    "x-praha": {
+      "name": "X Praha",
+      "colors": "6ed86c9fdc9e954b"
+    },
+    "x-tokio": {
+      "name": "X Tokio",
+      "colors": "2462f3da46bfb967"
+    },
+    "xcode-dark": {
+      "name": "Xcode Dark",
+      "colors": "a93ddd2f3c526a90"
+    },
+    "xcode-dark-hc": {
+      "name": "Xcode Dark hc",
+      "colors": "2263ef8a860754a8"
+    },
+    "xcode-light": {
+      "name": "Xcode Light",
+      "colors": "c8d7fa3570f5bd15"
+    },
+    "xcode-light-hc": {
+      "name": "Xcode Light hc",
+      "colors": "9617a7e2edd2b844"
+    },
+    "xcode-wwdc": {
+      "name": "Xcode WWDC",
+      "colors": "e6c5233ede8ea88c"
+    },
+    "y2k-chrome": {
+      "name": "Y2K Chrome",
+      "colors": "300d8d66c9840693"
+    },
+    "yngwie-s-strat": {
+      "name": "Yngwie's Strat",
+      "colors": "abc2f90491baeaef"
+    },
+    "yol-u-galawu-dark": {
+      "name": "Yolŋu Galawu (Dark)",
+      "colors": "103f9282e647dda1"
+    },
+    "yol-u-gapa-light": {
+      "name": "Yolŋu Gapaṉ (Light)",
+      "colors": "a142235d1b00794b"
+    },
+    "yule-log-on": {
+      "name": "Yule Log On",
+      "colors": "1144c20640df04dc"
+    },
+    "zacess-cream": {
+      "name": "Zacess Cream",
+      "colors": "7e46d45185ea5073"
+    },
+    "zacess-dark": {
+      "name": "Zacess Dark",
+      "colors": "e44d6ce76a2eb807"
+    },
+    "zacess-deep-contrast-dark": {
+      "name": "Zacess Deep Contrast Dark",
+      "colors": "dfebe65b22dbc88a"
+    },
+    "zacess-deep-contrast-light": {
+      "name": "Zacess Deep Contrast Light",
+      "colors": "b0e1091aaaf91530"
+    },
+    "zacess-high-contrast-dark": {
+      "name": "Zacess High Contrast Dark",
+      "colors": "79b4ba6a6680ec00"
+    },
+    "zacess-high-contrast-light": {
+      "name": "Zacess High Contrast Light",
+      "colors": "9ce83e405d9a114f"
+    },
+    "zacess-light": {
+      "name": "Zacess Light",
+      "colors": "131e3e0a319c3994"
+    },
+    "zacess-warm-dark": {
+      "name": "Zacess Warm Dark",
+      "colors": "1ed02e28b2d570f6"
+    },
+    "zacess-warm-light": {
+      "name": "Zacess Warm Light",
+      "colors": "30819812ec99520f"
+    },
+    "zacess-yellow-on-black": {
+      "name": "Zacess Yellow on Black",
+      "colors": "170b50ee7966907e"
+    },
+    "zalipie-sadza-dark": {
+      "name": "Zalipie Sadza (Dark)",
+      "colors": "5e945e4041c212b7"
+    },
+    "zalipie-wapno-light": {
+      "name": "Zalipie Wapno (Light)",
+      "colors": "6984bfa21103da18"
+    },
+    "zenbones": {
+      "name": "Zenbones",
+      "colors": "4eef9160d1fd29f3"
+    },
+    "zenbones-dark": {
+      "name": "Zenbones Dark",
+      "colors": "03e300129df26c16"
+    },
+    "zenburn": {
+      "name": "Zenburn",
+      "colors": "e643bafed0380bc4"
+    },
+    "zenburned": {
+      "name": "Zenburned",
+      "colors": "ee52b34e9c466b4b"
+    },
+    "zenwritten-dark": {
+      "name": "Zenwritten Dark",
+      "colors": "fc1219936fc85220"
+    },
+    "zenwritten-light": {
+      "name": "Zenwritten Light",
+      "colors": "4b686df06f3d40e2"
+    },
+    "zlotnica-aksamit-dark": {
+      "name": "Złotnica Aksamit (Dark)",
+      "colors": "955edb3d24b1b447"
+    },
+    "zlotnica-plotno-light": {
+      "name": "Złotnica Płótno (Light)",
+      "colors": "0d7e57888ac25a22"
+    },
+    "zoomie": {
+      "name": "Zoomie",
+      "colors": "737499a0b6de0bf5"
+    }
+  }
+}

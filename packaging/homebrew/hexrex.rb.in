@@ -1,0 +1,34 @@
+class Hexrex < Formula
+  desc "Theme manager for the Rex terminal"
+  homepage "https://github.com/d-daemon/hexrex"
+  license "MIT"
+
+  depends_on :macos
+
+  on_arm do
+    url "https://github.com/d-daemon/hexrex/releases/download/v@VERSION@/hexrex_darwin_arm64.tar.gz"
+    sha256 "@ARM64@"
+  end
+  on_intel do
+    url "https://github.com/d-daemon/hexrex/releases/download/v@VERSION@/hexrex_darwin_amd64.tar.gz"
+    sha256 "@AMD64@"
+  end
+
+  def install
+    bin.install "hexrex"
+    pkgshare.install "lua", "licenses", "THEMES.md"
+  end
+
+  def caveats
+    <<~EOS
+      To add HexRex to Rex:
+        hexrex setup
+      Before uninstalling it, run:
+        hexrex uninstall
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/hexrex version")
+  end
+end

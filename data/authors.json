@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "authors": {
+    "Atelier Sulphurpool": {
+      "author": "atelierbram",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/CREDITS.md"
+    },
+    "Corn": {
+      "author": "Mark Badolato",
+      "source": "https://terminalthemes.com/themes/corn"
+    },
+    "Dot Gov": {
+      "author": "U.S. Web Design System",
+      "source": "https://v1.designsystem.digital.gov/components/colors/"
+    },
+    "Duckbones": {
+      "author": "mcchrish/zenbones.nvim",
+      "source": "https://terminalthemes.com/themes/duckbones"
+    },
+    "Material Darker": {
+      "author": "jos3s",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/pull/241"
+    },
+    "Neo": {
+      "author": "Mark Badolato",
+      "source": "https://terminalthemes.com/themes/neo"
+    },
+    "Neobones Dark": {
+      "author": "mcchrish/zenbones.nvim",
+      "source": "https://terminalthemes.com/themes/neobones-dark"
+    },
+    "Seoulbones Light": {
+      "author": "mcchrish/zenbones.nvim",
+      "source": "https://terminalthemes.com/themes/seoulbones-light"
+    },
+    "Spacegray Bright": {
+      "author": "nicksay",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/pull/452"
+    },
+    "Spacegray Eighties Dull": {
+      "author": "mhkeller",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/CREDITS.md"
+    },
+    "Tank": {
+      "author": "Mark Badolato",
+      "source": "https://terminalthemes.com/themes/tank"
+    },
+    "X": {
+      "author": "Xscriptor",
+      "source": "https://terminalthemes.com/themes/x"
+    },
+    "X Bogota": {
+      "author": "Xscriptor",
+      "source": "https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/CREDITS.md"
+    }
+  }
+}

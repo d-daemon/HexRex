@@ -1,0 +1,24 @@
+ \x1b[1mMy Theme\x1b[m                                                    dark, auto-fill on 
+> \x1b[7m* background    \x1b[m #1a1b26 │ \x1b[1mbackground\x1b[m #1a1b26                       yours *   
+    text           #d5d6e5 │ > Lightness -------|------------------------  23%  
+  * red            #402020 │   Strength  --|-----------------------------   6%  
+    green          #61d580 │   Hue       ------------------------|------- 280°  
+    yellow         #e7c532 │                                                    
+  * blue           #7aa2f7 │ Suggestions                                        
+    magenta        #cf86e5 │ 1 suggested                                        
+    cyan           #3ecdda │ 2 stronger                                         
+    bright black   #828391 │ 3 lighter                                          
+    bright red     #ff818c │ 4 darker                                           
+    bright green   #76e993 │ 5 like Aurora Night                                
+    bright yellow  #fbd94c │ 6 lighter                                          
+    bright blue    #93b6ff │                                                    
+    bright magenta #e299f9 │                                                    
+    bright cyan    #57e0ed │                                                    
+    black          #1a1b26 │                                                    
+    white          #bbbccb │                                                    
+    bright white   #d5d6e5 │                                                    
+── 1 to check ──────────────────────────────────────────────────────────────────
+> ! red: hard to read, 1.1 of 4.5                            #402020 to #a27a79 
+                                                                                
+                                                                                
+ Arrows to preview, Enter to use, Esc to put your colors back.                  

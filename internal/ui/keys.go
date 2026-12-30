@@ -1,0 +1,133 @@
+package ui
+
+import (
+	"strings"
+	"unicode"
+
+	tea "charm.land/bubbletea/v2"
+)
+
+const maxQuery = 64
+
+func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
+	k := msg.String()
+	if m.layout().kind == tooSmall && k != "esc" {
+		return nil
+	}
+	if m.typing {
+		if text := msg.Key().Text; text != "" {
+			return m.search(m.query + text)
+		}
+		if k == "backspace" {
+			q := []rune(m.query)
+			return m.search(string(q[:max(0, len(q)-1)]))
+		}
+	}
+	rows := max(1, m.layout().rows)
+	last := len(m.themes) + len(m.actions) - 1
+	move := func(to int) tea.Cmd {
+		m.typing = false
+		return m.move(to)
+	}
+	switch k {
+	case "esc":
+		if m.typing || m.query != "" {
+			m.typing = false
+			return m.search("")
+		}
+		return m.quit()
+	case "up", "k":
+		return move(m.cur - 1)
+	case "down", "j":
+		return move(m.cur + 1)
+	case "pgup":
+		return move(m.cur - rows)
+	case "pgdown":
+		return move(m.cur + rows)
+	case "home":
+		return move(0)
+	case "end":
+		return move(last)
+	case "tab":
+		return m.openTab((m.active + 1) % len(m.tabs))
+	case "shift+tab":
+		return m.openTab((m.active + len(m.tabs) - 1) % len(m.tabs))
+	case "/":
+		m.typing = true
+	case "f":
+		return m.toggleFavorite()
+	case "c":
+		return m.toggleCompare()
+	case "n":
+		if m.deps.Mine != nil {
+			m.overlay = newStartMenu(m)
+		}
+	case "e":
+		if t, ok := m.selected(); ok && m.deps.Mine != nil {
+			return m.edit(t)
+		}
+	case "R", "d":
+		if e, ok := m.own(); ok {
+			m.overlay = m.renameBox(e)
+			if k == "d" {
+				m.overlay = m.deleteOwnBox(e)
+			}
+		}
+	case "x":
+		if e, ok := m.own(); ok {
+			m.overlay = m.exportBox(e, nil)
+			return nil
+		}
+		if t, ok := m.selected(); ok && m.deletable(t) {
+			m.overlay = &deleteBox{m: m, t: t}
+		}
+	case "?":
+		m.overlay = help{}
+	case "enter", "p":
+		if e, ok := m.own(); ok && e.Draft && m.isOwnTab() {
+			return m.edit(e.Theme())
+		}
+		if t, ok := m.selected(); ok {
+			var cmd tea.Cmd
+			m.overlay, cmd = m.openSave(t, k == "p")
+			return cmd
+		}
+		if i := m.cur - len(m.themes); k == "enter" && i < len(m.actions) {
+			m.overlay = m.actions[i].Open()
+		}
+	}
+	return nil
+}
+
+func (m *model) click(x, y int) tea.Cmd {
+	l := m.layout()
+	if l.kind == tooSmall {
+		return nil
+	}
+	if y == 0 {
+		_, spans := m.tabRow(m.winW)
+		for _, s := range spans {
+			if x >= s.from && x < s.to {
+				return m.openTab(s.tab)
+			}
+		}
+		return nil
+	}
+	row := m.top + y - l.listY
+	if x < l.listX || x >= l.listX+l.listW || y < l.listY || y >= l.listY+l.rows || row >= len(m.themes)+len(m.actions) {
+		return nil
+	}
+	m.typing = false
+	return m.move(row)
+}
+
+// cleanQuery removes control and invisible characters and limits the length.
+func cleanQuery(s string) string {
+	r := []rune(strings.Map(func(r rune) rune {
+		if unicode.In(r, unicode.Cc, unicode.Cf) || r == unicode.ReplacementChar {
+			return -1
+		}
+		return r
+	}, s))
+	return string(r[:min(len(r), maxQuery)])
+}

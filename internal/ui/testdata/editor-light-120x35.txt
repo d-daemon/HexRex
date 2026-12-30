@@ -1,0 +1,35 @@
+ \x1b[1mMy Theme\x1b[m                                                                                           light, auto-fill on 
+  * background     #fafafa \x1b[48;2;250;250;250m  \x1b[m   │ \x1b[1mred\x1b[m #cd204d                                                                 not yours 
+    text           #333333 \x1b[48;2;51;51;51m  \x1b[m   │ > \x1b[34;7mLightness\x1b[m ------------------------------------|------------------------------  55%  
+>   red            #cd204d \x1b[48;2;205;32;77m  \x1b[m   │   Strength  -----------------------------------------|-------------------------  62%  
+    green          #00723b \x1b[48;2;0;114;59m  \x1b[m   │   Hue       ---|---------------------------------------------------------------  14°  
+    yellow         #a06200 \x1b[48;2;160;98;0m  \x1b[m   │                                                                                       
+  * blue           #3366cc \x1b[48;2;51;102;204m  \x1b[m   │ Suggestions                                                                           
+    magenta        #9944af \x1b[48;2;153;68;175m  \x1b[m   │ 1 \x1b[48;2;205;32;77m  \x1b[m suggested                                                                        
+    cyan           #007f92 \x1b[48;2;0;127;146m  \x1b[m   │ 2 \x1b[48;2;171;49;56m  \x1b[m typical                                                                          
+    bright black   #737373 \x1b[48;2;115;115;115m  \x1b[m   │ 3 \x1b[48;2;182;72;89m  \x1b[m softer                                                                           
+    bright red     #ba003f \x1b[48;2;186;0;63m  \x1b[m   │ 4 \x1b[48;2;200;34;105m  \x1b[m hue −12°                                                                         
+    bright green   #006231 \x1b[48;2;0;98;49m  \x1b[m   │ 5 \x1b[48;2;207;36;42m  \x1b[m hue +12°                                                                         
+    bright yellow  #8c5600 \x1b[48;2;140;86;0m  \x1b[m   │ 6 \x1b[48;2;40;5;120m  \x1b[m like Aurora Day                                                                  
+    bright blue    #2557bb \x1b[48;2;37;87;187m  \x1b[m   │                                                                                       
+    bright magenta #8a359f \x1b[48;2;138;53;159m  \x1b[m   │                                                                                       
+    bright cyan    #006f80 \x1b[48;2;0;111;128m  \x1b[m   │                                                                                       
+    black          #333333 \x1b[48;2;51;51;51m  \x1b[m   │                                                                                       
+    white          #e6e6e6 \x1b[48;2;230;230;230m  \x1b[m   │                                                                                       
+    bright white   #fafafa \x1b[48;2;250;250;250m  \x1b[m   │                                                                                       
+    cursor         #3366cc \x1b[48;2;51;102;204m  \x1b[m   │                                                                                       
+    cursor text    #fafafa \x1b[48;2;250;250;250m  \x1b[m   │                                                                                       
+    selection      #c5d3ee \x1b[48;2;197;211;238m  \x1b[m   │                                                                                       
+    selected text  #333333 \x1b[48;2;51;51;51m  \x1b[m   │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+                                │                                                                                       
+── No problems found ───────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ Esc back  Tab next part  # type  l keep  u undo  s save  f fix  ? help                                                 

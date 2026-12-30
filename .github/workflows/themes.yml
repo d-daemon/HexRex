@@ -1,0 +1,103 @@
+name: Theme updates
+
+# Looks for a new release of iTerm2-Color-Schemes and reports what changed.
+# It opens a pull request only if the repository variable THEME_UPDATE_PR is
+# "true", and it never merges one.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-updates
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Move to the newest release and rebuild
+        id: update
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          cp internal/catalog/catalog.json.gz "$RUNNER_TEMP/old.json.gz"
+          go run ./tools/catalog update
+          if git diff --quiet; then
+            echo "No new release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          go run ./tools/catalog build
+          status=0
+          go run ./tools/catalog diff "$RUNNER_TEMP/old.json.gz" internal/catalog/catalog.json.gz > "$RUNNER_TEMP/out/report.md" || status=$?
+          cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Test the new catalog
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          go run ./tools/catalog check
+          go test ./...
+          cp data/upstream.json data/ids.json internal/catalog/catalog.json.gz THEMES.md "$RUNNER_TEMP/out/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.update.outputs.changed == 'true'
+        with:
+          name: themes
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+
+  propose:
+    needs: report
+    if: needs.report.outputs.changed == 'true' && vars.THEME_UPDATE_PR == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # to push the branch
+      pull-requests: write # to open the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: themes
+          path: ${{ runner.temp }}/themes
+      # This job only copies files. It doesn't run anything from upstream.
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: theme-update
+          FROM: ${{ runner.temp }}/themes
+        run: |
+          cp "$FROM/upstream.json" "$FROM/ids.json" data/
+          cp "$FROM/catalog.json.gz" internal/catalog/
+          cp "$FROM/THEMES.md" .
+          {
+            echo "A new release of iTerm2-Color-Schemes. Please check the changes, and any new license, before merging."
+            echo
+            head -c 50000 "$FROM/report.md"
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Update themes" -- data/upstream.json data/ids.json internal/catalog/catalog.json.gz THEMES.md
+          gh auth setup-git
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" --title "Update themes" --body-file "$RUNNER_TEMP/body.md"
+          fi

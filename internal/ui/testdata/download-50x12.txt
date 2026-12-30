@@ -1,0 +1,12 @@
+ \x1b[1mDownload 2 extra themes?\x1b[m                         
+                                                  
+ What    themes that aren't built in              
+ From    github.com/mbadolato/iTerm2-Color-Schemes
+ Size    183 KB                                   
+ Saved   /state/hexrex/downloads                  
+                                                  
+ Most have no confirmed license. They'll be       
+ marked "license unknown".                        
+                                                  
+ y download   n cancel                            
+ Esc back                                         
