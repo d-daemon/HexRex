@@ -131,15 +131,8 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 			cmd = m.show()
 		}
 		return cmd
-	case quickSettledMsg, quickReadMsg, quickWatchMsg, quickResultMsg:
+	case quickSettledMsg, quickReadMsg, quickWatchMsg, quickDirectMsg, quickResultMsg:
 		return m.quickUpdate(msg)
-	case quickDirectMsg:
-		m.quick.state = msg.state
-		step, err := m.quickPlan(msg.t)
-		if err != nil {
-			return m.quickResult(quickResultMsg{t: msg.t, step: step, err: err, state: msg.state})
-		}
-		return m.quickConfirm(msg.t, step, true)
 	case downloadedMsg:
 		return m.downloaded(msg)
 	case removedMsg:
@@ -337,9 +330,7 @@ func (m *model) toggleCompare() tea.Cmd {
 	}
 	m.showing, m.compare, m.restoring = false, true, true
 	return func() tea.Msg {
-		ctx, cancel := context.WithTimeout(context.Background(), restoreLimit)
-		defer cancel()
-		return restoredMsg{m.gate.p.Restore(ctx)}
+		return restoredMsg{m.restorePanes()}
 	}
 }
 

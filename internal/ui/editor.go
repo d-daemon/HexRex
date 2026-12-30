@@ -537,6 +537,12 @@ type spot struct {
 	do          func(x int) (overlay, tea.Cmd)
 }
 
+type spots []spot
+
+func (s *spots) add(y, from, to int, do func(x int) (overlay, tea.Cmd)) {
+	*s = append(*s, spot{y, from, to, do})
+}
+
 func (e *editor) View(w, h int) string {
 	lines, _ := e.draw(w, h)
 	return strings.Join(lines, "\n")
@@ -561,10 +567,35 @@ func (e *editor) marked(on bool, focus part, s string) string {
 
 // draw returns the screen, and where to click on it.
 func (e *editor) draw(w, h int) ([]string, []spot) {
-	noColor := e.m.deps.NoColor
-	var spots []spot
-	click := func(y, from, to int, do func(x int) (overlay, tea.Cmd)) { spots = append(spots, spot{y, from, to, do}) }
+	warnRows := 5
+	if h < 16 {
+		warnRows = 1
+	} else if h < 24 {
+		warnRows = 3
+	}
+	listW := 22
+	if e.m.deps.NoColor {
+		listW = 27
+	} else if w >= 80 {
+		listW = 32
+	}
+	body, panelW := h-2-warnRows, w-listW-3
 
+	var clicks spots
+	lines := []string{e.drawHeader(w)}
+	list := e.drawColors(&clicks, listW, body, w >= 80)
+	panel := e.drawPanel(&clicks, listW+2, panelW, body)
+	for i := range list {
+		p := ""
+		if i < len(panel) {
+			p = panel[i]
+		}
+		lines = append(lines, list[i]+"│ "+fit(p, panelW))
+	}
+	return append(lines, e.drawWarnings(&clicks, len(lines), w, warnRows)...), clicks
+}
+
+func (e *editor) drawHeader(w int) string {
 	left := e.entry.Name
 	if d, ok := e.m.deps.Mine.Get(e.entry.ID); ok && d.Draft {
 		left += " (draft)"
@@ -579,23 +610,12 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 	if e.compare {
 		right = "As it was when you opened it "
 	}
-	lines := []string{" " + fit(style(bold, left), w-2-width(right)) + " " + right}
+	return " " + fit(style(bold, left), w-2-width(right)) + " " + right
+}
 
-	warnRows := 5
-	if h < 16 {
-		warnRows = 1
-	} else if h < 24 {
-		warnRows = 3
-	}
-	body := h - 2 - warnRows
-	listW := 22
-	if noColor {
-		listW = 27
-	} else if w >= 80 {
-		listW = 32
-	}
-
-	// The colors, with the highlighted one in view.
+// drawColors lists the colors, with the highlighted one in view.
+func (e *editor) drawColors(clicks *spots, listW, body int, wide bool) []string {
+	noColor := e.m.deps.NoColor
 	top := max(0, min(e.cur-body/2, len(e.order)-body))
 	list := make([]string, body)
 	for i := range list {
@@ -610,11 +630,11 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 			yours = "*"
 		}
 		text := yours + " " + fit(slot.String(), 14)
-		if w >= 80 && !noColor {
+		if wide && !noColor {
 			text += " " + c.Hex()
 		}
 		list[i] = fit(e.marked(row == e.cur, partColors, text)+" "+swatch(c, noColor), listW)
-		click(1+i, 0, listW, func(int) (overlay, tea.Cmd) {
+		clicks.add(1+i, 0, listW, func(int) (overlay, tea.Cmd) {
 			e.focus = partColors
 			if !e.walking {
 				e.goTo(row)
@@ -622,9 +642,12 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 			return e, nil
 		})
 	}
+	return list
+}
 
-	// The highlighted color.
-	x, panelW := listW+2, w-listW-3
+// drawPanel shows the highlighted color, its sliders and its suggestions. x is
+// where the panel starts.
+func (e *editor) drawPanel(clicks *spots, x, panelW, body int) []string {
 	slot := e.slot()
 	whose := "not yours"
 	if e.s.palette.Locked[slot] {
@@ -647,11 +670,11 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 		bar := strings.Repeat("-", at) + "|" + strings.Repeat("-", barW-1-at)
 		y := 1 + len(panel)
 		panel = append(panel, e.marked(which == e.slider, partSliders, fit(sliderNames[which], 9))+" "+bar+" "+value)
-		click(y, x, x+12, func(int) (overlay, tea.Cmd) {
+		clicks.add(y, x, x+12, func(int) (overlay, tea.Cmd) {
 			e.focus, e.slider = partSliders, which
 			return e, nil
 		})
-		click(y, x+12, x+12+barW, func(at int) (overlay, tea.Cmd) {
+		clicks.add(y, x+12, x+12+barW, func(at int) (overlay, tea.Cmd) {
 			e.focus, e.slider = partSliders, which
 			return e.did(e.slideTo(which, float64(at)/float64(barW-1)))
 		})
@@ -673,7 +696,7 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 		for j := i; j < min(i+columns, len(e.suggestions)); j++ {
 			g := e.suggestions[j]
 			color := ""
-			if !noColor {
+			if !e.m.deps.NoColor {
 				color = swatch(g.Color, false) + " "
 			}
 			text := fit(theme.CleanText(g.Label()), cellW-3-width(color))
@@ -681,22 +704,19 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 				text = style(e.m.rowCode(), text)
 			}
 			line += fit(fmt.Sprintf("%d %s%s", j+1, color, text), cellW)
-			click(y, x+(j-i)*cellW, x+(j-i+1)*cellW, func(int) (overlay, tea.Cmd) {
+			clicks.add(y, x+(j-i)*cellW, x+(j-i+1)*cellW, func(int) (overlay, tea.Cmd) {
 				e.focus = partSuggestions
 				return e.use(j)
 			})
 		}
 		panel = append(panel, line)
 	}
-	for i := range list {
-		p := ""
-		if i < len(panel) {
-			p = panel[i]
-		}
-		lines = append(lines, list[i]+"│ "+fit(p, panelW))
-	}
+	return panel
+}
 
-	// The warnings.
+// drawWarnings starts at screen line y.
+func (e *editor) drawWarnings(clicks *spots, y, w, warnRows int) []string {
+	noColor := e.m.deps.NoColor
 	count := " No problems found "
 	if n := len(e.warnings); n > 0 {
 		count = fmt.Sprintf(" %d to check ", n)
@@ -704,7 +724,7 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 	if len(e.hidden) > 0 {
 		count += "(some hidden) "
 	}
-	lines = append(lines, "──"+count+strings.Repeat("─", max(0, w-2-width(count))))
+	lines := []string{"──" + count + strings.Repeat("─", max(0, w-2-width(count)))}
 	first := max(0, min(e.warn-warnRows+1, len(e.warnings)-warnRows))
 	for i := first; i < min(first+warnRows, len(e.warnings)); i++ {
 		problem := e.warnings[i]
@@ -716,13 +736,13 @@ func (e *editor) draw(w, h int) ([]string, []spot) {
 		if !problem.Strong {
 			mark = "· "
 		}
-		click(len(lines), 0, w, func(int) (overlay, tea.Cmd) {
+		clicks.add(y+len(lines), 0, w, func(int) (overlay, tea.Cmd) {
 			e.focus, e.warn = partWarnings, i
 			return e, nil
 		})
 		lines = append(lines, e.marked(i == e.warn, partWarnings, fit(mark+warningText(problem), w-3-width(colors)))+colors)
 	}
-	return lines, spots
+	return lines
 }
 
 // slideTo moves a slider to a share of its width.

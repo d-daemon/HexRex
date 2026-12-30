@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"context"
 	"errors"
 	"time"
 
@@ -21,16 +20,13 @@ const (
 // quickSave keeps the highlighted theme on offer to the plugin, so that one
 // Enter in the list makes it the current theme.
 type quickSave struct {
+	pending
 	on    bool // a theme is on offer, or will be after a short wait
 	theme theme.Theme
-	seq   int // counts offers, so an old timer does nothing
 
 	state  save.State
 	readAt time.Time
 
-	step    save.Request
-	waiting bool // pending.json was written, and the plugin may take it
-	offered time.Time
 	hold    bool         // too early: this may still be the Enter that opened HexRex
 	working bool         // checking what Rex did
 	saved   *theme.Theme // just saved, and still highlighted
@@ -44,6 +40,10 @@ type (
 		state save.State
 	}
 	quickWatchMsg  struct{ seq int }
+	quickDirectMsg struct {
+		t     theme.Theme
+		state save.State
+	}
 	quickResultMsg struct {
 		t     theme.Theme
 		step  save.Request
@@ -105,13 +105,8 @@ func (m *model) quickWait() tea.Cmd {
 
 // quickWithdraw ends the offer, and tells whether the plugin took it first.
 func (m *model) quickWithdraw() (taken bool) {
-	q := &m.quick
-	if q.waiting {
-		taken, _ = save.Withdraw(m.deps.Store.Dir()) // it goes stale by itself if this fails
-	}
-	q.on, q.waiting = false, false
-	q.seq++
-	return taken
+	m.quick.on = false
+	return m.quick.takeBack(m.deps.Store.Dir())
 }
 
 func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
@@ -125,11 +120,7 @@ func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
 		if time.Since(q.readAt) < stateAge {
 			return m.quickOffer()
 		}
-		return func() tea.Msg {
-			ctx, cancel := context.WithTimeout(context.Background(), readLimit)
-			defer cancel()
-			return quickReadMsg{msg.seq, save.Read(ctx, m.deps.Rex)}
-		}
+		return func() tea.Msg { return quickReadMsg{msg.seq, m.readRex()} }
 	case quickReadMsg:
 		q.state, q.readAt = msg.state, time.Now()
 		if msg.seq == q.seq && q.on {
@@ -139,10 +130,10 @@ func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
 		if msg.seq != q.seq || !q.waiting {
 			return nil
 		}
-		if save.Taken(m.deps.Store.Dir()) {
+		if q.gone(m.deps.Store.Dir()) {
 			return m.quickTaken()
 		}
-		if time.Since(q.offered) > refreshAfter {
+		if q.old() {
 			if m.quickWithdraw() {
 				return m.quickTaken()
 			}
@@ -151,6 +142,13 @@ func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
 			return func() tea.Msg { return renew }
 		}
 		return m.quickWatch()
+	case quickDirectMsg:
+		q.state = msg.state
+		step, err := m.quickPlan(msg.t)
+		if err != nil {
+			return m.quickResult(quickResultMsg{t: msg.t, step: step, err: err, state: msg.state})
+		}
+		return m.quickConfirm(msg.t, step, true)
 	case quickResultMsg:
 		return m.quickResult(msg)
 	}
@@ -166,23 +164,22 @@ func (m *model) quickPlan(t theme.Theme) (save.Request, error) {
 	}
 	step, err := save.Plan(m.deps.Store.Dir(), m.quick.state, light, dark)
 	step.MakeVisible(m.quick.state, t.Light)
-	step.BlockID, step.Created = m.deps.BlockID, time.Now()
 	return step, err
 }
 
 func (m *model) quickOffer() tea.Cmd {
 	q := &m.quick
 	step, err := m.quickPlan(q.theme)
-	if err == nil && !m.gate.closed.Load() {
-		if err = save.WritePending(m.deps.Store.Dir(), step); err == nil {
-			q.step, q.waiting, q.offered = step, true, step.Created
-			return m.quickWatch()
-		}
+	if err == nil {
+		err = q.put(m, step)
 	}
 	if err != nil {
 		m.note = "Can't save: " + err.Error()
 	}
-	return nil
+	if !q.waiting {
+		return nil
+	}
+	return m.quickWatch()
 }
 
 // quickEnter handles an Enter that reached HexRex, so the plugin didn't use it.
@@ -200,7 +197,7 @@ func (m *model) quickEnter(t theme.Theme) tea.Cmd {
 		return nil
 	case !m.deps.Loaded:
 		return m.quickApply(t)
-	case q.waiting && save.Taken(m.deps.Store.Dir()):
+	case q.gone(m.deps.Store.Dir()):
 		return m.quickTaken()
 	case q.waiting:
 		m.note = notPickedUp
@@ -221,8 +218,8 @@ func (m *model) stillSaving() string {
 // quickTaken checks what became of an offer that the plugin took.
 func (m *model) quickTaken() tea.Cmd {
 	q := &m.quick
-	q.on, q.waiting, q.working = false, false, true
-	q.seq++
+	q.end()
+	q.on, q.working = false, true
 	return m.quickConfirm(q.theme, q.step, false)
 }
 
@@ -230,36 +227,18 @@ func (m *model) quickTaken() tea.Cmd {
 func (m *model) quickApply(t theme.Theme) tea.Cmd {
 	q := &m.quick
 	q.working, q.theme = true, t
-	return func() tea.Msg {
-		ctx, cancel := context.WithTimeout(context.Background(), readLimit)
-		defer cancel()
-		state := save.Read(ctx, m.deps.Rex)
-		return quickDirectMsg{t, state}
-	}
-}
-
-type quickDirectMsg struct {
-	t     theme.Theme
-	state save.State
+	return func() tea.Msg { return quickDirectMsg{t, m.readRex()} }
 }
 
 func (m *model) quickConfirm(t theme.Theme, step save.Request, apply bool) tea.Cmd {
 	m.note = savingNote
-	client, st := m.deps.Rex, m.deps.Store
 	return func() tea.Msg {
 		out := quickResultMsg{t: t, step: step}
-		if apply {
-			out.err = save.Apply(context.Background(), client, step)
-		}
-		if out.err == nil {
-			out.res, out.err = save.Confirm(context.Background(), client, step)
-		}
+		out.res, out.err = confirm(m.deps.Rex, step, apply)
 		if out.err == nil && out.res.Status == save.Done {
-			out.store = st.AddRecent(t)
+			out.store = m.deps.Store.AddRecent(t)
 		}
-		ctx, cancel := context.WithTimeout(context.Background(), readLimit)
-		defer cancel()
-		out.state = save.Read(ctx, client)
+		out.state = m.readRex()
 		return out
 	}
 }
@@ -275,7 +254,7 @@ func (m *model) quickResult(msg quickResultMsg) tea.Cmd {
 			return nil
 		}
 		// The save screen explains it, and offers the next step if there is one.
-		s := &saveMenu{m: m, t: t, stage: saveWorking, state: before, step: msg.step, items: []saveItem{{current: true}}}
+		s := &saveMenu{m: m, t: t, stage: saveWorking, state: before, pending: pending{step: msg.step}, current: true}
 		m.overlay = s
 		return s.result(msg.res, msg.err)
 	}
@@ -288,14 +267,9 @@ func (m *model) quickResult(msg quickResultMsg) tea.Cmd {
 		q.saved = &t
 	}
 	m.note = savedNote(t, msg.step, true, msg.state)
-	// Until they're reset, painted panes ignore the new theme.
 	m.pending = (m.showing || m.pending) && !sameTheme(m.wanted, t)
 	m.showing, m.compare, m.restoring = false, false, true
-	return tea.Batch(move, func() tea.Msg {
-		ctx, cancel := context.WithTimeout(context.Background(), restoreLimit)
-		defer cancel()
-		return restoredMsg{errors.Join(m.gate.p.Restore(ctx), msg.store)}
-	})
+	return tea.Batch(move, func() tea.Msg { return restoredMsg{errors.Join(m.restorePanes(), msg.store)} })
 }
 
 // savedNote is the one line that confirms a save.
