@@ -395,3 +395,34 @@ func TestTakenWhileWithdrawing(t *testing.T) {
 		}
 	}
 }
+
+func TestQuitRightAfterSave(t *testing.T) {
+	take := func(x *saver) { os.Remove(x.file()) }
+	for name, c := range map[string]struct {
+		keys []string
+		do   func(*saver)
+		want string
+	}{
+		"not taken": {[]string{"s"}, func(*saver) {}, ""},
+		"unnoticed": {[]string{"s"}, take, "aurora-night"},
+		"checking": {[]string{"s"}, func(x *saver) {
+			take(x)
+			x.Update(saveWatchMsg{x.overlay.(*saveMenu), x.overlay.(*saveMenu).seq})
+		}, "aurora-night"},
+		"first of two steps": {[]string{"s", "down"}, take, ""},
+		"second step":        {[]string{"s", "down"}, func(x *saver) { x.rexEnter(false).tick(); take(x) }, "aurora-night"},
+		"putting back": {[]string{"s"}, func(x *saver) {
+			s := x.overlay.(*saveMenu)
+			s.step.WantLight, s.step.WantDark = nil, nil
+			take(x)
+		}, ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			x := newSaver(t)
+			x.keys(c.keys...).tick()
+			c.do(x)
+			x.keys("ctrl+c")
+			x.want("recent", recents(x), c.want)
+		})
+	}
+}

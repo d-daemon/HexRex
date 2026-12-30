@@ -92,6 +92,8 @@ type Request struct {
 
 func (r Request) PutsBack() bool { return r.WantLight == nil && r.WantDark == nil }
 
+func (r Request) Finishes() bool { return !r.PutsBack() && !r.twoSteps }
+
 // A nil theme means that slot must not change.
 func Plan(dir string, s State, light, dark *theme.Theme) (Request, error) {
 	r := Request{Before: s.slots(), WantLight: light, WantDark: dark}

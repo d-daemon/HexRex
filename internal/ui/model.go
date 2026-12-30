@@ -352,9 +352,11 @@ func (m *model) toggleFavorite() tea.Cmd {
 
 func (m *model) quit() tea.Cmd {
 	m.quitting = true
-	q := m.quick
-	// Esc can follow Enter before HexRex has seen that Rex took the theme.
-	saved := q.working || m.quickWithdraw()
+	// This key can follow Enter before HexRex has seen that Rex took the theme.
+	t, saved := m.quick.theme, m.quick.working || m.quickWithdraw()
+	if s, ok := m.overlay.(*saveMenu); ok && (s.withdraw() || s.stage == saveWorking) && s.step.Finishes() {
+		t, saved = s.t, true
+	}
 	if m.stopDownload != nil {
 		m.stopDownload()
 	}
@@ -362,7 +364,7 @@ func (m *model) quit() tea.Cmd {
 		ctx, cancel := context.WithTimeout(context.Background(), restoreLimit)
 		defer cancel()
 		if saved {
-			m.deps.Store.AddRecent(q.theme)
+			m.deps.Store.AddRecent(t)
 		}
 		m.gate.close(ctx) // Run restores again and reports what's left
 		return tea.QuitMsg{}
