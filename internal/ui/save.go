@@ -3,13 +3,11 @@ package ui
 import (
 	"context"
 	"errors"
-	"image/color"
 	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/d-daemon/hexrex/internal/catalog"
 	"github.com/d-daemon/hexrex/internal/rex"
 	"github.com/d-daemon/hexrex/internal/save"
 	"github.com/d-daemon/hexrex/internal/theme"
@@ -22,9 +20,8 @@ const (
 	watchEvery   = 50 * time.Millisecond
 	refreshAfter = 5 * time.Minute // the plugin refuses a file that is 10 minutes old
 	readLimit    = 2 * time.Second
-	askAfter     = 300 * time.Millisecond // Rex needs a moment to show the new theme
 
-	notPickedUp = "Rex didn't pick that up. Open the command palette and choose HexRex: Save."
+	notPickedUp = "Rex didn't pick that up. Choose HexRex: Browse Themes in the command palette, then press Enter here again."
 )
 
 type saveStage int
@@ -32,7 +29,6 @@ type saveStage int
 const (
 	saveReading  saveStage = iota // reading Rex's settings
 	saveMenuOpen                  // choosing what to do
-	savePicking                   // choosing the other half of a pair
 	saveNextStep                  // one more Enter is needed
 	saveWorking                   // checking what Rex did
 	saveFinished                  // any key closes
@@ -41,21 +37,19 @@ const (
 type saveItem struct {
 	label       string
 	light, dark *theme.Theme // what each slot should hold; nil means no change
-	pick        bool         // needs a partner first
+	current     bool         // and make it show right away
 	keep        bool         // changes nothing in Rex
 }
 
-// saveMenu is what Enter and p open. Rex handles the Enter that saves: the
+// saveMenu offers every choice, and explains it when a save goes wrong. Rex handles the Enter that saves: the
 // plugin takes the waiting step, and HexRex notices that it's gone.
 type saveMenu struct {
-	m       *model
-	t       theme.Theme
-	partner *theme.Theme
-	pair    bool // start at the pair
-	stage   saveStage
-	state   save.State
-	items   []saveItem
-	cur     int
+	m     *model
+	t     theme.Theme
+	stage saveStage
+	state save.State
+	items []saveItem
+	cur   int
 
 	step    save.Request // what the next Enter does
 	ready   bool         // the next Enter counts
@@ -63,10 +57,6 @@ type saveMenu struct {
 	offered time.Time
 	seq     int // counts waits, so an old timer does nothing
 	last    save.Result
-
-	query   string // in the partner list
-	choices []theme.Theme
-	pick    int
 
 	lines    []string // what to say
 	note     string   // for the status line after closing
@@ -95,15 +85,10 @@ type (
 		s   *saveMenu
 		err error
 	}
-	saveAskMsg struct{ s *saveMenu }
 )
 
-// openSave opens the save menu, at the pair if pair is set.
-func (m *model) openSave(t theme.Theme, pair bool) (overlay, tea.Cmd) {
-	s := &saveMenu{m: m, t: t, pair: pair}
-	if p, ok := m.deps.Catalog.Pair(t.ID); ok {
-		s.partner = &p
-	}
+func (m *model) openSave(t theme.Theme) (overlay, tea.Cmd) {
+	s := &saveMenu{m: m, t: t}
 	return s, func() tea.Msg {
 		ctx, cancel := context.WithTimeout(context.Background(), readLimit)
 		defer cancel()
@@ -122,7 +107,7 @@ func tone(light bool) string {
 
 func (s *saveMenu) buildItems() {
 	slot := func(light bool) saveItem {
-		it := saveItem{label: "Use as your " + tone(light) + " theme"}
+		it := saveItem{label: "Set as " + tone(light) + " theme"}
 		if light {
 			it.light = &s.t
 		} else {
@@ -130,23 +115,15 @@ func (s *saveMenu) buildItems() {
 		}
 		return it
 	}
-	s.items = []saveItem{slot(s.t.Light)}
-	defer func() {
-		if s.t.Origin == "mine" {
-			s.items = append(s.items, saveItem{label: "Only keep it in Mine", keep: true})
-		}
-	}()
-	if !s.state.Known() {
-		return // the other choices couldn't be undone
+	now := slot(s.t.Light)
+	now.label, now.current = "Set as current theme", true
+	s.items = []saveItem{now, slot(true), slot(false)}
+	if !s.state.Known() { // the other slot couldn't be put back
+		s.items = []saveItem{now, slot(s.t.Light)}
 	}
-	pair := saveItem{label: "Use as a pair, with a " + tone(!s.t.Light) + " theme you choose", pick: true}
-	if s.partner != nil {
-		pair = saveItem{label: "Use as a pair with " + theme.CleanText(s.partner.Name), light: &s.t, dark: s.partner}
-		if !s.t.Light {
-			pair.light, pair.dark = s.partner, &s.t
-		}
+	if s.t.Origin == "mine" {
+		s.items = append(s.items, saveItem{label: "Only keep it in Mine", keep: true})
 	}
-	s.items = append(s.items, pair, slot(!s.t.Light))
 }
 
 func (s *saveMenu) Update(msg tea.Msg) (overlay, tea.Cmd) {
@@ -157,13 +134,6 @@ func (s *saveMenu) Update(msg tea.Msg) (overlay, tea.Cmd) {
 		}
 		s.state, s.stage = msg.state, saveMenuOpen
 		s.buildItems()
-		if s.pair && len(s.items) > 1 && !s.items[1].keep {
-			s.cur = 1
-			if s.items[1].pick {
-				s.openPicker()
-				return s, nil
-			}
-		}
 		return s, s.settle()
 	case saveSettledMsg:
 		if msg.s != s || msg.seq != s.seq {
@@ -196,19 +166,7 @@ func (s *saveMenu) Update(msg tea.Msg) (overlay, tea.Cmd) {
 		if msg.err != nil {
 			s.lines = append(s.lines, msg.err.Error())
 		}
-		return s, s.m.after(askAfter, saveAskMsg{s})
-	case saveAskMsg:
-		if msg.s == s && s.stage == saveFinished {
-			return s, tea.RequestBackgroundColor
-		}
-	case tea.BackgroundColorMsg:
-		if s.stage == saveFinished && s.original {
-			s.compareMode(msg.Color)
-		}
-	case tea.PasteMsg:
-		if s.stage == savePicking {
-			s.filter(s.query + msg.Content)
-		}
+		return s, nil
 	case tea.KeyPressMsg:
 		return s, s.key(msg)
 	}
@@ -224,8 +182,6 @@ func (s *saveMenu) key(msg tea.KeyPressMsg) tea.Cmd {
 	switch s.stage {
 	case saveFinished:
 		return s.close()
-	case savePicking:
-		return s.pickKey(k, msg.Key().Text)
 	case saveWorking:
 		return nil
 	}
@@ -260,9 +216,6 @@ func (s *saveMenu) enter() tea.Cmd {
 	case s.stage == saveMenuOpen && s.ready && s.items[s.cur].keep:
 		s.note = "Kept in Mine."
 		return s.close()
-	case s.stage == saveMenuOpen && s.ready && s.items[s.cur].pick:
-		s.openPicker()
-		return nil
 	case !s.ready:
 		return s.settle()
 	case s.m.deps.Loaded:
@@ -291,7 +244,7 @@ func (s *saveMenu) offer() {
 	s.ready = true
 	if s.stage == saveMenuOpen {
 		it := s.items[s.cur]
-		if it.pick || it.keep {
+		if it.keep {
 			s.waiting = false
 			save.ClearPending(s.dir())
 			return
@@ -300,6 +253,9 @@ func (s *saveMenu) offer() {
 		if err != nil {
 			s.fail(err)
 			return
+		}
+		if it.current {
+			step.MakeVisible(s.state, s.t.Light)
 		}
 		s.step = step
 	}
@@ -388,8 +344,6 @@ func (s *saveMenu) stepLines() []string {
 		return nil
 	case s.step.PutsBack():
 		return []string{"That didn't work. Press Enter to put your themes back."}
-	case s.step.WantLight != nil && s.step.WantDark != nil:
-		return []string{"Added to Rex. Press Enter again to use the pair."}
 	}
 	return []string{"Added to Rex. Press Enter again to use it as your " + tone(s.step.WantLight != nil) + " theme."}
 }
@@ -399,54 +353,29 @@ func (s *saveMenu) imported() bool {
 	return !before && len(s.step.Imports) > 0
 }
 
-// saved says so and lets the panes follow the new theme. Until they're
-// reset, painted panes ignore it.
+// saved closes the menu with a line that says so. The panes are reset first:
+// painted ones ignore the new theme.
 func (s *saveMenu) saved() tea.Cmd {
-	light, dark := s.step.WantLight, s.step.WantDark
-	switch {
-	case s.step.PutsBack():
-		s.finish("Your themes are back to what they were.", removal(s.t.Name))
-	case light != nil && dark != nil:
-		s.finish("Saved " + theme.CleanText(light.Name) + " as your light theme and " + theme.CleanText(dark.Name) + " as your dark theme.")
-	default:
-		s.finish("Saved " + theme.CleanText(s.t.Name) + " as your " + tone(light != nil) + " theme.")
-	}
-	recent := []*theme.Theme{light, dark}
-	if s.t.Light {
-		recent = []*theme.Theme{dark, light} // the one they chose goes on top
-	}
-	return func() tea.Msg {
+	m, t, step, current := s.m, s.t, s.step, s.items[s.cur].current
+	restore := func() error {
 		ctx, cancel := context.WithTimeout(context.Background(), restoreLimit)
 		defer cancel()
-		err := s.m.gate.p.Restore(ctx)
-		for _, t := range recent {
-			if t != nil {
-				if e := s.m.deps.Store.AddRecent(*t); e != nil {
-					err = errors.Join(err, e)
-				}
-			}
+		return m.gate.p.Restore(ctx)
+	}
+	if step.PutsBack() {
+		s.finish("Your themes are back to what they were.", removal(t.Name))
+		return func() tea.Msg { return saveResetMsg{s, restore()} }
+	}
+	return func() tea.Msg {
+		err := errors.Join(restore(), m.deps.Store.AddRecent(t))
+		ctx, cancel := context.WithTimeout(context.Background(), readLimit)
+		defer cancel()
+		note := savedNote(t, step, current, save.Read(ctx, m.deps.Rex))
+		if err != nil {
+			note += " " + err.Error()
 		}
-		return saveResetMsg{s, err}
+		return closeOverlayMsg{Note: note, Original: true}
 	}
-}
-
-// compareMode explains why a theme that was just saved isn't showing.
-func (s *saveMenu) compareMode(now color.Color) {
-	light, dark := s.step.WantLight, s.step.WantDark
-	if now == nil || (light == nil) == (dark == nil) {
-		return
-	}
-	want := dark
-	if light != nil {
-		want = light
-	}
-	r, g, b, _ := now.RGBA()
-	if (theme.RGB{R: uint8(r >> 8), G: uint8(g >> 8), B: uint8(b >> 8)}) == want.Background {
-		return
-	}
-	s.original = true
-	s.lines = append(s.lines, "It isn't showing yet, so Rex is probably in "+tone(light == nil)+
-		" mode. To switch, open the command palette and choose Color Scheme.")
 }
 
 func removal(name string) string {
@@ -472,72 +401,6 @@ func (s *saveMenu) close() tea.Cmd {
 	}
 	original := s.original
 	return func() tea.Msg { return closeOverlayMsg{Note: note, Original: original} }
-}
-
-func (s *saveMenu) openPicker() {
-	s.withdraw()
-	s.stage = savePicking
-	s.filter("")
-}
-
-func (s *saveMenu) filter(query string) {
-	s.query, s.pick = cleanQuery(query), 0
-	want := catalog.LightOnly
-	if s.t.Light {
-		want = catalog.DarkOnly
-	}
-	s.choices = s.m.deps.Catalog.Search(s.query, catalog.Filter{Tone: want})
-	if s.query == "" { // popular ones first
-		popular := s.m.deps.Catalog.Search("", catalog.Filter{Tone: want, Popular: true})
-		listed := map[string]bool{}
-		for _, t := range popular {
-			listed[t.ID] = true
-		}
-		for _, t := range s.choices {
-			if !listed[t.ID] {
-				popular = append(popular, t)
-			}
-		}
-		s.choices = popular
-	}
-	s.choices = append(s.m.ownThemes(s.query, want), s.choices...)
-}
-
-func (s *saveMenu) pickKey(k, text string) tea.Cmd {
-	move := func(by int) { s.pick = max(0, min(s.pick+by, len(s.choices)-1)) }
-	switch k {
-	case "up":
-		move(-1)
-	case "down":
-		move(1)
-	case "pgup":
-		move(-8)
-	case "pgdown":
-		move(8)
-	case "backspace":
-		q := []rune(s.query)
-		s.filter(string(q[:max(0, len(q)-1)]))
-	case "esc":
-		if s.query != "" {
-			s.filter("")
-			return nil
-		}
-		s.stage = saveMenuOpen
-		return s.settle()
-	case "enter":
-		if len(s.choices) == 0 {
-			return nil
-		}
-		p := s.choices[s.pick]
-		s.partner, s.stage, s.cur = &p, saveMenuOpen, 1
-		s.buildItems()
-		return s.settle()
-	default:
-		if text != "" {
-			s.filter(s.query + text)
-		}
-	}
-	return nil
 }
 
 func (s *saveMenu) View(w, h int) string {
@@ -576,32 +439,19 @@ func (s *saveMenu) View(w, h int) string {
 			say(s.lines...)
 		case !s.ready:
 			say("…")
-		case s.items[s.cur].pick:
-			say("Press Enter to choose the other theme.")
 		case s.items[s.cur].keep:
 			say("Press Enter to finish. Rex doesn't change.")
 		default:
 			say("Press Enter to save.")
 		}
 		if !s.state.Known() {
-			say("HexRex couldn't read your current themes, so the other choices are off.")
+			say("HexRex couldn't read your current themes, so one choice is missing.")
 		}
 		if s.state.SameName(s.t) {
 			say("Rex already has a different theme by this name, and will keep both. A new name avoids confusion. " + removal(s.t.Name))
 		}
 		if _, ok := s.state.Find(s.t); ok {
 			say("This theme is already in Rex. " + removal(s.t.Name))
-		}
-	case savePicking:
-		say("Choose a " + tone(!s.t.Light) + " theme. Type to search.")
-		out = append(out, " / "+s.query)
-		rows := max(1, h-len(out))
-		top := max(0, s.pick-rows+1)
-		for i := top; i < min(top+rows, len(s.choices)); i++ {
-			row(i == s.pick, theme.CleanText(s.choices[i].Name))
-		}
-		if len(s.choices) == 0 {
-			say("No themes match. Press Esc to clear.")
 		}
 	case saveNextStep:
 		say(s.lines...)

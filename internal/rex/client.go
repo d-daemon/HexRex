@@ -24,11 +24,16 @@ type Client interface {
 	// CustomThemes lists the user's saved themes. Colors is usable only if
 	// Colors.Name isn't empty.
 	CustomThemes(ctx context.Context) ([]SavedTheme, error)
-	// Import and SetSlot need Remote Control. Confirm the result afterward
+	// Appearance returns Rex's Color Scheme setting, which is "auto", "light"
+	// or "dark", and which of light and dark that shows right now. What
+	// couldn't be read is empty.
+	Appearance(ctx context.Context) (scheme, visible string)
+	// Import, SetSlot and SetScheme need Remote Control. Confirm the result afterward
 	// with CurrentThemes and CustomThemes.
 	Import(ctx context.Context, path string) error
 	SetSlot(ctx context.Context, light bool, id string) error
-	// RemoteControl tells what the last Import or SetSlot showed.
+	SetScheme(ctx context.Context, scheme string) error
+	// RemoteControl tells what the last of those three showed.
 	RemoteControl(ctx context.Context) (State, error)
 }
 

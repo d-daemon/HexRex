@@ -79,7 +79,7 @@ func (m *model) isDraft(id string) bool {
 	return ok && e.Draft
 }
 
-// ownThemes are the finished themes for one half of a pair.
+// ownThemes are the finished themes of one tone.
 func (m *model) ownThemes(query string, want catalog.Tone) []theme.Theme {
 	if m.deps.Mine == nil {
 		return nil

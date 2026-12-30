@@ -172,7 +172,7 @@ func (h *host) mustSetup() {
 	h.calls = nil
 }
 
-// run runs an action in a pane and returns what it asked for.
+// run opens HexRex, or presses "enter" or "escape", and returns what the plugin asked for.
 func (h *host) run(name, block string, more map[string]string) []string {
 	h.t.Helper()
 	h.calls = nil
@@ -183,11 +183,11 @@ func (h *host) run(name, block string, more map[string]string) []string {
 	for k, v := range more {
 		ctx.RawSetString(k, lua.LString(v))
 	}
-	a := h.actions[name]
-	if a == nil {
-		h.t.Fatalf("no action %s", name)
+	a, args := h.actions["hexrex"], h.L.NewTable()
+	if name != "open" {
+		args.RawSetString("key", lua.LString(name))
 	}
-	if err := h.L.CallByParam(lua.P{Fn: a.RawGetString("run"), Protect: true}, ctx, h.L.NewTable()); err != nil {
+	if err := h.L.CallByParam(lua.P{Fn: a.RawGetString("run"), Protect: true}, ctx, args); err != nil {
 		h.t.Fatalf("%s: %v", name, err)
 	}
 	return h.calls
@@ -197,7 +197,7 @@ func (h *host) pendingPath() string { return filepath.Join(h.state, "pending.jso
 
 func (h *host) valid() map[string]any {
 	return map[string]any{"version": 1, "block_id": own, "created": time.Now().Unix(),
-		"imports": []string{h.themeFile()}, "light": "", "dark": "old-dark"}
+		"imports": []string{h.themeFile()}, "light": "", "dark": "old-dark", "scheme": ""}
 }
 
 func (h *host) write(v any) {
@@ -232,11 +232,11 @@ func TestSetupBindsOnlyTheMode(t *testing.T) {
 		if err := h.setup(opts); err != nil {
 			t.Fatal(err)
 		}
-		same(t, "bindings", h.calls, "bind hexrex/enter hexrex_enter", `bind hexrex/escape pane.send_key {"key":"escape"}`)
-		if len(h.actions) != 3 || h.actions["hexrex"] == nil || h.actions["hexrex_enter"] == nil || h.actions["hexrex_save"] == nil {
-			t.Errorf("actions: %v", h.actions)
+		same(t, "bindings", h.calls, `bind hexrex/enter hexrex {"key":"enter"}`, `bind hexrex/escape hexrex {"key":"escape"}`)
+		if len(h.actions) != 1 || h.actions["hexrex"].RawGetString("title").String() != "HexRex: Browse Themes" {
+			t.Errorf("the palette should have one entry: %v", h.actions)
 		}
-		if h.actions["hexrex_enter"].RawGetString("repeats") != lua.LTrue {
+		if h.actions["hexrex"].RawGetString("repeats") != lua.LTrue {
 			t.Error("holding Enter must keep working in other panes")
 		}
 	}
@@ -267,7 +267,7 @@ func TestOpen(t *testing.T) {
 	if err := h.setup(fmt.Sprintf(`{ bin = %q, state_dir = "~//my state//" }`, h.bin)); err != nil {
 		t.Fatal(err)
 	}
-	same(t, "open", h.run("hexrex", own, nil), "layer hexrex", enterMode)
+	same(t, "open", h.run("open", own, nil), "layer hexrex", enterMode)
 	options := h.at(h.layer, "layout", "options")
 	if got := h.at(options, "command").(*lua.LTable); got.Len() != 1 || got.RawGetInt(1).String() != h.bin {
 		t.Errorf("command: %v", h.json(got))
@@ -282,13 +282,13 @@ func TestOpen(t *testing.T) {
 	}
 
 	h.view = openView
-	same(t, "already open", h.run("hexrex", "block:other", nil), "focus "+own, enterMode)
+	same(t, "already open", h.run("open", "block:other", nil), "focus "+own, leaveMode, enterMode)
 }
 
 func TestOpenRefuses(t *testing.T) {
 	h := newHost(t)
 	h.mustSetup()
-	same(t, "remote", h.run("hexrex", own, map[string]string{"server": "devbox"}), "layer HexRex Notice")
+	same(t, "remote", h.run("open", own, map[string]string{"server": "devbox"}), "layer HexRex Notice")
 	command := h.at(h.layer, "layout", "options", "command").(*lua.LTable)
 	if last := command.RawGetInt(command.Len()).String(); !strings.Contains(last, "local sessions") {
 		t.Errorf("notice: %q", last)
@@ -297,41 +297,77 @@ func TestOpenRefuses(t *testing.T) {
 		t.Error("a notice must not take focus, and needs a full program path")
 	}
 	os.Remove(h.bin)
-	same(t, "missing program", h.run("hexrex", own, nil), "layer HexRex Notice")
+	same(t, "missing program", h.run("open", own, nil), "layer HexRex Notice")
 }
 
 func TestSave(t *testing.T) {
 	h := newHost(t)
 	h.mustSetup()
 	h.view = openView
-	for _, c := range []struct{ action, origin string }{{"hexrex_enter", "key"}, {"hexrex_enter", "palette"}, {"hexrex_save", "palette"}, {"hexrex_save", "key"}} {
-		p := h.valid()
-		p["light"] = "new-light"
-		h.write(p)
-		same(t, c.action, h.run(c.action, own, map[string]string{"origin": c.origin}),
-			`queue client.theme.import {"path":"`+h.themeFile()+`"}`,
-			`queue client.setting.themes.light.palette {"value":"new-light"}`,
-			`queue client.setting.themes.dark.palette {"value":"old-dark"}`)
-		if h.waiting() {
-			t.Error("pending.json is still there")
-		}
+	p := h.valid()
+	p["light"] = "new-light"
+	h.write(p)
+	same(t, "from the palette", h.run("open", own, map[string]string{"origin": "palette"}), "focus "+own, leaveMode, enterMode)
+	if !h.waiting() {
+		t.Error("only Enter may save")
 	}
-	same(t, "held Enter", h.run("hexrex_enter", own, nil), passEnter)
+	same(t, "save", h.run("enter", own, nil),
+		`queue client.theme.import {"path":"`+h.themeFile()+`"}`,
+		`queue client.setting.themes.light.palette {"value":"new-light"}`,
+		`queue client.setting.themes.dark.palette {"value":"old-dark"}`)
+	if h.waiting() {
+		t.Error("pending.json is still there")
+	}
+	same(t, "held Enter", h.run("enter", own, nil), passEnter)
+	for _, scheme := range []string{"light", "dark", "auto"} {
+		p := h.valid()
+		p["scheme"] = scheme
+		h.write(p)
+		got := h.run("enter", own, nil)
+		same(t, "the appearance goes last", got[len(got)-1:], `queue client.setting.interface.appearance.scheme {"value":"`+scheme+`"}`)
+	}
 }
 
 func TestEnterWithNothingWaiting(t *testing.T) {
 	h := newHost(t)
 	h.mustSetup()
 	h.view = openView
-	same(t, "in HexRex", h.run("hexrex_enter", own, nil), passEnter)
-	same(t, "in another pane", h.run("hexrex_enter", "block:other", nil), passEnter)
-	same(t, "from the palette", h.run("hexrex_enter", own, map[string]string{"origin": "palette"}), "layer HexRex Notice")
-	same(t, "save", h.run("hexrex_save", own, nil), "layer HexRex Notice")
+	same(t, "in HexRex", h.run("enter", own, nil), passEnter)
+	same(t, "in another pane", h.run("enter", "block:other", nil), passEnter)
 	h.view = "" // can't tell, so change nothing
-	same(t, "no view", h.run("hexrex_enter", own, nil), passEnter)
+	same(t, "no view", h.run("enter", own, nil), passEnter)
 	h.view = closedView
-	same(t, "HexRex is gone", h.run("hexrex_enter", own, nil), passEnter, leaveMode)
-	same(t, "another server", h.run("hexrex_enter", own, map[string]string{"server": "devbox"}), passEnter, leaveMode)
+	same(t, "HexRex is gone", h.run("enter", own, nil), passEnter, leaveMode)
+	same(t, "another server", h.run("enter", own, map[string]string{"server": "devbox"}), passEnter, leaveMode)
+}
+
+func TestEscape(t *testing.T) {
+	const passEsc = `queue pane.send_key {"key":"escape"}`
+	for name, c := range map[string]struct {
+		view, block, server, back string
+		want                      []string
+	}{
+		// The mode ends first, while the pane still exists.
+		"closes HexRex":           {view: openView, block: own, want: []string{leaveMode, passEsc}},
+		"only clears a search":    {view: openView, block: own, back: own, want: []string{passEsc}},
+		"left by an older HexRex": {view: openView, block: own, back: "block:old", want: []string{leaveMode, passEsc}},
+		"in another pane":         {view: openView, block: "block:other", want: []string{passEsc}},
+		"HexRex is already gone":  {view: closedView, block: own, want: []string{leaveMode, passEsc}},
+		"can't tell":              {view: "", block: own, want: []string{passEsc}},
+		"another server":          {view: openView, block: own, server: "devbox", want: []string{leaveMode, passEsc}},
+	} {
+		h := newHost(t)
+		h.mustSetup()
+		h.view = c.view
+		if c.back != "" {
+			os.WriteFile(filepath.Join(h.state, "esc-goes-back"), []byte(c.back), 0o600)
+		}
+		more := map[string]string{}
+		if c.server != "" {
+			more["server"] = c.server
+		}
+		same(t, name, h.run("escape", c.block, more), c.want...)
+	}
 }
 
 func TestRejectedFiles(t *testing.T) {
@@ -358,18 +394,18 @@ func TestRejectedFiles(t *testing.T) {
 		"imports text":     set("imports", h.themeFile()),
 		"imports by name":  set("imports", map[string]string{"a": h.themeFile()}),
 		"no imports field": set("imports", nil),
-		"nothing to do":    map[string]any{"version": 1, "block_id": own, "created": now, "imports": []string{}, "light": "", "dark": ""},
+		"nothing to do":    map[string]any{"version": 1, "block_id": own, "created": now, "imports": []string{}, "light": "", "dark": "", "scheme": ""},
 		"id type":          set("dark", 5), "id missing": set("light", nil), "long id": set("dark", strings.Repeat("x", 201)), "control in id": set("dark", "a\nb"),
+		"scheme": set("scheme", "sepia"), "scheme missing": set("scheme", nil), "scheme type": set("scheme", 1),
 		"outside": path("/etc/hosts"), "dots": path(themes + "../x"), "dot": path(themes + "./flat"), "dots inside": path(themes + "a/.."),
 		"sibling": path(other + "/y"), "relative": path("themes/a-theme/A Theme"), "too few": path(themes + "flat"), "too many": path(themes + "a/b/c"),
 		"control": path(themes + "a-theme/A\x07"), "missing": path(themes + "a-theme/Missing"), "a folder": path(themes + "a/b"), "long": path(themes + "a/" + strings.Repeat("x", 1100)),
 	} {
 		h.write(v)
-		same(t, name, h.run("hexrex_enter", own, nil), passEnter)
+		same(t, name, h.run("enter", own, nil), passEnter)
 		if !h.waiting() {
 			t.Errorf("%s: the file was deleted", name)
 		}
-		same(t, name+", save", h.run("hexrex_save", own, nil), "layer HexRex Notice")
 	}
 }
 
@@ -380,5 +416,5 @@ func TestFileThatCantBeDeleted(t *testing.T) {
 	h.write(h.valid())
 	os.Chmod(h.state, 0o500)
 	defer os.Chmod(h.state, 0o700)
-	same(t, "read-only folder", h.run("hexrex_enter", own, nil), passEnter)
+	same(t, "read-only folder", h.run("enter", own, nil), passEnter)
 }

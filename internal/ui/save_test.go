@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"image/color"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,6 +34,8 @@ func newSaver(t *testing.T, change ...func(*Deps)) *saver {
 }
 
 func (x *saver) keys(keys ...string) *saver { x.t.Helper(); x.harness.keys(keys...); return x }
+
+func (x *saver) open(id string) *saver { x.t.Helper(); x.harness.open(id); x.send(nil); return x }
 
 func (x *saver) typeText(s string) *saver { x.t.Helper(); x.harness.typeText(s); return x }
 
@@ -80,6 +81,7 @@ func (x *saver) rexEnter(ignore bool) *saver {
 	var p struct {
 		Imports     []string
 		Light, Dark string
+		Scheme      string
 	}
 	json.Unmarshal(b, &p)
 	if !ignore {
@@ -94,6 +96,9 @@ func (x *saver) rexEnter(ignore bool) *saver {
 		}
 		if p.Dark != "" {
 			x.rex.SetSlot(ctx, false, p.Dark)
+		}
+		if p.Scheme != "" {
+			x.rex.SetScheme(ctx, p.Scheme)
 		}
 	}
 	return x.tick()
@@ -112,12 +117,12 @@ func recents(x *saver) string {
 	return strings.Join(ids, " ")
 }
 
-func TestSaveInItsOwnSlot(t *testing.T) {
+func TestSetAsCurrent(t *testing.T) {
 	x := newSaver(t)
-	x.keys("down", "down", "up", "up", "enter") // Aurora Night
-	x.sees("> Use as your dark theme")
-	x.sees("Use as a pair with Aurora Day")
-	x.sees("Use as your light theme")
+	x.keys("down", "down", "up", "up", "s") // Aurora Night
+	x.sees("> Set as current theme")
+	x.sees("Set as light theme")
+	x.sees("Set as dark theme")
 	if _, _, _, ok := x.offered(); ok {
 		t.Error("offered before the wait was over")
 	}
@@ -125,18 +130,18 @@ func TestSaveInItsOwnSlot(t *testing.T) {
 	calls := x.fake.calls()
 	x.rexEnter(false)
 	x.slots("old-light", "FAKE-1")
-	x.sees("Saved Aurora Night as your dark theme.")
+	x.sees("Using Aurora Night.")
+	x.want("Rex still follows macOS", x.rex.Scheme, "")
 	x.want("the panes are reset once, after the save", x.fake.calls(), calls+", restore")
 	x.want("recent", recents(x), "aurora-night")
-	x.keys("enter")
 	if x.overlay != nil || x.showing {
-		t.Error("any key should close the menu, with the original colors showing")
+		t.Error("the menu should close by itself, with the original colors showing")
 	}
 }
 
 func TestHeldEnterDoesNotSave(t *testing.T) {
 	x := newSaver(t)
-	x.keys("enter")
+	x.keys("s")
 	for range 5 { // repeats arrive before the wait is over
 		x.rexEnter(false)
 		if _, _, _, ok := x.offered(); ok {
@@ -161,7 +166,7 @@ func TestHeldEnterDoesNotSave(t *testing.T) {
 
 func TestOfferFollowsTheHighlight(t *testing.T) {
 	x := newSaver(t)
-	x.keys("enter")
+	x.keys("s")
 	x.tick()
 	check := func(what string, imports int, light, dark string) {
 		t.Helper()
@@ -170,13 +175,15 @@ func TestOfferFollowsTheHighlight(t *testing.T) {
 			t.Errorf("%s: %d %q %q %v", what, n, l, d, ok)
 		}
 	}
-	check("own slot", 1, "", "")
+	check("current", 1, "", "")
 	x.keys("down")
-	check("pair", 2, "", "")
+	check("light", 1, "", "old-dark")
 	x.keys("down")
-	check("other slot", 1, "", "old-dark")
-	x.keys("down", "up", "up", "up")
-	check("own slot again", 1, "", "")
+	check("dark", 1, "", "")
+	x.keys("down", "up")
+	check("light again", 1, "", "old-dark")
+	x.keys("up", "up")
+	check("current again", 1, "", "")
 	info, _ := os.Stat(x.file())
 	if info.Mode().Perm() != 0o600 {
 		t.Errorf("mode %v", info.Mode())
@@ -186,7 +193,7 @@ func TestOfferFollowsTheHighlight(t *testing.T) {
 		t.Error("Esc should withdraw the offer and close")
 	}
 	x.tick()
-	x.keys("enter", "ctrl+c")
+	x.keys("s", "ctrl+c")
 	if _, err := os.Stat(x.file()); err == nil {
 		t.Error("quitting should withdraw the offer")
 	}
@@ -194,7 +201,7 @@ func TestOfferFollowsTheHighlight(t *testing.T) {
 
 func TestQuittingWithdraws(t *testing.T) {
 	x := newSaver(t)
-	x.keys("enter")
+	x.keys("s")
 	x.tick()
 	x.gate.closeWithin(time.Second) // what a signal does
 	if _, _, _, ok := x.offered(); ok {
@@ -206,49 +213,29 @@ func TestQuittingWithdraws(t *testing.T) {
 	}
 }
 
-func TestPairs(t *testing.T) {
-	x := newSaver(t)
-	x.keys("p")
-	x.sees("> Use as a pair with Aurora Day")
-	x.tick().rexEnter(false)
-	x.slots("FAKE-1", "FAKE-2")
-	x.sees("Saved Aurora Day as your light theme and Aurora Night as your dark theme.")
-	x.want("recent", recents(x), "aurora-night aurora-day")
-
-	// Cinder is dark and has no partner.
-	x = newSaver(t)
-	x.keys("down", "down", "down", "enter")
-	x.tick()
-	x.keys("down")
-	x.sees("> Use as a pair, with a light theme you choose")
-	x.tick().tick() // nothing is on offer, so nothing was taken
-	x.sees("Press Enter to choose the other theme.")
-	x.rexEnter(false)
-	x.sees("Choose a light theme.")
-	x.sees("> Aurora Day")
-	x.keys("down", "down", "up", "k").sees("No themes match")
-	x.keys("esc").typeText("bir").sees("> Birch")
-	x.keys("enter").sees("> Use as a pair with Birch")
-	x.tick().rexEnter(false)
-	x.slots("FAKE-1", "FAKE-2")
-	x.sees("Saved Birch as your light theme and Cinder as your dark theme.")
-
-	// p goes straight to the list, and Esc goes back one step at a time.
-	x = newSaver(t)
-	x.keys("down", "down", "down", "p").sees("Choose a light theme.")
-	x.keys("esc").sees("> Use as a pair, with")
-	x.tick()
-	x.keys("up")
-	if n, _, _, ok := x.offered(); !ok || n != 1 {
-		t.Error("the first choice isn't on offer")
+func TestEveryChoice(t *testing.T) {
+	for down, c := range []struct{ scheme, says string }{
+		{"light", "Using Aurora Day. Rex now stays in light mode."},
+		{"", "Aurora Day is now your light theme. Rex is in dark mode."},
+		{"", "Aurora Day is now your dark theme."},
+	} {
+		x := newSaver(t)
+		x.open("popular-light").keys("s")
+		for range down {
+			x.keys("down")
+		}
+		x.tick().rexEnter(false)
+		if down == 2 { // a light theme in the dark slot takes a second step
+			x.tick().rexEnter(false)
+		}
+		x.want("scheme", x.rex.Scheme, c.scheme)
+		x.sees(c.says)
 	}
-	x.rexEnter(false)
-	x.slots("old-light", "FAKE-1")
 }
 
 func TestSecondStep(t *testing.T) {
 	x := newSaver(t)
-	x.keys("enter", "down", "down")
+	x.keys("s", "down")
 	x.tick().rexEnter(false)
 	x.sees("Added to Rex. Press Enter again to use it as your light theme.")
 	x.slots("old-light", "old-dark")
@@ -259,10 +246,10 @@ func TestSecondStep(t *testing.T) {
 	x.slots("old-light", "old-dark")
 	x.tick().rexEnter(false)
 	x.slots("FAKE-1", "old-dark")
-	x.sees("Saved Aurora Night as your light theme.")
+	x.sees("Aurora Night is now your light theme.")
 
 	x = newSaver(t)
-	x.keys("enter", "down", "down")
+	x.keys("s", "down")
 	x.tick().rexEnter(false)
 	x.keys("esc").sees("Added to Rex, but not in use.")
 }
@@ -275,7 +262,7 @@ func TestPutBack(t *testing.T) {
 	x := newSaver(t)
 	night, _ := x.deps.Catalog.ByID("aurora-night")
 	x.rex.Themes = []rex.SavedTheme{{ID: "R", Name: "N", Colors: theme.Theme{Name: "N", Background: night.Background, Foreground: night.Foreground, ANSI: night.ANSI}}}
-	x.keys("enter")
+	x.keys("s")
 	x.sees("already in Rex")
 	x.tick()
 	x.rex.Light = "surprise"
@@ -295,7 +282,7 @@ func TestPutBack(t *testing.T) {
 func TestUnclearResults(t *testing.T) {
 	result := func(res save.Result, err error) *saver {
 		x := newSaver(t)
-		x.keys("enter")
+		x.keys("s")
 		x.tick()
 		s := x.overlay.(*saveMenu)
 		s.withdraw()
@@ -323,65 +310,46 @@ func TestUnclearResults(t *testing.T) {
 func TestUnknownSlots(t *testing.T) {
 	x := newSaver(t)
 	x.rex.Fail["CurrentThemes"] = rex.ErrPrefsUnknown
-	x.keys("p")
-	x.sees("> Use as your dark theme")
-	x.sees("other choices are off")
-	if strings.Contains(plain(x.screen()), "pair") {
-		t.Error("a pair can't be undone here")
+	x.keys("s")
+	x.sees("> Set as current theme")
+	x.sees("Set as dark theme")
+	x.sees("one choice is missing")
+	if strings.Contains(plain(x.screen()), "Set as light theme") {
+		t.Error("the light slot couldn't be put back")
 	}
 }
 
 func TestStartedByHand(t *testing.T) {
 	byHand := func(d *Deps) { d.Loaded = false }
 	x := newSaver(t, byHand)
-	x.keys("enter", "down", "down")
-	x.tick()
+	x.keys("enter")
+	x.slots("old-light", "FAKE-1")
+	x.sees("Using Aurora Night.")
+	x.keys("enter").sees("already your current theme")
+	x.keys("down", "enter").sees("Using Cinder.")
 	if _, _, _, ok := x.offered(); ok {
 		t.Error("nobody would read the file")
 	}
+
+	x = newSaver(t, byHand)
+	x.keys("s", "down")
+	x.tick()
 	x.keys("enter")
 	x.slots("FAKE-1", "old-dark") // both steps at once
-	x.sees("Saved Aurora Night as your light theme.")
+	x.sees("Aurora Night is now your light theme.")
 
 	x = newSaver(t, byHand)
 	x.rex.Remote = rex.Off
-	x.keys("enter")
-	x.tick()
 	x.keys("enter").sees("Open it from Rex's command palette")
 	x.want("no reset", x.fake.calls(), "")
 
 	x = newSaver(t, byHand, func(d *Deps) { d.Rex = nil })
-	x.keys("enter")
-	x.tick()
 	x.keys("enter").sees("Couldn't save: the rex program wasn't found")
-}
-
-func TestWrongMode(t *testing.T) {
-	saved := func(now color.Color) string {
-		x := newSaver(t)
-		x.keys("enter")
-		x.send(tea.BackgroundColorMsg{Color: color.White}) // not asked for yet
-		x.tick().rexEnter(false)
-		x.tick()
-		if now != nil {
-			x.send(tea.BackgroundColorMsg{Color: now})
-		}
-		return strings.Join(strings.Fields(plain(x.screen())), " ")
-	}
-	const hint = "Rex is probably in light mode"
-	if s := saved(color.White); !strings.Contains(s, hint) || !strings.Contains(s, "Color Scheme") {
-		t.Error(s)
-	}
-	for name, c := range map[string]color.Color{"the saved theme": color.RGBA{16, 16, 16, 255}, "no answer": nil} {
-		if s := saved(c); strings.Contains(s, hint) {
-			t.Errorf("%s: %s", name, s)
-		}
-	}
 }
 
 func TestSaveMenuFits(t *testing.T) {
 	x := newSaver(t)
-	x.keys("down", "down", "down", "enter")
+	x.open("popular-light").keys("s")
 	x.tick()
 	sizes := func(what string) {
 		t.Helper()
@@ -396,28 +364,19 @@ func TestSaveMenuFits(t *testing.T) {
 		}
 	}
 	sizes("menu")
-	x.keys("down")
-	x.tick()
-	x.keys("enter")
-	sizes("list")
-	x.send(resize(50, 12))
-	x.keys("down", "down", "down", "down", "down", "down")
-	x.sees("> Harbor")
-	x.keys("enter")
-	x.tick().rexEnter(false)
-	sizes("result")
 }
 
 func TestSaveSnapshots(t *testing.T) {
 	x := newSaver(t)
 	x.send(resize(80, 24))
-	x.keys("enter")
+	x.keys("s")
 	x.tick()
 	snapshot(t, x.harness, "save-menu")
 	x.rexEnter(false)
 	snapshot(t, x.harness, "save-done")
 	x = newSaver(t)
 	x.send(resize(50, 12))
-	x.keys("down", "down", "down", "p")
-	snapshot(t, x.harness, "save-pick")
+	x.open("popular-light").keys("s")
+	x.tick().rexEnter(false)
+	snapshot(t, x.harness, "save-switched")
 }

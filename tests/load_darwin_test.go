@@ -41,7 +41,7 @@ func TestRexAcceptsThePlugin(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%v\n%s", err, out)
 		}
-		for _, want := range []string{fmt.Sprintf("bindings: %d", bindings), "modes: 1", "actions: 3", "removals: 0"} {
+		for _, want := range []string{fmt.Sprintf("bindings: %d", bindings), "modes: 1", "actions: 1", "removals: 0"} {
 			if !strings.Contains(out, want) {
 				t.Errorf("setup(%s): no %q in\n%s", opts, want, out)
 			}

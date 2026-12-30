@@ -40,9 +40,9 @@ func TestDrafts(t *testing.T) {
 
 	x.keys("]", "]", "esc").sees("Kept as a draft in Mine.")
 	want := reopened(t, x.harness).List()[0].Palette
-	x.keys("n").sees("Continue Aurora Day copy (draft)")
+	x.keys("n").sees("Continue Cinder copy (draft)")
 	x.keys("enter")
-	if x.ed().s.palette != want || x.ed().entry.BasedOn != "Aurora Day" {
+	if x.ed().s.palette != want || x.ed().entry.BasedOn != "Cinder" {
 		t.Error("continuing gave something else")
 	}
 	x.keys("]", "[", "esc") // back to how the draft was

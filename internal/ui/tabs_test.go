@@ -18,27 +18,51 @@ func TestTabsAndCounts(t *testing.T) {
 	for i, tb := range h.tabs {
 		got = append(got, fmt.Sprint(tb.ID, " ", h.counts[i]))
 	}
-	h.want("tabs", strings.Join(got, ", "), "popular 4, all 12, light 4, dark 8, favorites 2, recent 1")
-	h.sees(" Popular 4   All 12   Light 4   Dark 8   Favorites 2   Recent 1")
+	h.want("tabs", strings.Join(got, ", "), "popular-dark 3, popular-light 2, all 12, light 4, dark 8, favorites 2, recent 1")
+	h.sees(" Popular Dark 3   Popular Light 2   All 12   Light 4   Dark 8   Favorites 2   Recent 1")
 }
 
 func TestTabKeysWrapAndRemember(t *testing.T) {
 	h := newHarness(t)
 	h.keys("down", "down")
-	h.want("highlight", h.current.ID, "birch")
+	h.want("highlight", h.current.ID, "east")
 	h.keys("shift+tab")
 	h.want("before the first tab", h.tab(), "recent")
-	h.keys("tab", "tab")
+	h.keys("tab", "tab", "tab")
 	h.want("tab", h.tab(), "all")
 	h.want("first theme in a new tab", h.current.ID, "long")
-	h.keys("down", "shift+tab")
-	h.want("Popular remembers", h.current.ID, "birch")
-	h.keys("tab")
-	h.want("All remembers", h.current.ID, "aurora-day")
+	h.keys("down", "shift+tab", "shift+tab")
+	h.want("Popular Dark remembers", h.current.ID, "east")
+	h.keys("tab", "tab")
+	h.want("All remembers", h.current.ID, "aurora-night")
+}
+
+// Every step between a dark and a light theme flashes the whole tab.
+func TestDarkAndLightAreApart(t *testing.T) {
+	h := newHarness(t)
+	h.want("popular dark", h.open("popular-dark").listed(), "aurora-night cinder east")
+	h.want("popular light", h.open("popular-light").listed(), "aurora-day birch")
+	changes := func(where string, want int) {
+		t.Helper()
+		n := 0
+		for i := 1; i < len(h.themes); i++ {
+			if h.themes[i].Light != h.themes[i-1].Light {
+				n++
+			}
+		}
+		if n != want {
+			t.Errorf("%s: %d changes between dark and light", where, n)
+		}
+	}
+	h.open("all")
+	changes("All", 1)
+	p, _ := newThemePicker(h.model, nil)
+	h.themes = p.(*themePicker).themes
+	changes("start from a theme: the popular ones, then the rest", 3)
 }
 
 func TestLastTab(t *testing.T) {
-	for stored, want := range map[string]string{"dark": "dark", "no such tab": "popular", "": "popular"} {
+	for stored, want := range map[string]string{"dark": "dark", "no such tab": "popular-dark", "popular": "popular-dark", "": "popular-dark"} {
 		h := newHarness(t, func(d *Deps) {
 			if err := d.Store.SetLastTab(stored); err != nil {
 				t.Fatal(err)
@@ -62,26 +86,26 @@ func TestFavoritesKeepTheirColors(t *testing.T) {
 	if h.current.Background.R != 99 {
 		t.Error("a favorite took the catalog's colors")
 	}
-	h.keys("tab", "tab", "home", "down")
-	h.want("the catalog's version", fmt.Sprint(h.tab(), " ", h.current.ID, " ", h.current.Background.R), "popular aurora-day 250")
+	h.open("popular-dark").keys("home", "down")
+	h.want("the catalog's version", fmt.Sprint(h.current.ID, " ", h.current.Background.R), "cinder 16")
 }
 
 func TestToggleFavorite(t *testing.T) {
 	h := newHarness(t)
 	h.keys("f")
-	if !strings.Contains(plain(h.screen()), "★") || h.counts[4] != 1 {
+	if !strings.Contains(plain(h.screen()), "★") || h.count("favorites") != 1 {
 		t.Error("the favorite isn't marked or counted")
 	}
 	h.keys("down", "f", "down", "f", "shift+tab", "shift+tab")
-	h.want("newest first", h.tab()+": "+h.listed(), "favorites: birch aurora-day aurora-night")
+	h.want("newest first", h.tab()+": "+h.listed(), "favorites: east cinder aurora-night")
 	h.keys("down", "f")
 	h.want("after removing the middle one", h.current.ID, "aurora-night")
 	h.keys("f")
-	h.want("after removing the last one", h.current.ID, "birch")
+	h.want("after removing the last one", h.current.ID, "east")
 	h.keys("f")
 	h.sees("No favorites yet. Press f on a theme to add one.")
 	before := h.fake.calls()
-	h.keys("f", "enter", "c", "p", "down", "up", "end")
+	h.keys("f", "enter", "s", "c", "down", "up", "end")
 	if len(h.st.Favorites()) != 0 {
 		t.Error("f added a theme that isn't in the list")
 	}
@@ -101,7 +125,7 @@ func TestFavoriteThatCannotBeSaved(t *testing.T) {
 func TestMoving(t *testing.T) {
 	h := newHarness(t)
 	h.send(resize(60, 12)) // six rows
-	h.keys("tab")
+	h.open("all")
 	at := func(k string, want int) {
 		t.Helper()
 		h.keys(k)
@@ -138,7 +162,7 @@ func TestRowsAreSafe(t *testing.T) {
 		}
 	}
 	h = newHarness(t)
-	h.keys("tab")
+	h.open("all")
 	h.sees("Twin (Ann)")
 	h.sees("Twin (Bo)")
 	if strings.Contains(plain(h.screen()), "Birch (") {
@@ -148,7 +172,7 @@ func TestRowsAreSafe(t *testing.T) {
 
 func TestMarks(t *testing.T) {
 	h := newHarness(t)
-	h.keys("tab")
+	h.open("all")
 	for _, l := range strings.Split(plain(h.screen()), "\n") {
 		l = strings.Split(l+"││", "│")[1]
 		for name, mark := range map[string]string{"Faint": "!", "Birch": "☼"} {

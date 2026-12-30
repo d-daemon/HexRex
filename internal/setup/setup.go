@@ -9,7 +9,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/rex"
 )
 
-const ourActions = 3 // that the plugin defines
+const ourActions = 1 // that the plugin defines
 
 func problems(what string, c rex.Check) error {
 	text := what

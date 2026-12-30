@@ -11,7 +11,7 @@ import (
 
 func TestSearchKeepsTheHighlight(t *testing.T) {
 	h := newHarness(t)
-	h.keys("tab", "home", "down", "down") // Aurora Night
+	h.open("all").keys("home", "down") // Aurora Night
 	h.want("start", h.current.ID, "aurora-night")
 	calls := h.fake.calls()
 	h.keys("/").typeText("aur")
@@ -21,7 +21,7 @@ func TestSearchKeepsTheHighlight(t *testing.T) {
 	h.typeText("ora d")
 	h.want("the first result", h.current.ID, "aurora-day")
 	h.want("previewed", h.fake.calls(), calls+", show aurora-day")
-	h.sees("/ aurora d")
+	h.sees("Search: aurora d")
 	h.keys("esc")
 	h.want("after clearing", h.current.ID+" "+h.query, "aurora-day ")
 	if len(h.themes) != 12 || h.themes[h.cur].ID != "aurora-day" {
@@ -36,9 +36,9 @@ func TestSearchWithoutMatches(t *testing.T) {
 	h.keys("/").typeText("xyz")
 	h.sees(`No themes match "xyz". Press Esc to clear.`)
 	h.want("preview", h.fake.calls(), calls)
-	h.sees("Popular 0")
+	h.sees("Popular Dark 0")
 	h.keys("esc")
-	h.want("highlight", h.current.ID, "aurora-day")
+	h.want("highlight", h.current.ID, "cinder")
 	h.want("preview after clearing", h.fake.calls(), calls)
 }
 
@@ -65,8 +65,8 @@ func TestTypingIsText(t *testing.T) {
 func TestSearchCountsAndTabs(t *testing.T) {
 	h := newHarness(t)
 	h.keys("/").typeText("aurora")
-	h.sees(" Popular 2   All 2   Light 1   Dark 1   Favorites 0   Recent 0")
-	h.keys("tab", "tab")
+	h.sees(" Popular Dark 1   Popular Light 1   All 2   Light 1   Dark 1   Favorites 0   Recent 0")
+	h.keys("tab")
 	h.want("the search goes along", h.tab()+": "+h.listed(), "light: aurora-day")
 }
 
@@ -94,7 +94,7 @@ func TestStoredTabsSearchLikeTheCatalog(t *testing.T) {
 	}
 	for _, q := range []string{"aurora", "twin", "ann", "author", "e", "night aurora"} {
 		seen := map[string]bool{}
-		for _, th := range h.tabs[4].Themes(q) {
+		for _, th := range h.tabs[5].Themes(q) {
 			seen[th.ID] = true
 		}
 		want := h.deps.Catalog.Search(q, catalog.Filter{})
@@ -106,5 +106,29 @@ func TestStoredTabsSearchLikeTheCatalog(t *testing.T) {
 				t.Errorf("%q: favorites lack %s", q, th.ID)
 			}
 		}
+	}
+}
+
+func TestSearchFromPopularCoversEverything(t *testing.T) {
+	for name, start := range map[string]func(*harness){
+		"key":   func(h *harness) { h.keys("/") },
+		"click": func(h *harness) { h.send(click(12, 1)) },
+	} {
+		h := newHarness(t)
+		h.keys("down")
+		h.sees("Search: press / and type a name")
+		calls := h.fake.calls()
+		start(h)
+		h.want(name+" opens All at the same theme", h.tab()+" "+h.current.ID, "all cinder")
+		h.want("without a new preview", h.fake.calls(), calls)
+		h.typeText("grove") // not a popular one
+		h.want("found", h.listed(), "grove")
+		h.want("previewed", h.current.ID, "grove")
+	}
+	h := newHarness(t)
+	h.open("light").keys("/").typeText("dune")
+	h.want("other tabs search themselves", h.tab()+" "+h.listed(), "light dune")
+	if c := h.View().Cursor; c == nil || c.Position.X != len(" Search: dune") || c.Position.Y != 1 {
+		t.Errorf("cursor: %+v", c)
 	}
 }

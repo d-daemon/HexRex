@@ -14,10 +14,12 @@ Do this on the oldest supported Rex (1.0.1) and on the newest preview. It change
 - [ ] Preview with one pane paused by Ctrl-S. HexRex doesn't freeze.
 - [ ] Esc, quitting and closing the floating pane each restore every pane.
 - [ ] Force-quit HexRex, then reopen it. The colors come back.
-- [ ] Save a light theme, a dark theme and a pair, in both light and dark mode, **with Remote Control off**.
+- [ ] Press Enter on a light theme and a dark theme, in both light and dark mode, **with Remote Control off**. Each shows right away.
+- [ ] Press `s` and set a light theme and a dark theme for their own modes. Rex stays in the mode it was in.
+- [ ] Esc closes HexRex, and the key mode bar at the bottom goes away.
 - [ ] Enter and Esc still work normally in other panes while HexRex is open, and after it closes.
 - [ ] Decline the theme download, then accept it. Repeat with the network off.
-- [ ] Install, update and uninstall through Homebrew.
+- [ ] Install, update and uninstall through Homebrew. After the update and a reload, the key mode bar shows the new version's keys without restarting Rex.
 - [ ] Install, update and uninstall through rexpkg, as far as Part 4 allows.
 - [ ] Install both ways at once. `hexrex doctor` explains it.
 - [ ] After uninstalling, Rex starts cleanly and `init.lua` is as it was.

@@ -3,6 +3,7 @@ package setup
 import (
 	"bytes"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 )
@@ -12,16 +13,31 @@ const (
 	endMark   = "-- <<< hexrex <<<"
 )
 
+// blockLines loads the plugin with require. Rex's app fetches its shortcuts
+// again only if the hash of the config changes. That covers init.lua and what
+// it requires, but not dofile, so an updated plugin would keep its old keys.
 func blockLines(install Install) []string {
-	return []string{
+	dir, file := filepath.Split(install.Plugin)
+	load := []string{
+		"  local path = package.path",
+		"  package.path = " + luaString(dir+"?.lua;") + " .. path",
+		"  local ok, hexrex = pcall(require, " + luaString(strings.TrimSuffix(file, ".lua")) + ")",
+		"  package.path = path",
+	}
+	if strings.ContainsAny(dir, "?;") { // these have a meaning in package.path
+		load = []string{"  local ok, hexrex = pcall(dofile, " + luaString(install.Plugin) + ")"}
+	}
+	lines := []string{
 		startMark,
 		`-- Added by "hexrex setup". To remove it, run "hexrex uninstall".`,
 		"do",
-		"  local ok, hexrex = pcall(dofile, " + luaString(install.Plugin) + ")",
-		"  if ok then pcall(hexrex.setup, { bin = " + luaString(install.Program) + " }) end",
+	}
+	lines = append(lines, load...)
+	return append(lines,
+		"  if ok then pcall(hexrex.setup, { bin = "+luaString(install.Program)+" }) end",
 		"end",
 		endMark,
-	}
+	)
 }
 
 func luaString(s string) string {
@@ -103,11 +119,18 @@ func removeBlock(data []byte, b *block) []byte {
 	return append(bytes.Clone(before), after...)
 }
 
-var dofilePath = regexp.MustCompile(`dofile, "([^"\\]+)"`)
+var (
+	dofilePath  = regexp.MustCompile(`dofile, "([^"\\]+)"`)
+	requirePath = regexp.MustCompile(`package\.path = "([^"\\?]+)\?\.lua;"[^\n]*\n.*require, "([^"\\]+)"`)
+)
 
 // pluginPath is the plugin file that a block loads, or "" if that's unclear.
 func (b *block) pluginPath() string {
-	if m := dofilePath.FindStringSubmatch(strings.Join(b.lines, "\n")); m != nil {
+	text := strings.Join(b.lines, "\n")
+	if m := requirePath.FindStringSubmatch(text); m != nil {
+		return m[1] + m[2] + ".lua"
+	}
+	if m := dofilePath.FindStringSubmatch(text); m != nil {
 		return m[1]
 	}
 	return ""

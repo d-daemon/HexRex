@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	firstRunHint = "Arrows to preview, Enter to use, Esc to put your colors back."
+	firstRunHint = "Arrows to preview, Enter to use one, Esc to leave."
 	skippedDelay = 700 * time.Millisecond // a paint has succeeded or failed by then
 )
 
@@ -59,6 +59,8 @@ type model struct {
 	seq       int         // counts previews
 	told      int         // skipped panes already mentioned
 
+	quick quickSave
+
 	overlay    overlay
 	note       string
 	winW, winH int
@@ -72,7 +74,10 @@ func newModel(d Deps, g *gate) *model {
 	}
 	m.drafts.lib = d.Mine
 	m.addMine()
-	g.first = func() { save.ClearPending(d.Store.Dir()) } // nothing may be saved after quitting
+	g.first = func() {
+		save.ClearPending(d.Store.Dir())
+		save.SetEscGoesBack(d.Store.Dir(), d.BlockID, false)
+	} // nothing may be saved after quitting
 	m.addOffers()
 	last := d.Store.LastTab()
 	if last == "" && m.note == "" {
@@ -93,6 +98,14 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	if m.quitting {
 		return m, nil
 	}
+	_, cmd := m.update(msg)
+	if next := m.sync(); next != nil {
+		cmd = tea.Batch(cmd, next)
+	}
+	return m, cmd
+}
+
+func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.winW, m.winH = msg.Width, msg.Height
@@ -119,6 +132,15 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			cmd = m.show()
 		}
 		return m, cmd
+	case quickSettledMsg, quickReadMsg, quickWatchMsg, quickResultMsg:
+		return m, m.quickUpdate(msg)
+	case quickDirectMsg:
+		m.quick.state = msg.state
+		step, err := m.quickPlan(msg.t)
+		if err != nil {
+			return m, m.quickResult(quickResultMsg{t: msg.t, step: step, err: err, state: msg.state})
+		}
+		return m, m.quickConfirm(msg.t, step, true)
 	case catalogChangedMsg:
 		m.reload()
 		return m, m.find(m.current.ID, 0)
@@ -332,6 +354,18 @@ func (m *model) openTab(i int) tea.Cmd {
 	return m.find(m.marks[m.tabs[i].ID], 0)
 }
 
+// startSearch searches every theme, not only the short popular lists.
+func (m *model) startSearch() tea.Cmd {
+	m.typing = true
+	if !isPopular(m.tabs[m.active].ID) {
+		return nil
+	}
+	m.active = slices.IndexFunc(m.tabs, func(t tab) bool { return t.ID == allTab })
+	m.reload()
+	m.top = 0
+	return m.find(m.current.ID, 0)
+}
+
 func (m *model) search(q string) tea.Cmd {
 	m.query = cleanQuery(q)
 	m.reload()
@@ -351,12 +385,18 @@ func (m *model) toggleFavorite() tea.Cmd {
 
 func (m *model) quit() tea.Cmd {
 	m.quitting = true
+	q := m.quick
+	// Esc can follow Enter before HexRex has seen that Rex took the theme.
+	saved := q.working || q.waiting && save.Taken(m.deps.Store.Dir())
 	if m.stopDownload != nil {
 		m.stopDownload()
 	}
 	return func() tea.Msg {
 		ctx, cancel := context.WithTimeout(context.Background(), restoreLimit)
 		defer cancel()
+		if saved {
+			m.deps.Store.AddRecent(q.theme)
+		}
 		m.gate.close(ctx) // Run restores again and reports what's left
 		return tea.QuitMsg{}
 	}

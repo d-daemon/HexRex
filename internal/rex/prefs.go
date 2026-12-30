@@ -20,6 +20,7 @@ const (
 	lightThemeKey   = "Workspace.lightThemeID"
 	darkThemeKey    = "Workspace.darkThemeID"
 	customThemesKey = "Workspace.customThemes"
+	appearanceKey   = "Workspace.appearance" // missing until someone changes it
 )
 
 // value is a top-level setting. ok is false for types HexRex doesn't read.
@@ -120,6 +121,29 @@ func (c *client) CurrentThemes(ctx context.Context) (light, dark string, err err
 	}
 	light, dark = get(lightThemeKey), get(darkThemeKey)
 	return light, dark, err
+}
+
+func (c *client) Appearance(ctx context.Context) (scheme, visible string) {
+	m, err := c.prefs(ctx)
+	if err != nil {
+		return "", ""
+	}
+	v, present := m[appearanceKey]
+	switch s := string(v.bytes); {
+	case present && v.text && (s == "light" || s == "dark"):
+		return s, s
+	case present && !(v.text && (s == "auto" || s == "system")):
+		return "", ""
+	}
+	// Rex follows macOS, which stores this only while it's dark.
+	r, err := run(ctx, c.opts.Timeout, c.opts.DefaultsPath, "read", "-g", "AppleInterfaceStyle")
+	switch {
+	case err == nil && r.code == 0 && strings.TrimSpace(string(r.stdout)) == "Dark":
+		return "auto", "dark"
+	case err == nil && r.code != 0 && strings.Contains(string(r.rawStderr), "does not exist"):
+		return "auto", "light"
+	}
+	return "auto", ""
 }
 
 func (c *client) CustomThemes(ctx context.Context) ([]SavedTheme, error) {

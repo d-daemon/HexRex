@@ -200,8 +200,12 @@ func newThemePicker(m *model, back action) (overlay, tea.Cmd) {
 func (p *themePicker) search(q string) tea.Cmd {
 	p.query = cleanQuery(q)
 	p.themes = append(p.m.ownThemes(p.query, catalog.DarkOnly), p.m.ownThemes(p.query, catalog.LightOnly)...)
+	popular, all := p.m.deps.Catalog.Search(p.query, catalog.Filter{Popular: true}), p.m.deps.Catalog.Search(p.query, catalog.Filter{})
+	if p.query == "" {
+		popular, all = darkFirst(popular), darkFirst(all)
+	}
 	listed := map[string]bool{}
-	for _, list := range [][]theme.Theme{p.m.deps.Catalog.Search(p.query, catalog.Filter{Popular: true}), p.m.deps.Catalog.Search(p.query, catalog.Filter{})} {
+	for _, list := range [][]theme.Theme{popular, all} {
 		for _, t := range list {
 			if !listed[t.ID] {
 				p.themes, listed[t.ID] = append(p.themes, t), true

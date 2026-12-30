@@ -18,28 +18,28 @@ func TestOpeningChangesNothing(t *testing.T) {
 	h.keys("up", "home", "?", "esc")
 	h.want("calls", h.fake.calls(), "")
 	h.keys("down", "down", "end", "end", "down")
-	h.want("one call per new highlight", h.fake.calls(), "show aurora-day, show birch, show cinder")
+	h.want("one call per new highlight", h.fake.calls(), "show cinder, show east")
 }
 
 func TestTabChangePreviews(t *testing.T) {
 	h := newHarness(t)
 	h.keys("tab")
-	h.want("calls", h.fake.calls(), "show long")
+	h.want("calls", h.fake.calls(), "show aurora-day")
 }
 
 func TestCompare(t *testing.T) {
 	h := newHarness(t)
 	h.keys("down", "c")
-	h.want("c restores", h.fake.calls(), "show aurora-day, restore")
+	h.want("c restores", h.fake.calls(), "show cinder, restore")
 	h.sees("Original colors")
-	h.sees("Aurora Day")
+	h.sees("Cinder")
 	h.keys("c")
-	h.want("c again shows", h.fake.calls(), "show aurora-day, restore, show aurora-day")
+	h.want("c again shows", h.fake.calls(), "show cinder, restore, show cinder")
 	if strings.Contains(plain(h.screen()), "Original colors") {
 		t.Error("still says Original colors")
 	}
 	h.keys("c", "down")
-	h.want("moving leaves compare", h.fake.calls(), "show aurora-day, restore, show aurora-day, restore, show birch")
+	h.want("moving leaves compare", h.fake.calls(), "show cinder, restore, show cinder, restore, show east")
 }
 
 func TestCompareWithASlowRestore(t *testing.T) {
@@ -49,11 +49,11 @@ func TestCompareWithASlowRestore(t *testing.T) {
 	_, slow := h.Update(press("c"))
 	done := make(chan tea.Msg)
 	go func() { done <- slow() }()
-	h.keys("down", "down", "up")
-	h.want("nothing shows during a restore", h.fake.calls(), "show aurora-day")
+	h.keys("down", "down")
+	h.want("nothing shows during a restore", h.fake.calls(), "show cinder")
 	close(h.fake.hold)
 	h.send(<-done)
-	h.want("then the last choice", h.fake.calls(), "show aurora-day, restore, show birch")
+	h.want("then the last choice", h.fake.calls(), "show cinder, restore, show east")
 
 	// c twice during a restore ends on the original colors.
 	h.fake.hold = make(chan struct{})
@@ -62,7 +62,7 @@ func TestCompareWithASlowRestore(t *testing.T) {
 	h.keys("c", "c")
 	close(h.fake.hold)
 	h.send(<-done)
-	h.want("c three times", h.fake.calls(), "show aurora-day, restore, show birch, restore")
+	h.want("c three times", h.fake.calls(), "show cinder, restore, show east, restore")
 }
 
 func TestNothingShowsAfterQuitting(t *testing.T) {

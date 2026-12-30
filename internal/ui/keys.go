@@ -53,9 +53,18 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 	case "shift+tab":
 		return m.openTab((m.active + len(m.tabs) - 1) % len(m.tabs))
 	case "/":
-		m.typing = true
+		return m.startSearch()
 	case "f":
 		return m.toggleFavorite()
+	case "s":
+		if e, own := m.own(); own && e.Draft && m.isOwnTab() {
+			return nil
+		}
+		if t, ok := m.selected(); ok && !m.quick.working {
+			var cmd tea.Cmd
+			m.overlay, cmd = m.openSave(t)
+			return cmd
+		}
 	case "c":
 		return m.toggleCompare()
 	case "n":
@@ -83,16 +92,14 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 	case "?":
 		m.overlay = help{}
-	case "enter", "p":
+	case "enter":
 		if e, ok := m.own(); ok && e.Draft && m.isOwnTab() {
 			return m.edit(e.Theme())
 		}
 		if t, ok := m.selected(); ok {
-			var cmd tea.Cmd
-			m.overlay, cmd = m.openSave(t, k == "p")
-			return cmd
+			return m.quickEnter(t)
 		}
-		if i := m.cur - len(m.themes); k == "enter" && i < len(m.actions) {
+		if i := m.cur - len(m.themes); i < len(m.actions) {
 			m.overlay = m.actions[i].Open()
 		}
 	}
@@ -112,6 +119,9 @@ func (m *model) click(x, y int) tea.Cmd {
 			}
 		}
 		return nil
+	}
+	if y == 1 {
+		return m.startSearch()
 	}
 	row := m.top + y - l.listY
 	if x < l.listX || x >= l.listX+l.listW || y < l.listY || y >= l.listY+l.rows || row >= len(m.themes)+len(m.actions) {

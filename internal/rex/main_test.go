@@ -137,7 +137,7 @@ func (f *fakes) calls() []call {
 		if err := json.Unmarshal([]byte(l), &c); err != nil {
 			f.t.Fatal(err)
 		}
-		if c.Program == "defaults" && c.Args[0] != "export" {
+		if c.Program == "defaults" && c.Args[0] != "export" && c.Args[0] != "read" {
 			f.t.Errorf("a call could change settings: %v", c.Args)
 		}
 		out = append(out, c)

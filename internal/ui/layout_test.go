@@ -49,7 +49,7 @@ func TestLayoutLimits(t *testing.T) {
 
 func TestEverySizeFits(t *testing.T) {
 	plainOne, busy, search, help := newHarness(t), newHarness(t), newHarness(t), newHarness(t)
-	busy.keys("tab", "f", "down", "c")
+	busy.open("all").keys("f", "down", "c")
 	busy.send(noteMsg("A note that is rather long, so that it has to be cut in a window that isn't wide enough for all of it"))
 	search.keys("/").typeText(strings.Repeat("long query ", 6))
 	help.keys("?")
@@ -71,7 +71,7 @@ func TestEverySizeFits(t *testing.T) {
 
 func TestResizeKeepsEverything(t *testing.T) {
 	h := newHarness(t)
-	h.keys("tab", "/").typeText("a")
+	h.keys("/").typeText("a")
 	h.keys("down", "down")
 	before := h.tab() + h.query + h.current.ID
 	for _, s := range [][2]int{{55, 13}, {20, 5}, {1, 1}, {120, 35}} {
@@ -83,19 +83,19 @@ func TestResizeKeepsEverything(t *testing.T) {
 func TestTabRow(t *testing.T) {
 	h := newHarness(t)
 	h.send(resize(70, 20))
-	h.sees(" Popular 4 ")
+	h.sees(" Popular Dark 3 ")
 	h.send(resize(52, 20))
 	first := func() string { return strings.Split(plain(h.screen()), "\n")[0] }
-	if l := first(); !strings.Contains(l, "Popular 4") || strings.Contains(l, "All 12") {
+	if l := first(); !strings.Contains(l, "Popular Dark 3") || strings.Contains(l, "All 12") {
 		t.Errorf("only the active tab should have a count: %q", l)
 	}
 	h.tabs = append(h.tabs, tab{ID: "x", Title: "A Tab With Quite A Long Title", Themes: h.tabs[0].Themes})
-	h.counts = append(h.counts, 4)
-	if l := first(); !strings.Contains(l, "›") || !strings.Contains(l, "Popular 4") {
+	h.counts = append(h.counts, 3)
+	if l := first(); !strings.Contains(l, "›") || !strings.Contains(l, "Popular Dark 3") {
 		t.Errorf("cut on the right: %q", l)
 	}
 	h.keys("shift+tab")
-	if l := first(); !strings.Contains(l, "‹") || !strings.Contains(l, "Long Title 4") {
+	if l := first(); !strings.Contains(l, "‹") || !strings.Contains(l, "Long Title 3") {
 		t.Errorf("cut on the left: %q", l)
 	}
 }

@@ -28,7 +28,7 @@ func (o testOverlay) View(w, h int) string {
 
 func TestOverlay(t *testing.T) {
 	h := newHarness(t)
-	h.keys("tab", "/").typeText("a")
+	h.keys("/").typeText("a")
 	h.keys("down")
 	before, calls := h.tab()+h.query+h.current.ID, h.fake.calls()
 	var got []string
@@ -55,14 +55,14 @@ func TestOverlay(t *testing.T) {
 func TestActionRow(t *testing.T) {
 	opened := 0
 	h := newHarness(t)
-	h.tabs[1].Extra = func(q string) []actionRow {
+	h.tabs[2].Extra = func(q string) []actionRow {
 		return []actionRow{{Label: "Download more themes", Open: func() overlay { opened++; return testOverlay{new([]string)} }}}
 	}
-	h.keys("tab", "end")
+	h.open("all").keys("end")
 	h.sees("> Download more themes")
 	calls := h.fake.calls()
-	h.want("counts leave it out", fmt.Sprint(h.counts[1]), "12")
-	h.keys("f", "p", "enter")
+	h.want("counts leave it out", fmt.Sprint(h.count("all")), "12")
+	h.keys("f", "enter", "s")
 	h.want("no preview", h.fake.calls(), calls)
 	if opened != 1 || h.overlay == nil || len(h.st.Favorites()) != 0 {
 		t.Errorf("opened %d times", opened)
@@ -100,7 +100,7 @@ func TestSeventhTab(t *testing.T) {
 
 func TestCatalogChanged(t *testing.T) {
 	h := newHarness(t)
-	h.keys("tab", "down", "down")
+	h.open("all").keys("down")
 	extra := made("aaa", "Aaa", false, 0)
 	extra.Origin = "downloaded"
 	h.deps.Catalog.Add([]theme.Theme{extra})
@@ -108,7 +108,7 @@ func TestCatalogChanged(t *testing.T) {
 	h.send(catalogChangedMsg{})
 	h.want("highlight", h.current.ID+" "+h.themes[h.cur].ID, "aurora-night aurora-night")
 	h.want("no new preview", h.fake.calls(), calls)
-	if h.counts[1] != 13 {
-		t.Errorf("All has %d", h.counts[1])
+	if h.count("all") != 13 {
+		t.Errorf("All has %d", h.count("all"))
 	}
 }

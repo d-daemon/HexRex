@@ -12,7 +12,7 @@ const refusal = "Rex.app is not accepting actions. Turn on Remote Control in its
 func TestActionArguments(t *testing.T) {
 	f := newFakes(t)
 	f.opts.ClientID = "client:1"
-	for _, a := range []string{"client.theme.import path=/abs/HexRex Test", "client.setting.themes.light.palette value=ID-1", "client.setting.themes.dark.palette value=ID-2"} {
+	for _, a := range []string{"client.theme.import path=/abs/HexRex Test", "client.setting.themes.light.palette value=ID-1", "client.setting.themes.dark.palette value=ID-2", "client.setting.interface.appearance.scheme value=light"} {
 		action, value, _ := strings.Cut(a, " ")
 		f.on(reply{}, "rex", "-C", "client:1", "do", action, value)
 	}
@@ -20,7 +20,7 @@ func TestActionArguments(t *testing.T) {
 	if s, err := c.RemoteControl(bg(t)); s != Unknown || err != nil {
 		t.Errorf("before any call: %v, %v", s, err)
 	}
-	for _, err := range []error{c.Import(bg(t), "/abs/HexRex Test"), c.SetSlot(bg(t), true, "ID-1"), c.SetSlot(bg(t), false, "ID-2")} {
+	for _, err := range []error{c.Import(bg(t), "/abs/HexRex Test"), c.SetSlot(bg(t), true, "ID-1"), c.SetSlot(bg(t), false, "ID-2"), c.SetScheme(bg(t), "light")} {
 		if err != nil {
 			t.Error(err)
 		}
@@ -28,15 +28,15 @@ func TestActionArguments(t *testing.T) {
 	if s, _ := c.RemoteControl(bg(t)); s != On {
 		t.Errorf("after a success: %v", s)
 	}
-	if n := len(f.calls()); n != 3 {
-		t.Errorf("%d calls, want 3", n)
+	if n := len(f.calls()); n != 4 {
+		t.Errorf("%d calls, want 4", n)
 	}
-	for _, err := range []error{c.Import(bg(t), "relative"), c.Import(bg(t), ""), c.Import(bg(t), "/a\nb"), c.SetSlot(bg(t), true, ""), c.SetSlot(bg(t), true, "a\x1bb")} {
+	for _, err := range []error{c.Import(bg(t), "relative"), c.Import(bg(t), ""), c.Import(bg(t), "/a\nb"), c.SetSlot(bg(t), true, ""), c.SetScheme(bg(t), ""), c.SetScheme(bg(t), "sepia"), c.SetSlot(bg(t), true, "a\x1bb")} {
 		if err == nil {
 			t.Error("bad input was accepted")
 		}
 	}
-	if n := len(f.calls()); n != 3 {
+	if n := len(f.calls()); n != 4 {
 		t.Error("bad input reached Rex")
 	}
 }

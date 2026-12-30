@@ -28,13 +28,12 @@ func TestSaveAMadeTheme(t *testing.T) {
 	if !ok || got.Name != "Night/Shift" || got.Palette != e.s.palette {
 		t.Fatalf("it should be in Mine first: %+v", got)
 	}
-	x.sees("> Use as your dark theme")
+	x.sees("> Set as current theme")
 	x.sees("Only keep it in Mine")
 	x.tick().rexEnter(false)
 	x.slots("old-light", "FAKE-1")
 	x.want("name in Rex", x.rex.Themes[0].Name, "Night-Shift")
 	x.want("recent", recents(x), id)
-	x.keys("enter")
 	if x.overlay != nil || x.showing {
 		t.Error("the original colors should show")
 	}
@@ -50,27 +49,11 @@ func TestSaveAMadeTheme(t *testing.T) {
 	}
 }
 
-func TestSaveAsLightAndPair(t *testing.T) {
+func TestSaveADarkThemeAsLight(t *testing.T) {
 	x := newMaker(t)
-	other := x.starts(startPalette()).entry
-	other.Name = "Other"
-	if err := x.deps.Mine.Save(other); err != nil {
-		t.Fatal(err)
-	}
-	light, _ := builder.Fill(builder.Blank(false))
-	x.starts(light)
-	x.keys("s", "enter").tick()
-	x.keys("down", "enter").sees("> Other") // the pair, and one of the user's own
-	x.lacks("My Theme\n")
-	x.keys("enter").tick().rexEnter(false)
-	x.keys("enter")
-	x.tick()
-	x.slots("FAKE-1", "FAKE-2")
-
-	x = newMaker(t)
 	x.starts(startPalette())
 	x.keys("s", "enter").tick()
-	x.keys("down", "down").sees("> Use as your light theme")
+	x.keys("down").sees("> Set as light theme")
 	x.rexEnter(false).tick().rexEnter(false) // Rex needs a second step for this
 	x.want("light", x.rex.Light, "FAKE-1")
 }

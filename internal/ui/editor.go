@@ -525,7 +525,7 @@ func (e *editor) askName() overlay {
 		if e.compare {
 			show = e.m.showTheme(done.Theme())
 		}
-		next, cmd := e.m.openSave(done.Theme(), false)
+		next, cmd := e.m.openSave(done.Theme())
 		return next, tea.Batch(show, cmd), ""
 	}
 	return b

@@ -1,9 +1,9 @@
-\x1b[7m Popular 4 \x1b[m  All 12   Light 4   Dark 8   Favorites 0   Recent 0                 
- / search                                                                       
+\x1b[7m Popular Dark 3 \x1b[m  Popular Light   All   Light   Dark   Favorites   Recent       
+\x1b[1m Search: \x1b[mpress / and type a name                                                
   Aurora Night                                                                  
-\x1b[7m> Aurora Day                                                                  ☼ \x1b[m
-  Birch                                                                       ☼ 
-  Cinder                                                                        
+\x1b[7m> Cinder                                                                        \x1b[m
+  East                                                                          
+                                                                                
                                                                                 
                                                                                 
                                                                                 
@@ -16,9 +16,9 @@
                                                                                 
                                                                                 
 ────────────────────────────────────────────────────────────────────────────────
- \x1b[1mAurora Day\x1b[m                                                              light  
- Background #fafafa  Text #101010                                               
- #280578 #280a78 #280f78 #281478 #281978 #281e78                                
- Pair: Aurora Night                                                             
- MIT, Author of Aurora Day                                                      
- ↑↓ browse  Enter use  Esc cancel  f favorite  c compare  ? help                
+ \x1b[1mCinder\x1b[m                                                                   dark  
+ Background #101010  Text #f0f0f0                                               
+ #c880a0 #c888a0 #c890a0 #c898a0 #c8a0a0 #c8a8a0                                
+ No light version                                                               
+ MIT, Author of Cinder                                                          
+ ↑↓ browse  Enter use  Esc leave  / search  s light/dark  f favorite  c compare 

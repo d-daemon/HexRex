@@ -14,7 +14,7 @@ func (m *model) View() tea.View {
 	v.AltScreen = true
 	v.MouseMode = tea.MouseModeCellMotion
 	if m.typing && m.overlay == nil && m.layout().kind != tooSmall {
-		v.Cursor = tea.NewCursor(3+width(m.visibleQuery()), 1)
+		v.Cursor = tea.NewCursor(width(searchLabel)+width(m.visibleQuery()), 1)
 	}
 	return v
 }
@@ -74,16 +74,18 @@ func clip(s string, w, h int) []string {
 // visibleQuery is the end of the search text, as much as fits.
 func (m *model) visibleQuery() string {
 	q := []rune(m.query)
-	for width(string(q)) > max(0, m.winW-22) {
+	for width(string(q)) > max(0, m.winW-width(searchLabel)-18) {
 		q = q[1:]
 	}
 	return string(q)
 }
 
+const searchLabel = " Search: "
+
 func (m *model) searchLine(w int) string {
-	left := " / " + m.visibleQuery()
+	left := style(bold, searchLabel) + m.visibleQuery()
 	if m.query == "" && !m.typing {
-		left = " / search"
+		left = style(bold, searchLabel) + "press / and type a name"
 	}
 	right := ""
 	if m.compare {
@@ -159,9 +161,9 @@ func (m *model) details(l layout) []string {
 	}
 	name := style(bold, theme.CleanText(t.Name))
 	title := fit(name, l.detailsW-4-width(kind)) + " " + kind
-	pair := "No pair"
+	pair := "No " + tone(!t.Light) + " version"
 	if p, ok := m.deps.Catalog.Pair(t.ID); ok {
-		pair = "Pair: " + theme.CleanText(p.Name)
+		pair = strings.ToUpper(tone(p.Light)[:1]) + tone(p.Light)[1:] + " version: " + theme.CleanText(p.Name)
 	}
 	license := theme.CleanText(t.License)
 	if license == "" || license == "unknown" {
@@ -212,7 +214,7 @@ func (m *model) status(w int) string {
 	if m.note != "" {
 		return fit(" "+theme.CleanText(m.note), w)
 	}
-	hints := []string{"↑↓ browse", "Enter use", "Esc cancel", "f favorite", "c compare", "? help"}
+	hints := []string{"↑↓ browse", "Enter use", "Esc leave", "/ search", "s light/dark", "f favorite", "c compare", "? help"}
 	keep := 2
 	switch {
 	case m.overlay != nil:
@@ -221,7 +223,7 @@ func (m *model) status(w int) string {
 			hints = append(hints, o.hints()...)
 		}
 	case m.isOwnTab():
-		hints = []string{"↑↓ browse", "Enter use", "Esc cancel", "e edit", "R rename", "x export", "d delete", "? help"}
+		hints = []string{"↑↓ browse", "Enter use", "Esc leave", "e edit", "R rename", "x export", "d delete", "? help"}
 		if m.query != "" {
 			hints[2] = "Esc clear"
 		}

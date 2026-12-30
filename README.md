@@ -5,7 +5,7 @@ Browse, preview and save color themes for the [Rex](https://www.superlogical.com
 Move through the list and every terminal pane in the tab changes color as you go. Press Enter to keep a theme, or Esc to get your own colors back.
 
 - 693 themes built in, a third of the popular ones light. Another 618 are one download away.
-- Save a theme for dark mode, for light mode, or a matching pair for both.
+- Set a theme as your current one, or choose separate themes for light and dark mode.
 - Search, favorites and recent themes, and one key to compare with your own colors.
 - Make your own theme. Pick a few colors, go color by color, or start from a theme you like. HexRex suggests the rest.
 
@@ -24,7 +24,7 @@ hexrex setup
 
 `hexrex setup` shows the lines it wants to add to your Rex config, asks first, and makes a backup.
 
-- Update: `brew upgrade hexrex`
+- Update: `brew upgrade hexrex`, then `rex config reload`
 - Remove: `hexrex uninstall`, then `brew uninstall hexrex`
 
 **By hand**
@@ -33,7 +33,7 @@ hexrex setup
 2. Unpack it into a folder that will stay where it is, such as `~/Apps/hexrex`.
 3. Run `~/Apps/hexrex/hexrex setup`.
 
-To update, replace the folder's contents. To remove HexRex, run `hexrex uninstall` from that folder, then delete the folder. Add `--purge` to delete your favorites, downloaded themes and the themes you made too.
+To update, replace the folder's contents, then run `rex config reload`. To remove HexRex, run `hexrex uninstall` from that folder, then delete the folder. Add `--purge` to delete your favorites, downloaded themes and the themes you made too.
 
 `hexrex setup --dry-run` and `hexrex uninstall --dry-run` show what would change, and change nothing. If something seems wrong, run `hexrex doctor`.
 
@@ -44,11 +44,11 @@ Open Rex's command palette and choose **HexRex: Browse Themes**.
 | Key | Does |
 |---|---|
 | `↑` `↓` or `j` `k` | move through the themes |
-| `Tab` | next list: popular, all, light, dark, favorites, recent, mine |
-| `/` | search |
-| `Enter` | use this theme |
+| `Tab` | next list: popular dark, popular light, all, light, dark, favorites, recent, mine |
+| `/` | search by name or author. From a popular list, this searches all themes |
+| `Enter` | use this theme now |
+| `s` | set it for light or dark mode only |
 | `f` | add to favorites, or remove |
-| `p` | use as a light and dark pair |
 | `c` | compare with your original colors |
 | `n` | make a new theme |
 | `e` | make your own version of this theme, or edit it if it's yours |
@@ -57,6 +57,8 @@ Open Rex's command palette and choose **HexRex: Browse Themes**.
 | `Esc` | back, or close and restore your colors |
 
 If HexRex is ever killed and leaves its colors behind, open it again or run `hexrex restore`.
+
+`Enter` saves the theme and shows it right away. If Rex is in the other mode, HexRex switches Rex to light or dark, and it stays there. To follow macOS again, set Color Scheme to Auto in Rex Settings > Interface > Appearance.
 
 ## Make a theme
 
@@ -105,7 +107,7 @@ Rex plugins aren't sandboxed, so here is everything HexRex touches.
 
 - **Reads** the list of panes in the current tab, and Rex's saved theme settings. `setup`, `uninstall` and `doctor` also read your Rex config.
 - **Writes** color codes to the terminals in the current tab during a preview, and its own files in `~/.local/state/hexrex`. Exporting a theme writes one file where you choose. `setup` and `uninstall` change your Rex config, after showing you the change and making a backup.
-- **Asks Rex** to import a theme and to change your light or dark theme, only when you save.
+- **Asks Rex** to import a theme, to change your light or dark theme, and to switch between light and dark mode if the theme wouldn't show otherwise. Only when you save.
 - **Runs** `rex`, `/bin/ps` and `/usr/bin/defaults`. The plugin's short notices use `/bin/sh` and `/bin/sleep`.
 - **Downloads** nothing unless you say yes to the extra themes. That fetches one file from GitHub and checks it against a known checksum. There is no tracking and no update check.
 

@@ -20,7 +20,9 @@ type Fake struct {
 	Panes       []rex.Pane
 	Light, Dark string
 	Themes      []rex.SavedTheme
-	Remote      rex.State        // Off makes Import and SetSlot fail
+	Scheme      string           // "" means "auto"
+	MacLight    bool             // macOS is in light mode
+	Remote      rex.State        // Off makes Import, SetSlot and SetScheme fail
 	Fail        map[string]error // method name to the error it returns
 
 	mu    sync.Mutex
@@ -148,6 +150,34 @@ func (f *Fake) SetSlot(ctx context.Context, light bool, id string) error {
 		return rex.ErrRemoteControlOff
 	}
 	*slot = id
+	return nil
+}
+
+// Appearance returns nothing if Fail has an error for it.
+func (f *Fake) Appearance(ctx context.Context) (scheme, visible string) {
+	err := f.begin(ctx, "Appearance", "")
+	defer f.mu.Unlock()
+	switch {
+	case err != nil:
+		return "", ""
+	case f.Scheme == "light" || f.Scheme == "dark":
+		return f.Scheme, f.Scheme
+	case f.MacLight:
+		return "auto", "light"
+	}
+	return "auto", "dark"
+}
+
+func (f *Fake) SetScheme(ctx context.Context, scheme string) error {
+	err := f.begin(ctx, "SetScheme", scheme)
+	defer f.mu.Unlock()
+	if err != nil {
+		return err
+	}
+	if f.Remote == rex.Off {
+		return rex.ErrRemoteControlOff
+	}
+	f.Scheme = scheme
 	return nil
 }
 

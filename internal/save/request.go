@@ -16,6 +16,8 @@ type Slots struct{ Light, Dark string }
 // State is what Rex has at one moment.
 type State struct {
 	Slots
+	Scheme      string // Rex's Color Scheme: auto, light, dark, or empty if unknown
+	Visible     string // which of light and dark it shows now, or empty if unknown
 	Themes      []rex.SavedTheme
 	ThemesKnown bool
 }
@@ -31,6 +33,7 @@ func Read(ctx context.Context, c rex.Client) State {
 		return s
 	}
 	s.Light, s.Dark, _ = c.CurrentThemes(ctx) // with an error, one can still be set
+	s.Scheme, s.Visible = c.Appearance(ctx)
 	themes, err := c.CustomThemes(ctx)
 	s.Themes, s.ThemesKnown = themes, err == nil
 	return s
@@ -95,11 +98,13 @@ type Request struct {
 	Imports []string
 	Light   string // ID to set after the imports, or empty
 	Dark    string
+	Scheme  string // Color Scheme to set at the end, or empty
 
 	// Not written to pending.json:
 	Before    Slots        // both slots when the menu opened
 	WantLight *theme.Theme // what the slot should hold at the end; nil means as before
 	WantDark  *theme.Theme
+	OldScheme string // for putting Scheme back; empty if unknown
 
 	twoSteps bool // a new theme goes in the other slot, which takes a second step
 	second   bool
@@ -144,9 +149,22 @@ func Plan(dir string, s State, light, dark *theme.Theme) (Request, error) {
 	return r, nil
 }
 
-// putBack makes a step that restores both slots.
+// MakeVisible adds a change of Rex's Color Scheme, if the light or dark theme
+// wouldn't show without it.
+func (r *Request) MakeVisible(s State, light bool) {
+	want := "dark"
+	if light {
+		want = "light"
+	}
+	if s.Visible != want {
+		r.Scheme, r.OldScheme = want, s.Scheme
+	}
+}
+
+// putBack makes a step that restores both slots, and the Color Scheme if this
+// step changes it.
 func (r Request) putBack() *Request {
-	return &Request{BlockID: r.BlockID, Before: r.Before, Light: r.Before.Light, Dark: r.Before.Dark}
+	return &Request{BlockID: r.BlockID, Before: r.Before, Light: r.Before.Light, Dark: r.Before.Dark, Scheme: r.OldScheme}
 }
 
 // Apply does a step directly. It needs Remote Control.
@@ -165,7 +183,12 @@ func Apply(ctx context.Context, c rex.Client, r Request) error {
 		}
 	}
 	if r.Dark != "" {
-		return c.SetSlot(ctx, false, r.Dark)
+		if err := c.SetSlot(ctx, false, r.Dark); err != nil {
+			return err
+		}
+	}
+	if r.Scheme != "" {
+		return c.SetScheme(ctx, r.Scheme)
 	}
 	return nil
 }

@@ -45,16 +45,16 @@ func TestOfferRow(t *testing.T) {
 		}
 	}
 	has(false, "Popular")
-	h.keys("tab")
+	h.open("all")
 	has(true, "All")
-	h.keys("tab")
+	h.open("light")
 	has(false, "Light")
 	h.keys("/").typeText("aurora")
 	has(true, "a search in Light")
 	h.keys("esc", "shift+tab", "end")
 	h.sees("> " + offerRow)
 	calls := h.fake.calls()
-	h.keys("f", "p", "x", "c")
+	h.keys("f", "x", "c")
 	h.want("the row does nothing else", h.fake.calls(), calls)
 	h.keys("enter")
 	for _, s := range []string{"Download 2 extra themes?", "github.com/mbadolato/iTerm2-Color-Schemes\n", "183 KB", "/state/hexrex/downloads", "license unknown"} {
@@ -74,7 +74,7 @@ func TestOfferRow(t *testing.T) {
 
 func TestDownload(t *testing.T) {
 	h, f := newDownloads(t)
-	h.keys("tab", "/").typeText("aurora")
+	h.keys("/").typeText("aurora")
 	h.keys("down", "end", "enter", "y")
 	if f.fetched != 1 || h.overlay != nil {
 		t.Fatal("it didn't finish")
@@ -120,7 +120,7 @@ func TestDownloadProblems(t *testing.T) {
 	} {
 		h, f := newDownloads(t)
 		f.err = c.err
-		h.keys("tab", "end", "enter", "y").sees(c.text)
+		h.open("all").keys("end", "enter", "y").sees(c.text)
 		h.keys("y", "r")
 		if want := map[bool]int{true: 2, false: 1}[c.retry]; f.fetched != want {
 			t.Errorf("%v: fetched %d times", c.err, f.fetched)
@@ -139,7 +139,7 @@ func TestDownloadProblems(t *testing.T) {
 
 func TestCancelDownload(t *testing.T) {
 	h, f := newDownloads(t)
-	h.keys("tab", "end", "enter")
+	h.open("all").keys("end", "enter")
 	box := h.overlay.(*downloadBox)
 	_, start := h.Update(press("y")) // runs later, like in the real program
 	h.sees("Esc cancels")
@@ -169,9 +169,9 @@ func TestCancelDownload(t *testing.T) {
 
 func TestOfferStates(t *testing.T) {
 	h, _ := newDownloads(t, func(d *Deps) { d.HasOld = true })
-	h.keys("tab").sees("Update extra themes")
+	h.open("all").sees("Update extra themes")
 	h, _ = newDownloads(t, func(d *Deps) { d.Downloaded = true })
-	h.keys("tab")
+	h.open("all")
 	if len(h.actions) != 0 {
 		t.Error("nothing to offer")
 	}
@@ -179,7 +179,7 @@ func TestOfferStates(t *testing.T) {
 
 func TestDownloadFits(t *testing.T) {
 	h, f := newDownloads(t)
-	h.keys("tab", "end", "enter")
+	h.open("all").keys("end", "enter")
 	f.err = catalog.ErrGone
 	for _, state := range []string{"question", "problem"} {
 		for _, size := range [][2]int{{120, 35}, {80, 24}, {50, 12}} {

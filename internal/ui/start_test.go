@@ -128,7 +128,7 @@ func TestStartFromATheme(t *testing.T) {
 	if after.Colors != builder.FromTheme(dune).Colors {
 		t.Error("the other colors should stay")
 	}
-	x.keys("esc", "tab", "/").typeText("extra").keys("down")
+	x.keys("esc", "/").typeText("extra").keys("down")
 	x.want("found", x.listed(), "extra")
 	x.keys("e").sees("Yours will use the standard ones.")
 	x.want("e goes straight to the editor", x.ed().entry.BasedOn, "Extra")

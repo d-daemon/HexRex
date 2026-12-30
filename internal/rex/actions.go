@@ -27,6 +27,13 @@ func (c *client) SetSlot(ctx context.Context, light bool, id string) error {
 	return c.do(ctx, c.opts.Timeout, "client.setting.themes."+slot+".palette", "value="+id)
 }
 
+func (c *client) SetScheme(ctx context.Context, scheme string) error {
+	if scheme != "auto" && scheme != "light" && scheme != "dark" {
+		return fmt.Errorf("%q isn't a color scheme", scheme)
+	}
+	return c.do(ctx, c.opts.Timeout, "client.setting.interface.appearance.scheme", "value="+scheme)
+}
+
 func (c *client) do(ctx context.Context, timeout time.Duration, args ...string) error {
 	app, err := c.app(ctx)
 	if err != nil {

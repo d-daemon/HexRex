@@ -33,7 +33,7 @@ type (
 func (m *model) addOffers() {
 	for i := range m.tabs {
 		id := m.tabs[i].ID
-		if id != "popular" && id != "all" && id != "light" && id != "dark" {
+		if !isPopular(id) && id != "all" && id != "light" && id != "dark" {
 			continue
 		}
 		m.tabs[i].Extra = func(query string) []actionRow {

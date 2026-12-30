@@ -1,16 +1,16 @@
-\x1b[34;7m Popular 4 \x1b[m  All 12   Light 4   Dark 8   Favorites 1   Recent 0                                                         
- / search                                                                                                               
+\x1b[34;7m Popular Dark 3 \x1b[m  Popular Light 2   All 12   Light 4   Dark 8   Favorites 1   Recent 0                                  
+\x1b[1m Search: \x1b[mpress / and type a name                                                                                        
 ┌────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────┐
-│  Aurora Night                                      │ \x1b[1mCinder\x1b[m                                                    dark  │
-│  Aurora Day                                     ☼★ │                                                                 │
-│  Birch                                           ☼ │ \x1b[48;2;200;120;160m  \x1b[48;2;200;128;160m  \x1b[48;2;200;136;160m  \x1b[48;2;200;144;160m  \x1b[48;2;200;152;160m  \x1b[48;2;200;160;160m  \x1b[48;2;200;168;160m  \x1b[48;2;200;176;160m  \x1b[m                                                │
-│\x1b[34;7m> Cinder                                            \x1b[m│ \x1b[48;2;200;184;160m  \x1b[48;2;200;192;160m  \x1b[48;2;200;200;160m  \x1b[48;2;200;208;160m  \x1b[48;2;200;216;160m  \x1b[48;2;200;224;160m  \x1b[48;2;200;232;160m  \x1b[48;2;200;240;160m  \x1b[m                                                │
+│  Aurora Night                                      │ \x1b[1mEast\x1b[m                                                      dark  │
+│  Cinder                                          ★ │                                                                 │
+│\x1b[34;7m> East                                              \x1b[m│ \x1b[48;2;200;120;160m  \x1b[48;2;200;128;160m  \x1b[48;2;200;136;160m  \x1b[48;2;200;144;160m  \x1b[48;2;200;152;160m  \x1b[48;2;200;160;160m  \x1b[48;2;200;168;160m  \x1b[48;2;200;176;160m  \x1b[m                                                │
+│                                                    │ \x1b[48;2;200;184;160m  \x1b[48;2;200;192;160m  \x1b[48;2;200;200;160m  \x1b[48;2;200;208;160m  \x1b[48;2;200;216;160m  \x1b[48;2;200;224;160m  \x1b[48;2;200;232;160m  \x1b[48;2;200;240;160m  \x1b[m                                                │
 │                                                    │ text \x1b[31mred\x1b[m \x1b[32mgreen\x1b[m \x1b[33myellow\x1b[m \x1b[34mblue\x1b[m \x1b[35mmagenta\x1b[m \x1b[36mcyan\x1b[m                         │
 │                                                    │                                                                 │
 │                                                    │ Background #101010  Text #f0f0f0                                │
-│                                                    │ No pair                                                         │
-│                                                    │ MIT, Author of Cinder                                           │
-│                                                    │ https://example.com/cinder                                      │
+│                                                    │ No light version                                                │
+│                                                    │ MIT, Author of East                                             │
+│                                                    │ https://example.com/east                                        │
 │                                                    │                                                                 │
 │                                                    │                                                                 │
 │                                                    │                                                                 │
@@ -32,4 +32,4 @@
 │                                                    │                                                                 │
 │                                                    │                                                                 │
 └────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────┘
- ↑↓ browse  Enter use  Esc cancel  f favorite  c compare  ? help                                                        
+ ↑↓ browse  Enter use  Esc leave  / search  s light/dark  f favorite  c compare  ? help                                 

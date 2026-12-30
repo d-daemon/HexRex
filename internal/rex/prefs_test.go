@@ -187,3 +187,33 @@ func TestCustomThemesMissingOrStrange(t *testing.T) {
 		}
 	}
 }
+
+func TestAppearance(t *testing.T) {
+	none := reply{Code: 1, Err: "The domain/default pair of (kCFPreferencesAnyApplication, AppleInterfaceStyle) does not exist"}
+	for name, tc := range map[string]struct {
+		body            string
+		mac             reply
+		scheme, visible string
+	}{
+		"never set, dark Mac":  {"", reply{Out: "Dark\n"}, "auto", "dark"},
+		"never set, light Mac": {"", none, "auto", "light"},
+		"auto":                 {text(appearanceKey, "auto"), reply{Out: "Dark\n"}, "auto", "dark"},
+		"light on a dark Mac":  {text(appearanceKey, "light"), reply{Out: "Dark\n"}, "light", "light"},
+		"dark on a light Mac":  {text(appearanceKey, "dark"), none, "dark", "dark"},
+		"an unknown word":      {text(appearanceKey, "sepia"), none, "", ""},
+		"a number":             {"<key>" + appearanceKey + "</key><integer>1</integer>", none, "", ""},
+		"macOS can't say":      {"", reply{Code: 1, Err: "something else"}, "auto", ""},
+	} {
+		f := newFakes(t)
+		f.prefs(tc.body)
+		f.on(tc.mac, "defaults", "read", "-g", "AppleInterfaceStyle")
+		if scheme, visible := f.client().Appearance(bg(t)); scheme != tc.scheme || visible != tc.visible {
+			t.Errorf("%s: %q, %q", name, scheme, visible)
+		}
+	}
+	f := newFakes(t)
+	f.on(reply{Code: 1, Err: "no domain"}, "defaults", "export", "com.superlogical.rex", "-")
+	if scheme, visible := f.client().Appearance(bg(t)); scheme+visible != "" {
+		t.Errorf("without settings: %q, %q", scheme, visible)
+	}
+}

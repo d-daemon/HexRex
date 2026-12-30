@@ -14,6 +14,7 @@ local ROOT = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*)/[^/]+$") o
 local SHELL = "com.superlogical.terminal.shell"
 local LABEL, MODE = "hexrex", "hexrex"
 local MAX_BYTES, MAX_AGE = 65536, 600
+local SCHEMES = { [""] = true, auto = true, light = true, dark = true }
 
 local function must(value, err)
   if value == nil then error(tostring(err), 0) end
@@ -39,6 +40,13 @@ local function look(view, block_id)
     end
   end
   return pane, window
+end
+
+-- HexRex's pane, false if it's gone, or nil if that's unclear.
+local function find_pane()
+  local ok, view = pcall(rex.session.view, {})
+  if not ok or type(view) ~= "table" then return nil end
+  return look(view, nil) or false
 end
 
 local function readable(path)
@@ -72,7 +80,7 @@ local function read_pending(path, state_dir, block_id)
   if type(block_id) ~= "string" or p.block_id ~= block_id then return nil end
   local age = type(p.created) == "number" and os.time() - p.created
   if not age or not (age < MAX_AGE and age >= -5) then return nil end
-  if type(p.imports) ~= "table" or not valid_id(p.light) or not valid_id(p.dark) then return nil end
+  if type(p.imports) ~= "table" or not valid_id(p.light) or not valid_id(p.dark) or not SCHEMES[p.scheme or 0] then return nil end
   local count = 0
   for _ in pairs(p.imports) do count = count + 1 end
   if count > 2 or count ~= #p.imports then return nil end
@@ -92,7 +100,17 @@ local function save(state_dir, block_id)
   for _, import in ipairs(p.imports) do rex.client.queue("client.theme.import", { path = import }) end
   if p.light ~= "" then rex.client.queue("client.setting.themes.light.palette", { value = p.light }) end
   if p.dark ~= "" then rex.client.queue("client.setting.themes.dark.palette", { value = p.dark }) end
+  if p.scheme ~= "" then rex.client.queue("client.setting.interface.appearance.scheme", { value = p.scheme }) end
   return true
+end
+
+-- Whether Esc would only close a menu or clear a search in HexRex.
+local function esc_goes_back(state_dir, block_id)
+  local f = io.open(state_dir .. "/esc-goes-back", "r")
+  if not f then return false end
+  local id = f:read(200)
+  f:close()
+  return id == block_id
 end
 
 local function find_program()
@@ -134,63 +152,58 @@ function M.setup(opts)
   local bin = path_option(opts, "bin")
   local state_dir = path_option(opts, "state_dir") or default_state_dir()
 
+  local function browse(ctx)
+    if ctx.server then return notice("HexRex works only in local sessions for now.") end
+    local pane, window = look(must(rex.session.view{}), ctx.block_id)
+    if pane then
+      must(rex.session.focus_block{ block_id = pane })
+      rex.client.queue("client.mode.exit") -- entering twice would need two exits
+    else
+      local program = bin or find_program()
+      if not program or not readable(program) then return notice("The hexrex program wasn't found. Reinstall HexRex.") end
+      must(rex.session.new_layer{ bounds = { 0.15, 0.12, 0.7, 0.76 }, focus = true, layout = rex.layout.block{
+        flavor = SHELL, label = LABEL, options = {
+          command = { program },
+          env = { HEXREX_SESSION = ctx.session_id, HEXREX_CLIENT = ctx.client_id, HEXREX_WINDOW = window, HEXREX_STATE_DIR = state_dir },
+          exit = { quick_exit_threshold_ms = 5000 }, -- leaves a startup error on screen
+        } } })
+    end
+    rex.client.queue("client.mode.enter", { name = MODE })
+  end
+
+  -- Runs for every Enter while the mode is on, in every pane. Whatever happens, an Enter that
+  -- doesn't save must reach the pane, so nothing here may raise an error.
+  local function enter(ctx)
+    if not ctx.server and save(state_dir, ctx.block_id) then return end
+    rex.client.queue("pane.send_key", { key = "enter" })
+    -- The mode outlives HexRex, so leave it once HexRex is gone.
+    if ctx.server or find_pane() == false then rex.client.queue("client.mode.exit") end
+  end
+
+  -- The Esc that closes HexRex must also end the mode, which removes Rex's bar. Leave the mode
+  -- first, while the pane that asks for it still exists.
+  local function escape(ctx)
+    local pane = not ctx.server and find_pane()
+    local closes = pane and pane == ctx.block_id and not esc_goes_back(state_dir, pane)
+    if ctx.server or pane == false or closes then rex.client.queue("client.mode.exit") end
+    rex.client.queue("pane.send_key", { key = "escape" })
+  end
+
+  -- One action does everything, because Rex lists every action in the command palette. The keys
+  -- of the mode pass their name. `args` isn't declared, so the palette has nothing to ask for.
+  local keys = { enter = enter, escape = escape }
   rex.action{
     name = "hexrex", title = "HexRex: Browse Themes", category = "HexRex",
     description = "Browse terminal themes and preview them live.",
     keywords = "theme color scheme palette appearance dark light",
-    args = {},
-    run = function(ctx)
-      if ctx.server then return notice("HexRex works only in local sessions for now.") end
-      local pane, window = look(must(rex.session.view{}), ctx.block_id)
-      if pane then
-        must(rex.session.focus_block{ block_id = pane })
-      else
-        local program = bin or find_program()
-        if not program or not readable(program) then return notice("The hexrex program wasn't found. Reinstall HexRex.") end
-        must(rex.session.new_layer{ bounds = { 0.15, 0.12, 0.7, 0.76 }, focus = true, layout = rex.layout.block{
-          flavor = SHELL, label = LABEL, options = {
-            command = { program },
-            env = { HEXREX_SESSION = ctx.session_id, HEXREX_CLIENT = ctx.client_id, HEXREX_WINDOW = window, HEXREX_STATE_DIR = state_dir },
-            exit = { quick_exit_threshold_ms = 5000 }, -- leaves a startup error on screen
-          } } })
-      end
-      rex.client.queue("client.mode.enter", { name = MODE })
+    repeats = true, -- for a held Enter in another pane
+    run = function(ctx, args)
+      return (keys[args and args.key or ""] or browse)(ctx)
     end,
   }
 
-  local function save_or_say(ctx)
-    if not save(state_dir, ctx.block_id) then notice("Nothing to save. Choose a theme in HexRex first.") end
-  end
-
-  rex.action{
-    name = "hexrex_save", title = "HexRex: Save", category = "HexRex",
-    description = "Save the theme chosen in HexRex's save menu.",
-    args = {},
-    run = save_or_say,
-  }
-
-  -- Runs for every Enter while the mode is on, in every pane. Whatever happens, an Enter that
-  -- doesn't save must reach the pane, so nothing here may raise an error.
-  rex.action{
-    name = "hexrex_enter", title = "HexRex: Enter", category = "HexRex",
-    description = "What Enter does while HexRex is open.",
-    args = {}, repeats = true,
-    run = function(ctx)
-      if ctx.origin == "palette" then return save_or_say(ctx) end
-      if not ctx.server and save(state_dir, ctx.block_id) then return end
-      rex.client.queue("pane.send_key", { key = "enter" })
-      -- The mode outlives HexRex, so leave it once HexRex is gone.
-      local gone = ctx.server ~= nil
-      if not gone then
-        local ok, view = pcall(rex.session.view, {})
-        gone = ok and type(view) == "table" and not look(view, nil)
-      end
-      if gone then rex.client.queue("client.mode.exit") end
-    end,
-  }
-
-  rex.bind(MODE .. "/enter", "hexrex_enter")
-  rex.bind(MODE .. "/escape", "pane.send_key", { key = "escape" }) -- otherwise Esc would leave the mode
+  rex.bind(MODE .. "/enter", "hexrex", { key = "enter" })
+  rex.bind(MODE .. "/escape", "hexrex", { key = "escape" }) -- otherwise Esc would always leave the mode
   if opts.key then rex.bind(opts.key, "hexrex") end
 end
 

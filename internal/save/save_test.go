@@ -45,6 +45,7 @@ func plugin(t *testing.T, dir string, f *rextest.Fake, skip string) {
 	var p struct {
 		Imports     []string
 		Light, Dark string
+		Scheme      string
 	}
 	if err := json.Unmarshal(b, &p); err != nil {
 		t.Fatal(err)
@@ -63,6 +64,9 @@ func plugin(t *testing.T, dir string, f *rextest.Fake, skip string) {
 	}
 	if p.Dark != "" && skip != "slots" && skip != "dark" {
 		f.SetSlot(ctx, false, p.Dark)
+	}
+	if p.Scheme != "" && skip != "scheme" {
+		f.SetScheme(ctx, p.Scheme)
 	}
 }
 
@@ -252,7 +256,7 @@ func TestPendingFile(t *testing.T) {
 		}
 	}
 	b, _ := os.ReadFile(pendingPath(dir))
-	if want := `{"version":1,"block_id":"block:own","created":1798560889,"imports":[],"light":"","dark":"D"}`; string(b) != want {
+	if want := `{"version":1,"block_id":"block:own","created":1798560889,"imports":[],"light":"","dark":"D","scheme":""}`; string(b) != want {
 		t.Errorf("got %s", b)
 	}
 	info, _ := os.Stat(pendingPath(dir))
@@ -262,6 +266,67 @@ func TestPendingFile(t *testing.T) {
 	}
 	if err := ClearPending(dir); err != nil || !Taken(dir) {
 		t.Error(err)
+	}
+}
+
+func TestMakeVisible(t *testing.T) {
+	dark, light := made("night", "Night", false), made("day-1", "Day", true)
+	plan := func(f *rextest.Fake, th *theme.Theme) (string, Request) {
+		dir, s := t.TempDir(), Read(context.Background(), f)
+		r, err := Plan(dir, s, map[bool]*theme.Theme{true: th}[th.Light], map[bool]*theme.Theme{false: th}[th.Light])
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.MakeVisible(s, th.Light)
+		return dir, r
+	}
+	for name, c := range map[string]struct {
+		scheme   string
+		macLight bool
+		th       *theme.Theme
+		want     string // the scheme afterward
+	}{
+		"light theme, dark Mac":         {"", false, light, "light"},
+		"dark theme, light Mac":         {"auto", true, dark, "dark"},
+		"dark theme, dark Mac":          {"", false, dark, ""},
+		"light theme, already light":    {"light", false, light, "light"},
+		"dark theme, Rex set to light":  {"light", false, dark, "dark"},
+		"light theme, Rex set to light": {"light", true, light, "light"},
+	} {
+		f := newFake()
+		f.Scheme, f.MacLight = c.scheme, c.macLight
+		dir, r := plan(f, c.th)
+		if res := step(t, dir, f, r, ""); res.Status != Done || f.Scheme != c.want {
+			t.Errorf("%s: %+v, scheme %q", name, res, f.Scheme)
+		}
+	}
+
+	// A failed save puts the scheme back too.
+	f := newFake()
+	dir, r := plan(f, light)
+	res := step(t, dir, f, r, "imports")
+	if res.Status != Failed || f.Scheme != "light" {
+		t.Fatalf("%+v, scheme %q", res, f.Scheme)
+	}
+	if back := step(t, dir, f, *r.putBack(), ""); back.Status != Done || f.Scheme != "auto" {
+		t.Errorf("%+v, scheme %q", back, f.Scheme)
+	}
+	// If only the scheme fails, the theme is still saved.
+	f = newFake()
+	dir, r = plan(f, light)
+	if res := step(t, dir, f, r, "scheme"); res.Status != Done || f.Light != "FAKE-1" {
+		t.Errorf("%+v", res)
+	}
+	// If nothing could be read, set it anyway.
+	f = newFake()
+	f.Fail["Appearance"] = errors.New("no settings")
+	if _, r = plan(f, dark); r.Scheme != "dark" || r.putBack().Scheme != "" {
+		t.Errorf("%+v", r)
+	}
+	f = newFake()
+	_, r = plan(f, light)
+	if err := Apply(context.Background(), f, r); err != nil || f.Scheme != "light" {
+		t.Errorf("Apply: %v, scheme %q", err, f.Scheme)
 	}
 }
 

@@ -135,7 +135,7 @@ func TestEveryWayOutRestores(t *testing.T) {
 		if name == "SIGHUP" && time.Since(begin) > 400*time.Millisecond {
 			t.Errorf("SIGHUP took %v", time.Since(begin))
 		}
-		if calls := r.fake.calls(); !strings.HasPrefix(calls, "show aurora-day, restore") || strings.Count(calls, "show") != 1 {
+		if calls := r.fake.calls(); !strings.HasPrefix(calls, "show cinder, restore") || strings.Count(calls, "show") != 1 {
 			t.Errorf("%s: %q", name, calls)
 		}
 		if r.fake.ctxErr != nil {
@@ -159,7 +159,7 @@ func TestLastTabIsSavedAfterTheRestore(t *testing.T) {
 		t.Error("the tab was saved before the restore")
 	}
 	close(hold)
-	if err := r.wait(t); err != nil || r.st.LastTab() != "all" {
+	if err := r.wait(t); err != nil || r.st.LastTab() != "popular-light" {
 		t.Errorf("%v, last tab %q", err, r.st.LastTab())
 	}
 }

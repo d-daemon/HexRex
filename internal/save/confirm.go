@@ -78,7 +78,9 @@ func judge(r Request, s State) (res Result, final bool) {
 	}
 	light, dark := check(s.Light, r.Before.Light, r.WantLight), check(s.Dark, r.Before.Dark, r.WantDark)
 	if light && dark {
-		return res, true // Done
+		// The Color Scheme comes last, so give it time. If it never changes, the
+		// save still worked, and the screen says that the theme isn't showing.
+		return res, r.Scheme == "" || s.Scheme == "" || s.Scheme == r.Scheme
 	}
 	if unread {
 		res.Status = Unverified
@@ -86,7 +88,7 @@ func judge(r Request, s State) (res Result, final bool) {
 	}
 	if !r.PutsBack() && !r.second {
 		next := Request{BlockID: r.BlockID, Before: r.Before, Light: r.Before.Light, Dark: r.Before.Dark,
-			WantLight: r.WantLight, WantDark: r.WantDark, second: true}
+			WantLight: r.WantLight, WantDark: r.WantDark, Scheme: r.Scheme, OldScheme: r.OldScheme, second: true}
 		have := true
 		for _, slot := range []struct {
 			want *theme.Theme

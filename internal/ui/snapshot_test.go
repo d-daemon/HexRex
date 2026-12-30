@@ -32,7 +32,7 @@ func TestSnapshots(t *testing.T) {
 		h.send(resize(size[0], size[1]))
 		h.keys("down", "f", "end")
 		snapshot(t, h, "dark-"+name)
-		h.keys("home", "down")
+		h.open("popular-light").keys("down")
 		snapshot(t, h, "light-"+name)
 	}
 	at80 := func(change ...func(*Deps)) *harness {

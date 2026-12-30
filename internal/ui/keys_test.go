@@ -45,12 +45,14 @@ func TestQuitReturnsQuit(t *testing.T) {
 	}
 }
 
-func TestEnterAndPair(t *testing.T) {
-	for _, k := range []string{"enter", "p"} {
-		h := newHarness(t)
-		h.keys(k)
-		h.sees("Use as your dark theme")
+func TestChoices(t *testing.T) {
+	h := newHarness(t)
+	h.keys("p")
+	if h.overlay != nil {
+		t.Error("p does nothing any more")
 	}
+	h.keys("s")
+	h.sees("Set as current theme")
 }
 
 func click(x, y int) tea.MouseClickMsg { return tea.MouseClickMsg{X: x, Y: y, Button: tea.MouseLeft} }
@@ -68,10 +70,11 @@ func TestMouse(t *testing.T) {
 			t.Fatalf("%q isn't on the screen", text)
 			return 0, 0
 		}
-		h.send(click(find("Birch")))
-		h.want("click on a theme", h.current.ID, "birch")
-		h.send(click(find("Light")))
-		h.want("click on a tab", h.tab(), "light")
+		h.send(click(find("Cinder")))
+		h.want("click on a theme", h.current.ID, "cinder")
+		x, y := find("All")
+		h.send(click(x, y))
+		h.want("click on a tab", h.tab(), "all")
 		before := h.current.ID + h.tab()
 		h.send(click(0, 2))
 		h.send(click(size[0]-1, size[1]-1))
@@ -96,7 +99,7 @@ func TestSmallWindowKeys(t *testing.T) {
 }
 
 func TestFirstRunHint(t *testing.T) {
-	const hint = "Arrows to preview, Enter to use, Esc to put your colors back."
+	const hint = "Arrows to preview, Enter to use one, Esc to leave."
 	h := newHarness(t)
 	h.sees(hint)
 	h.keys("down")

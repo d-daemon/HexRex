@@ -18,7 +18,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// fakeCLI counts actions the way Rex would: 3 for a working block, and one
+// fakeCLI counts actions the way Rex would: ourActions for a working block, and one
 // for every line with rex.action.
 type fakeCLI struct {
 	server    []string
@@ -43,7 +43,7 @@ func (f *fakeCLI) ConfigCheck(_ context.Context, path string) (rex.Check, error)
 	c := rex.Check{OK: true, Actions: strings.Count(string(b), "rex.action")}
 	if blk, _ := findBlock(b); blk != nil {
 		if p, err := os.ReadFile(blk.pluginPath()); err == nil && strings.Contains(string(p), "works") {
-			c.Actions += 3
+			c.Actions += ourActions
 		}
 		if strings.Contains(string(b[:blk.from]), "return M") {
 			c.OK, c.Problems = false, []string{"error init.lua:3: '<eof>' expected"}
@@ -381,9 +381,9 @@ func TestFindConfig(t *testing.T) {
 }
 
 func TestBlock(t *testing.T) {
-	lines := blockLines(Install{Program: `/a "b"\c/漢`, Plugin: "/p\n"})
+	lines := blockLines(Install{Program: `/a "b"\c/漢`, Plugin: "/d\n/p.lua"})
 	text := strings.Join(lines, "\n")
-	if !strings.Contains(text, `"/a \"b\"\\c/漢"`) || !strings.Contains(text, `"/p\010"`) {
+	if !strings.Contains(text, `"/a \"b\"\\c/漢"`) || !strings.Contains(text, `"/d\010/?.lua;"`) {
 		t.Error(text)
 	}
 	for _, c := range [][3]string{ // before the block, after it, what's left
@@ -470,7 +470,7 @@ func TestInstallPaths(t *testing.T) {
 		if err := w.setup(yes); err != nil {
 			t.Fatal(err)
 		}
-		if got := w.read(w.cfg); strings.Contains(got, "Cellar") || !strings.Contains(got, root+"/opt/hexrex/share/hexrex/lua/hexrex.lua") {
+		if got := w.read(w.cfg); strings.Contains(got, "Cellar") || !strings.Contains(got, root+"/opt/hexrex/share/hexrex/lua/?.lua") {
 			t.Error(got)
 		}
 		if err := w.uninstall(yes); err != nil {
@@ -674,4 +674,19 @@ func TestDoctor(t *testing.T) {
 	w.write(filepath.Join(dir, "recovery.json"), "{}", 0o600)
 	Doctor(context.Background(), w.env, w.cli, w.rex)
 	w.says("ok    No leftover preview colors")
+}
+
+// Rex's app notices an updated plugin only if the config loads it with require.
+func TestBlockLoadsWithRequire(t *testing.T) {
+	for path, how := range map[string]string{"/a b/lua/hexrex.lua": "require", "/a;b/lua/hexrex.lua": "dofile", "/a?/lua/hexrex.lua": "dofile"} {
+		lines := blockLines(Install{Program: "/p", Plugin: path})
+		b, err := findBlock(addBlock(nil, lines))
+		if err != nil || b.pluginPath() != path || !strings.Contains(strings.Join(lines, "\n"), "pcall("+how+", ") {
+			t.Errorf("%s: %v %q", path, err, lines)
+		}
+	}
+	old := &block{lines: []string{`  local ok, hexrex = pcall(dofile, "/x/lua/hexrex.lua")`}}
+	if old.pluginPath() != "/x/lua/hexrex.lua" {
+		t.Error("a block from an earlier version")
+	}
 }

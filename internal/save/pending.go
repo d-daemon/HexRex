@@ -26,7 +26,8 @@ func WritePending(dir string, r Request) error {
 		Imports []string `json:"imports"`
 		Light   string   `json:"light"`
 		Dark    string   `json:"dark"`
-	}{1, r.BlockID, r.Created.Unix(), imports, r.Light, r.Dark})
+		Scheme  string   `json:"scheme"`
+	}{1, r.BlockID, r.Created.Unix(), imports, r.Light, r.Dark, r.Scheme})
 	if err != nil {
 		return err
 	}
@@ -48,4 +49,17 @@ func ClearPending(dir string) error {
 func Taken(dir string) bool {
 	_, err := os.Lstat(pendingPath(dir))
 	return errors.Is(err, fs.ErrNotExist)
+}
+
+// SetEscGoesBack tells the plugin whether Esc only goes back a step in
+// HexRex. Otherwise Esc closes it, and the plugin leaves Rex's key mode first.
+func SetEscGoesBack(dir, blockID string, back bool) error {
+	path := filepath.Join(dir, "esc-goes-back")
+	if back {
+		return store.WriteFileAtomic(path, []byte(blockID))
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	return nil
 }

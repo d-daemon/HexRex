@@ -36,7 +36,7 @@ func TestSwatches(t *testing.T) {
 func TestNoColor(t *testing.T) {
 	h := newHarness(t, func(d *Deps) { d.NoColor = true })
 	h.keys("down", "f")
-	h.want("the preview still works", h.fake.calls(), "show aurora-day")
+	h.want("the preview still works", h.fake.calls(), "show cinder")
 	codes := regexp.MustCompile(`\x1b\[([0-9;]*)m`)
 	for _, size := range [][2]int{{120, 35}, {80, 24}, {50, 12}} {
 		h.send(resize(size[0], size[1]))
@@ -45,7 +45,7 @@ func TestNoColor(t *testing.T) {
 				t.Errorf("color code %q", m[1])
 			}
 		}
-		h.sees("#fafafa") // the background, as text
+		h.sees("#101010") // the background, as text
 	}
 }
 

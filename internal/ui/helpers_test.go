@@ -83,7 +83,7 @@ func testThemes() []theme.Theme {
 	twinA.Author, twinB.Author = "Ann", "Bo"
 	return []theme.Theme{
 		night, day, made("birch", "Birch", true, 3), made("cinder", "Cinder", false, 4), made("dune", "Dune", true, 0),
-		made("east", "East", false, 0), faint, made("grove", "Grove", false, 0), made("harbor", "Harbor", true, 0), long, twinA, twinB,
+		made("east", "East", false, 5), faint, made("grove", "Grove", false, 0), made("harbor", "Harbor", true, 0), long, twinA, twinB,
 	}
 }
 
@@ -171,6 +171,28 @@ func (h *harness) typeText(s string) *harness {
 		}
 	}
 	return h
+}
+
+// open goes to a tab by its ID.
+func (h *harness) open(id string) *harness {
+	h.t.Helper()
+	for i, t := range h.tabs {
+		if t.ID == id {
+			h.run(h.openTab(i))
+			return h
+		}
+	}
+	h.t.Fatal("no tab ", id)
+	return h
+}
+
+func (h *harness) count(id string) int {
+	for i, t := range h.tabs {
+		if t.ID == id {
+			return h.counts[i]
+		}
+	}
+	return -1
 }
 
 func (h *harness) tab() string { return h.tabs[h.active].ID }

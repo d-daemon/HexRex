@@ -1,8 +1,8 @@
  \x1b[1mAurora Night\x1b[m                                                                   
                                                                                 
-\x1b[7m> Use as your dark theme                                                        \x1b[m
-  Use as a pair with Aurora Day                                                 
-  Use as your light theme                                                       
+\x1b[7m> Set as current theme                                                          \x1b[m
+  Set as light theme                                                            
+  Set as dark theme                                                             
                                                                                 
  Press Enter to save.                                                           
                                                                                 

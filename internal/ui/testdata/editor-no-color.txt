@@ -21,4 +21,4 @@
 > ! red: hard to read, 1.1 of 4.5                            #402020 to #a27a79 
                                                                                 
                                                                                 
- Arrows to preview, Enter to use, Esc to put your colors back.                  
+ Arrows to preview, Enter to use one, Esc to leave.                             

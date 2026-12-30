@@ -51,7 +51,7 @@ func TestMineTab(t *testing.T) {
 
 	x.keys("enter") // a draft opens in the editor
 	x.want("editor", x.ed().entry.Name, "Beta")
-	x.keys("esc", "end", "up", "enter").sees("> Use as your dark theme")
+	x.keys("esc", "end", "up", "s").sees("> Set as current theme")
 	x.keys("esc", "e")
 	x.want("editor", x.ed().entry.Name, "Alpha")
 	x.keys("esc")

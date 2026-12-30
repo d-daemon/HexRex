@@ -2,9 +2,9 @@
  \x1b[1mKeys\x1b[m                                                                           
  ↑ ↓ PgUp PgDn    Move and preview                                              
  Tab, Shift-Tab   Next or previous tab                                          
- /                Search                                                        
- Enter            Use this theme                                                
- p                Set a light and dark pair                                     
+ /                Search all themes by name or author                           
+ Enter            Use this theme now                                            
+ s                Set it for light or dark mode only                            
  f                Add or remove a favorite                                      
  c                Compare with the original                                     
  n, e             Make a theme, or start from this one                          
