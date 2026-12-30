@@ -115,6 +115,7 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 		return nil
 	case closeOverlayMsg:
 		m.overlay, m.note = nil, msg.Note
+		m.quick.readAt = time.Time{} // the save menu may have changed Rex's settings
 		if msg.Original {
 			m.showing, m.compare, m.pending = false, false, false
 		}

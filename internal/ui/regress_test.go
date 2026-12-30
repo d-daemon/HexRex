@@ -194,3 +194,22 @@ func TestStatusLine(t *testing.T) {
 		t.Errorf("%q", got)
 	}
 }
+
+// The list remembers Rex's settings for a few seconds. After the save menu
+// changed them, Enter must not compare with the old ones: that looked like a
+// failed save, and offered to put the old theme back.
+func TestEnterRightAfterTheSaveMenu(t *testing.T) {
+	x := newList(t)
+	x.open("popular-light").tick() // the list reads the settings here
+	x.keys("s").tick()
+	x.keys("down")
+	x.rexEnter(false)
+	x.slots("FAKE-1", "old-dark")
+	x.open("popular-dark").tick()
+	x.rexEnter(false)
+	x.slots("FAKE-1", "FAKE-2")
+	if x.overlay != nil {
+		t.Errorf("a save that worked looks failed:\n%s", plain(x.screen()))
+	}
+	x.sees("Using Aurora Night.")
+}
