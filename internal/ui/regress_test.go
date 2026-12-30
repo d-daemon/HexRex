@@ -286,3 +286,17 @@ func TestThemeChangedInRexMeanwhile(t *testing.T) {
 		t.Errorf("a save that worked looks failed:\n%s", plain(x.screen()))
 	}
 }
+
+// A dark theme in the light slot takes two steps. The second must not undo a
+// change that someone makes to the dark theme in Rex between them.
+func TestSecondStepKeepsAChangeMadeInRex(t *testing.T) {
+	x := newList(t)
+	x.keys("s").tick()
+	x.keys("down") // Aurora Night as the light theme
+	x.rexEnter(false)
+	x.tick()
+	x.rex.Update(func(f *rextest.Fake) { f.Dark = "their-choice" })
+	x.rexEnter(false)
+	x.slots("FAKE-1", "their-choice")
+	x.sees("Aurora Night is now your light theme.")
+}

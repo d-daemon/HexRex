@@ -88,6 +88,13 @@ func judge(r Request, s State) (res Result, final bool) {
 	if !r.PutsBack() && !r.second {
 		next := Request{BlockID: r.BlockID, Before: r.Before, Light: r.Before.Light, Dark: r.Before.Dark,
 			WantLight: r.WantLight, WantDark: r.WantDark, Scheme: r.Scheme, OldScheme: r.OldScheme, second: true}
+		// Set the other slot only if it needs it, or a change made in Rex would be lost.
+		if r.WantLight == nil && light {
+			next.Light = ""
+		}
+		if r.WantDark == nil && dark {
+			next.Dark = ""
+		}
 		have := true
 		for _, slot := range []struct {
 			want *theme.Theme
