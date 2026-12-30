@@ -93,7 +93,7 @@ def draw_line(ch, x, y, color):
     cx, cy = x + CELL_W / 2, y + CELL_H / 2
     ends = {"l": (x, cy), "r": (x + CELL_W, cy), "u": (cx, y), "d": (cx, y + CELL_H)}
     path = "".join(f"M{cx:.2f} {cy:.2f}L{ends[way][0]:.2f} {ends[way][1]:.2f}" for way in LINES[ch])
-    return f'<path d="{path}" stroke="{color}" stroke-width="1.2" stroke-linecap="square" opacity=".75"/>'
+    return f'<path d="{path}" stroke="{color}" stroke-width="1.2" stroke-linecap="square"/>'
 
 
 def draw_row(row, y, theme):
@@ -112,7 +112,8 @@ def draw_row(row, y, theme):
         weight = ' font-weight="700"' if style.bold else ""
         for ch in part:  # one by one, so that each stays in its cell
             if ch in LINES:
-                out.append(draw_line(ch, x, y, color))
+                # A little faded, as thin lines are in a terminal.
+                out.append(draw_line(ch, x, y, mix(color, background or theme["background"], .25)))
             elif ch != " ":
                 out.append(f'<text x="{x:.2f}" y="{y + 15.5}" fill="{color}"{weight}>{escape(ch)}</text>')
             x += CELL_W
