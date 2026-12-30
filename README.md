@@ -11,6 +11,10 @@ Move through the list and every terminal pane in the tab changes color as you go
 - Search, favorites, and recent themes, plus one key to compare with your own colors.
 - Make your own theme. Pick a few colors, go color by color, or start from a theme you like. HexRex suggests the rest.
 
+| Dark | Light |
+|---|---|
+| ![HexRex with a list of popular dark themes on the left, and the colors of Catppuccin Mocha on the right](media/browse-dark.png) | ![HexRex with a list of popular light themes on the left, and the colors of Rose Pine Dawn on the right](media/browse-light.png) |
+
 ## What you need
 
 A Mac, and Rex 1.0.1 or newer.
@@ -73,6 +77,8 @@ If HexRex is ever killed and leaves its colors behind, open it again or run `hex
 ## Make a theme
 
 Press `n` and choose how to start. Every change shows in your panes right away.
+
+![The theme editor, with a list of colors, sliders for lightness, strength, and hue, suggested colors, and a warning about text that is hard to read](media/editor.png)
 
 | Key | Does |
 |---|---|

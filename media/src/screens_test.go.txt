@@ -1,0 +1,68 @@
+// generate_screenshots.py runs this as a test of internal/ui. The name ends in
+// .txt so that Go leaves it alone otherwise.
+package ui
+
+import (
+	"encoding/json"
+	"os"
+	"testing"
+
+	"github.com/d-daemon/hexrex/internal/catalog"
+	"github.com/d-daemon/hexrex/internal/theme"
+)
+
+// TestScreens writes each screen, with the theme that it shows, to a folder.
+func TestScreens(t *testing.T) {
+	const width = 104
+	out := os.Getenv("HEXREX_SCREENS")
+	write := func(name string, x *saver, th theme.Theme) {
+		b, err := json.Marshal(map[string]any{"screen": x.screen(), "theme": th, "width": width})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(out+"/"+name+".json", b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	start := func() *saver {
+		x := newMaker(t, func(d *Deps) {
+			c, err := catalog.Load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			d.Catalog = c
+		})
+		x.send(resize(width, 26))
+		return x
+	}
+	to := func(x *saver, id string) *saver {
+		for range 900 {
+			if x.current.ID == id {
+				return x
+			}
+			x.keys("down")
+		}
+		t.Fatal("no ", id, " in ", x.tab())
+		return x
+	}
+	x := start()
+	for _, id := range []string{"tokyonight-moon", "nord", "rose-pine"} {
+		to(x, id).keys("f", "home")
+	}
+	to(x, "catppuccin-mocha")
+	write("browse-dark", x, x.current)
+	x.open("popular-light").keys("home")
+	to(x, "rose-pine-dawn")
+	write("browse-light", x, x.current)
+
+	x = start()
+	th, ok := x.deps.Catalog.ByID("tokyonight-storm")
+	if !ok {
+		t.Fatal("no theme")
+	}
+	x.run(x.edit(th))
+	x.keys("down", "down", "down", "down", "down")
+	e := x.ed()
+	th = e.now().Theme()
+	write("editor", x, th)
+}
