@@ -172,7 +172,7 @@ func purgeList(env Env, dir string) ([]string, error) {
 		switch name := e.Name(); {
 		case name == "themes" || name == "downloads" || name == "mine":
 			out = append(out, name+"/")
-		case name == "state.json" || name == "lock" || name == "pending.json" || name == "recovery.json" || name == "recovery.json.damaged",
+		case name == "state.json" || name == "lock" || name == "pending.json" || name == "recovery.json" || name == "recovery.json.damaged" || name == "esc-goes-back",
 			strings.HasPrefix(name, "state.json.damaged-"),
 			strings.HasPrefix(name, ".state-") && strings.HasSuffix(name, ".tmp"):
 			out = append(out, name)

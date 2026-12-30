@@ -206,3 +206,34 @@ func TestExport(t *testing.T) {
 		t.Error("it made a folder")
 	}
 }
+
+func TestDamagedFileThatCannotBeMoved(t *testing.T) {
+	dir := t.TempDir()
+	folder := filepath.Join(dir, "mine")
+	ok(t, os.Mkdir(folder, 0o700))
+	ok(t, os.WriteFile(filepath.Join(folder, NewID()+".json"), []byte("{"), 0o600))
+	ok(t, os.Chmod(folder, 0o500))
+	defer os.Chmod(folder, 0o700)
+	l, err := Open(dir)
+	if err == nil {
+		t.Error("the problem wasn't reported")
+	}
+	if len(l.Damaged()) != 0 {
+		t.Errorf("names a file that doesn't exist: %v", l.Damaged())
+	}
+}
+
+func TestExportKeepsPermissions(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Mine")
+	e := entry(t, "Mine", 1)
+	ok(t, Export(e, path, false))
+	for _, mode := range []os.FileMode{0o644, 0o640} {
+		ok(t, os.Chmod(path, mode))
+		ok(t, Export(e, path, true))
+		info, err := os.Stat(path)
+		ok(t, err)
+		if info.Mode().Perm() != mode {
+			t.Errorf("%v became %v", mode, info.Mode().Perm())
+		}
+	}
+}

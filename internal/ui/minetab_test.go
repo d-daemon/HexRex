@@ -157,3 +157,20 @@ func TestNextName(t *testing.T) {
 		x.want(in, x.nextName(in), want)
 	}
 }
+
+// Looking up the user's own themes must not undo the order of these lists.
+func TestSearchKeepsDarkFirst(t *testing.T) {
+	x := newMaker(t)
+	for _, th := range []theme.Theme{made("old-birch", "Old Birch", false, 0), made("birch", "Birch", true, 0)} {
+		if _, err := x.st.ToggleFavorite(th); err != nil {
+			t.Fatal(err)
+		}
+		if err := x.st.AddRecent(th); err != nil {
+			t.Fatal(err)
+		}
+	}
+	x.keys("/").typeText("birch")
+	for _, id := range []string{favoritesTab, "recent"} {
+		x.want(id, x.open(id).listed(), "old-birch birch")
+	}
+}

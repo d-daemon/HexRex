@@ -530,7 +530,7 @@ func TestUninstallKeepsOtherLines(t *testing.T) {
 
 func fillState(w *world) string {
 	dir := filepath.Join(w.env.Home, ".local/state/hexrex")
-	for _, f := range []string{"state.json", "lock", "themes/a/Night", "downloads/x", "mine/y", "state.json.damaged-20261230-150405"} {
+	for _, f := range []string{"state.json", "lock", "themes/a/Night", "downloads/x", "mine/y", "state.json.damaged-20261230-150405", "esc-goes-back"} {
 		w.write(filepath.Join(dir, f), "{}", 0o600)
 	}
 	w.write(filepath.Join(dir, "state.json"), `{"version":1}`, 0o600)
@@ -617,7 +617,6 @@ func TestDoctor(t *testing.T) {
 		want   string
 	}{
 		"healthy":         {nil, true, "ok    Plugin: added by hexrex setup"},
-		"remote control":  {nil, true, "Remote Control: unknown. It isn't needed for saving"},
 		"other program":   {func(w *world) { w.write(w.env.Home+"/bin/hexrex", "p", 0o755); w.vars["PATH"] = w.env.Home + "/bin" }, true, "warn  Another hexrex is on your PATH: ~/bin/hexrex"},
 		"other rex":       {func(w *world) { w.cli.version = "1.1.0" }, true, "warn  Rex 1.1.0"},
 		"broken config":   {func(w *world) { w.write(w.cfg, "BROKEN\n"+w.read(w.cfg), 0o600) }, false, "fail  Rex config"},
@@ -656,6 +655,9 @@ func TestDoctor(t *testing.T) {
 		}
 		if name == "healthy" && (strings.Contains(w.out.String(), "warn") || strings.Contains(w.out.String(), "fail")) {
 			t.Errorf("healthy:\n%s", w.out)
+		}
+		if strings.Contains(w.out.String(), "Remote Control") { // only a save shows whether it's on
+			t.Errorf("%s: doctor can't know this\n%s", name, w.out)
 		}
 	}
 	w := newWorld(t, "x\n")

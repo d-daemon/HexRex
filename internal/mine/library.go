@@ -168,8 +168,9 @@ func (l *Library) read(dir string, draft bool) (map[string]Entry, error) {
 			aside := path + ".damaged"
 			if err := os.Rename(path, aside); err != nil {
 				problems = errors.Join(problems, err)
+			} else {
+				l.damaged = append(l.damaged, aside)
 			}
-			l.damaged = append(l.damaged, aside)
 			continue
 		}
 		e.Draft = draft
@@ -332,7 +333,8 @@ func (l *Library) Delete(id string) error {
 	return nil
 }
 
-// Export writes a Ghostty theme file. The folder has to exist.
+// Export writes a Ghostty theme file. The folder has to exist. A file that it
+// overwrites keeps its permissions.
 func Export(e Entry, path string, overwrite bool) error {
 	var b bytes.Buffer
 	if err := e.Theme().WriteGhostty(&b); err != nil {
@@ -359,5 +361,12 @@ func Export(e Entry, path string, overwrite bool) error {
 		_, err = f.Write(b.Bytes())
 		return errors.Join(err, f.Close())
 	}
-	return store.WriteFileAtomic(path, b.Bytes())
+	mode := fs.FileMode(0o644)
+	if info != nil {
+		mode = info.Mode().Perm()
+	}
+	if err := store.WriteFileAtomic(path, b.Bytes()); err != nil {
+		return err
+	}
+	return os.Chmod(path, mode) // the atomic write makes it private
 }

@@ -42,7 +42,7 @@ func (m *model) addMine() {
 					all[i] = e.Theme()
 				}
 			}
-			return catalog.Match(all, q)
+			return darkFirst(catalog.Match(all, q))
 		}
 	}
 	m.tabs = append(m.tabs, tab{

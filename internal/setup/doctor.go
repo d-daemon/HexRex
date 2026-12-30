@@ -99,20 +99,15 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) (ok bool, er
 		})
 	}
 
-	limited(func(ctx context.Context) {
-		switch {
-		case c == nil:
-			return
-		default:
+	if c != nil {
+		limited(func(ctx context.Context) {
 			if _, _, err := c.CurrentThemes(ctx); err != nil {
 				say(warn, "Rex's theme settings can't be read, so only one way of saving is offered")
 			} else {
 				say(good, "Rex's theme settings can be read")
 			}
-		}
-		state, _ := c.RemoteControl(ctx)
-		say(good, "Remote Control: "+map[rex.State]string{rex.On: "on", rex.Off: "off"}[state]+map[bool]string{true: "unknown"}[state == rex.Unknown]+". It isn't needed for saving")
-	})
+		})
+	}
 
 	dir, dirErr := stateDir(env)
 	if dirErr != nil {
