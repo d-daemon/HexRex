@@ -183,7 +183,7 @@ func (m *model) exportBox(e mine.Entry, back overlay) overlay {
 		done := &box{m: m, title: "Exported", text: says(theme.CleanText(e.Name)+" is now in:", path), back: leave}
 		err := mine.Export(e, path, false)
 		if errors.Is(err, mine.ErrExists) {
-			ask := &box{m: m, title: "Replace this file?", text: says(path), back: to(b)}
+			ask := &box{m: m, title: "Replace this file?", text: says(path), back: to(b), cur: 1}
 			ask.rows = []boxRow{{key: "y", label: "Replace it", do: func() (overlay, tea.Cmd) {
 				if err := mine.Export(e, path, true); err != nil {
 					b.problem = exportProblem(err)

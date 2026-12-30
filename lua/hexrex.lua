@@ -130,7 +130,17 @@ local function default_state_dir()
   return (os.getenv("HOME") or "") .. "/.local/state/hexrex"
 end
 
-function M.setup(opts)
+local function add_action(run)
+  rex.action{
+    name = "hexrex", title = "HexRex: Browse Themes", category = "HexRex",
+    description = "Browse terminal themes and preview them live.",
+    keywords = "theme color scheme palette appearance dark light",
+    repeats = true, -- for a held Enter in another pane
+    run = run,
+  }
+end
+
+local function setup(opts)
   if opts == nil then opts = {} end
   if type(opts) ~= "table" then error("hexrex: setup takes a table of options", 0) end
   if opts.key ~= nil and type(opts.key) ~= "string" then error("hexrex: key must be text, such as \"cmd+shift+t\"", 0) end
@@ -177,19 +187,23 @@ function M.setup(opts)
   -- One action does everything, because Rex lists every action in the command palette. The keys
   -- of the mode pass their name. `args` isn't declared, so the palette has nothing to ask for.
   local keys = { enter = enter, escape = escape }
-  rex.action{
-    name = "hexrex", title = "HexRex: Browse Themes", category = "HexRex",
-    description = "Browse terminal themes and preview them live.",
-    keywords = "theme color scheme palette appearance dark light",
-    repeats = true, -- for a held Enter in another pane
-    run = function(ctx, args)
-      return (keys[args and args.key or ""] or browse)(ctx)
-    end,
-  }
+  add_action(function(ctx, args) return (keys[args and args.key or ""] or browse)(ctx) end)
 
   rex.bind(MODE .. "/enter", "hexrex", { key = "enter" })
   rex.bind(MODE .. "/escape", "hexrex", { key = "escape" }) -- otherwise Esc would always leave the mode
   if opts.key then rex.bind(opts.key, "hexrex") end
+end
+
+-- "hexrex setup" wraps this in pcall, so that a wrong option can't break the whole config. The
+-- palette entry then says what's wrong, instead of not being there.
+function M.setup(opts)
+  local ok, err = pcall(setup, opts)
+  if ok then return end
+  err = tostring(err)
+  if err:sub(1, 8) == "hexrex: " then -- found before anything was added
+    add_action(function() return notice("Fix your Rex config: " .. err:sub(9)) end)
+  end
+  error(err, 0)
 end
 
 return M

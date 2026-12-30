@@ -252,8 +252,13 @@ func TestOptions(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), "hexrex: ") {
 			t.Errorf("%s: %v", bad, err)
 		}
-		if len(h.calls)+len(h.actions) != 0 {
+		if len(h.calls) != 0 {
 			t.Errorf("%s: it was half set up", bad)
+		}
+		same(t, bad, h.run("open", own, nil), "layer HexRex Notice")
+		command := h.at(h.layer, "layout", "options", "command").(*lua.LTable)
+		if last := command.RawGetInt(command.Len()).String(); !strings.HasPrefix(last, "Fix your Rex config: ") {
+			t.Errorf("%s: notice %q", bad, last)
 		}
 	}
 }

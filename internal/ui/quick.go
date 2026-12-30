@@ -113,7 +113,7 @@ func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
 			return nil
 		}
 		q.hold = false
-		if time.Since(q.readAt) < stateAge {
+		if within(stateAge, q.readAt) {
 			return m.quickOffer()
 		}
 		return func() tea.Msg { return quickReadMsg{msg.seq, m.readRex()} }
@@ -257,7 +257,7 @@ func (m *model) quickResult(msg quickResultMsg) tea.Cmd {
 	}
 	m.reload()
 	move := m.find(m.current.ID, 0)
-	if sameTheme(m.current, t) {
+	if sameTheme(m.current, t) && (msg.state.Visible == "" || msg.state.Visible == tone(t.Light)) { // or another Enter can still switch the mode
 		q.saved = &t
 	}
 	m.note = savedNote(t, msg.step, true, msg.state)
