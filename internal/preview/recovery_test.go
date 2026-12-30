@@ -28,7 +28,7 @@ func TestRecoverWithoutAFile(t *testing.T) {
 func TestRecoverDamagedFile(t *testing.T) {
 	for name, content := range map[string]string{
 		"empty": "", "half": `{"version":1,"pa`, "too large": `{"version":1}` + strings.Repeat(" ", 1<<20),
-		"too many": `{"version":1,"panes":[{}` + strings.Repeat(",{}", 300) + `]}`,
+		"too many": `{"version":1,"panes":[{}` + strings.Repeat(",{}", 4096) + `]}`,
 	} {
 		path := recoveryFile(t, content)
 		if err := Recover(context.Background(), path); err == nil {

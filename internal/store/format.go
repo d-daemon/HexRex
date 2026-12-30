@@ -136,6 +136,18 @@ func cleanLink(s string) string {
 	}, strings.ToValidUTF8(s, ""))
 }
 
+// ErrNewer means that a later HexRex wrote a file. It isn't damaged, so leave
+// it as it is for that version.
+var ErrNewer = errors.New("made by a newer HexRex")
+
+// IsNewer reads only the version, because the rest may have changed.
+func IsNewer(b []byte, known int) bool {
+	var f struct {
+		Version int `json:"version"`
+	}
+	return json.Unmarshal(b, &f) == nil && f.Version > known
+}
+
 // load reads state.json. If the file is damaged, it returns what could be
 // saved from it. An error means the file couldn't be read at all, which says
 // nothing about its content.
@@ -153,6 +165,9 @@ func load(path string) (s state, damaged bool, err error) {
 		return state{}, false, err
 	}
 	var in fileState
+	if len(b) <= maxStateSize && IsNewer(b, formatVersion) {
+		return state{}, false, ErrNewer
+	}
 	if len(b) > maxStateSize || json.Unmarshal(b, &in) != nil || in.Version != formatVersion {
 		return state{}, true, nil
 	}

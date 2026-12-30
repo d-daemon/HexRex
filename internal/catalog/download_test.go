@@ -20,6 +20,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/d-daemon/hexrex/internal/store"
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
@@ -337,7 +338,7 @@ func TestStored(t *testing.T) {
 		t.Errorf("a failed write: %v", err)
 	}
 
-	for _, bad := range []string{"{", `{"version":9}`, strings.Replace(string(before), `"id":"two"`, `"id":"one"`, 1), strings.Replace(string(before), "background", "backgrond", 1)} {
+	for _, bad := range []string{"{", `{"version":0}`, strings.Replace(string(before), `"id":"two"`, `"id":"one"`, 1), strings.Replace(string(before), "background", "backgrond", 1)} {
 		d := fresh()
 		os.WriteFile(d.file(), []byte(bad), 0o600)
 		got, _, err := d.Load()
@@ -348,6 +349,15 @@ func TestStored(t *testing.T) {
 		if _, _, err := d.Load(); err != nil {
 			t.Errorf("the next start: %v", err)
 		}
+	}
+
+	d = fresh()
+	os.WriteFile(d.file(), []byte(`{"version":9}`), 0o600)
+	if _, _, err := d.Load(); !errors.Is(err, store.ErrNewer) {
+		t.Errorf("a newer file: %v", err)
+	}
+	if b, _ := os.ReadFile(d.file()); string(b) != `{"version":9}` {
+		t.Errorf("the newer file is now %q", b)
 	}
 
 	edited := strings.NewReplacer(`"name":"One"`, `"name":"O\u001b]11;red\u0007ne"`, "https://example.com", "javascript:x").Replace(string(before))

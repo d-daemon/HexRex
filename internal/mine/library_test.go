@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/d-daemon/hexrex/internal/builder"
+	"github.com/d-daemon/hexrex/internal/store"
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
@@ -140,7 +141,7 @@ func TestDamagedFiles(t *testing.T) {
 	path := filepath.Join(dir, "mine", id+".json")
 	for name, bad := range map[string]string{
 		"not JSON": "{", "empty": "", "large": strings.Repeat(" ", maxFile+1),
-		"version":  strings.Replace(string(text), `"version": 1`, `"version": 2`, 1),
+		"version":  strings.Replace(string(text), `"version": 1`, `"version": 0`, 1),
 		"other ID": strings.Replace(string(text), id, "mine-0000000000000000", 1),
 		"path":     strings.Replace(string(text), id, "../../x", 1),
 		"hex":      strings.Replace(string(text), "#1a1b26", "#1a1b2g", 1),
@@ -160,6 +161,7 @@ func TestDamagedFiles(t *testing.T) {
 		if listed(l) != "Good" || len(l.Damaged()) != 1 || err != nil || string(aside) != bad {
 			t.Errorf("%s: %q, %v, %v", name, listed(l), l.Damaged(), err)
 		}
+		os.Remove(path + ".damaged")
 		if again := open(t, dir); len(again.Damaged()) != 0 {
 			t.Errorf("%s: still complains", name)
 		}
@@ -234,5 +236,47 @@ func TestExportKeepsPermissions(t *testing.T) {
 		if info.Mode().Perm() != mode {
 			t.Errorf("%v became %v", mode, info.Mode().Perm())
 		}
+	}
+}
+
+func TestNewerFilesAreLeftAlone(t *testing.T) {
+	dir := t.TempDir()
+	l := open(t, dir)
+	e := entry(t, "Mine", 1)
+	ok(t, l.Save(e))
+	ok(t, l.SaveDraft(e))
+	path := filepath.Join(dir, "mine", "drafts", e.ID+".json")
+	newer := `{"version": 2, "colors": {"new": "shape"}}`
+	ok(t, os.WriteFile(path, []byte(newer), 0o600))
+	l = open(t, dir)
+	if l.Newer() != 1 || len(l.Damaged()) != 0 || listed(l) != "Mine" {
+		t.Errorf("%d newer, %v damaged, %q", l.Newer(), l.Damaged(), listed(l))
+	}
+	for name, err := range map[string]error{"save": l.Save(e), "draft": l.SaveDraft(e), "rename": l.Rename(e.ID, "x"), "delete": l.Delete(e.ID)} {
+		if !errors.Is(err, store.ErrNewer) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+	if b, _ := os.ReadFile(path); string(b) != newer || listed(open(t, dir)) != "Mine" {
+		t.Errorf("the files changed: %q", b)
+	}
+}
+
+func TestDamagedCopiesAreAllKept(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "mine", NewID()+".json")
+	ok(t, os.Mkdir(filepath.Dir(path), 0o700))
+	for _, text := range []string{"first", "second"} {
+		ok(t, os.WriteFile(path, []byte(text), 0o600))
+		aside := open(t, dir).Damaged()
+		if len(aside) != 1 {
+			t.Fatal(aside)
+		}
+		if b, _ := os.ReadFile(aside[0]); string(b) != text {
+			t.Errorf("%s holds %q", aside[0], b)
+		}
+	}
+	if b, _ := os.ReadFile(path + ".damaged"); string(b) != "first" {
+		t.Errorf("the first copy is now %q", b)
 	}
 }

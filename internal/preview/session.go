@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"slices"
 	"sync"
 	"time"
 
@@ -35,6 +36,8 @@ type Session struct {
 	save         func(path string, panes []target) error
 	panes        []*pane
 	noTTY        int
+	kept         []target // panes of an earlier HexRex that Recover couldn't reset
+	unreadable   error    // why the recovery file must not be overwritten
 
 	mu        sync.Mutex
 	round     int // goes up with each Restore, so that older work stops
@@ -56,13 +59,21 @@ type Session struct {
 // before the first Show.
 func New(panes []rex.Pane, own io.Writer, recoveryPath string) *Session {
 	s := &Session{own: own, recoveryPath: recoveryPath, save: writeRecovery}
+	s.kept, s.unreadable = readRecovery(recoveryPath)
+	s.hasFile = len(s.kept) > 0
 	for _, p := range panes {
 		info, err := lookup(p.ChildPID)
 		if err != nil || !ttyPath.MatchString(p.TTY) {
 			s.noTTY++
 			continue
 		}
-		s.panes = append(s.panes, &pane{target: target{p.BlockID, p.TTY, p.ChildPID, info.start}, look: lookup})
+		added := &pane{target: target{p.BlockID, p.TTY, p.ChildPID, info.start}, look: lookup}
+		if i := slices.Index(s.kept, added.target); i >= 0 {
+			// It still shows the old preview, so Restore must reset it even if nothing paints it now.
+			added.painted, added.unclean = true, true
+			s.kept = slices.Delete(s.kept, i, i+1)
+		}
+		s.panes = append(s.panes, added)
 	}
 	return s
 }
@@ -108,11 +119,14 @@ func (s *Session) paintOthers(round int) {
 		return
 	}
 	if !s.complete {
-		var all []target
+		all := slices.Clone(s.kept)
 		for _, p := range s.panes {
 			all = append(all, p.target)
 		}
-		err := s.save(s.recoveryPath, all)
+		err := s.unreadable
+		if err == nil {
+			err = s.save(s.recoveryPath, all)
+		}
 		s.complete = err == nil
 		s.hasFile = s.hasFile || s.complete
 		s.mu.Lock()
@@ -200,8 +214,9 @@ func (s *Session) Restore(ctx context.Context) error {
 	if s.hasFile {
 		// If this fails, the file lists panes that are clean. Resetting those
 		// again later does no harm.
-		err := s.save(s.recoveryPath, left)
-		s.hasFile = len(left) > 0 || err != nil
+		all := slices.Concat(s.kept, left)
+		err := s.save(s.recoveryPath, all)
+		s.hasFile = len(all) > 0 || err != nil
 		s.complete = false // the next preview must list every pane again
 	}
 	return stillPainted(len(left))
@@ -212,9 +227,9 @@ func stillPainted(n int) error {
 	case 0:
 		return nil
 	case 1:
-		return fmt.Errorf("1 pane still shows preview colors. Run hexrex restore.")
+		return fmt.Errorf("1 pane still shows preview colors. Open HexRex again, or run hexrex restore.")
 	}
-	return fmt.Errorf("%d panes still show preview colors. Run hexrex restore.", n)
+	return fmt.Errorf("%d panes still show preview colors. Open HexRex again, or run hexrex restore.", n)
 }
 
 // ResetTerminal resets the colors of one terminal, such as the one that

@@ -122,11 +122,13 @@ type Library struct {
 	saved   map[string]Entry
 	drafts  map[string]Entry
 	damaged []string
+	newer   map[string]bool // files that only a later HexRex can read
 }
 
-// It moves damaged files aside and goes on.
+// It moves damaged files aside and goes on. It leaves files of a later HexRex
+// alone.
 func Open(stateDir string) (*Library, error) {
-	l := &Library{dir: filepath.Join(stateDir, store.MineDir)}
+	l := &Library{dir: filepath.Join(stateDir, store.MineDir), newer: map[string]bool{}}
 	var err, draftErr error
 	l.saved, err = l.read(l.dir, false)
 	l.drafts, draftErr = l.read(l.draftDir(), true)
@@ -156,9 +158,13 @@ func (l *Library) read(dir string, draft bool) (map[string]Entry, error) {
 			problems = errors.Join(problems, err)
 			continue
 		}
+		if store.IsNewer(b, fileVersion) {
+			l.newer[path] = true
+			continue
+		}
 		e, err := decode(b, id)
 		if err != nil {
-			aside := path + ".damaged"
+			aside := freeName(path + ".damaged")
 			if err := os.Rename(path, aside); err != nil {
 				problems = errors.Join(problems, err)
 			} else {
@@ -170,6 +176,16 @@ func (l *Library) read(dir string, draft bool) (map[string]Entry, error) {
 		out[id] = e
 	}
 	return out, problems
+}
+
+func freeName(path string) string {
+	name := path
+	for i := 2; ; i++ {
+		if _, err := os.Lstat(name); errors.Is(err, fs.ErrNotExist) || i > 1000 {
+			return name
+		}
+		name = fmt.Sprintf("%s-%d", path, i)
+	}
 }
 
 func readFile(path string) ([]byte, error) {
@@ -186,6 +202,18 @@ func readFile(path string) ([]byte, error) {
 }
 
 func (l *Library) Damaged() []string { return l.damaged }
+
+// Newer counts the files that only a later HexRex can read.
+func (l *Library) Newer() int { return len(l.newer) }
+
+func (l *Library) check(id string) error {
+	for _, dir := range []string{l.dir, l.draftDir()} {
+		if l.newer[filepath.Join(dir, id+".json")] {
+			return fmt.Errorf("part of this theme was %w", store.ErrNewer)
+		}
+	}
+	return nil
+}
 
 func (l *Library) List() []Entry {
 	l.mu.Lock()
@@ -221,6 +249,9 @@ func (l *Library) Saved(id string) (Entry, bool) {
 }
 
 func (l *Library) write(e Entry, dir string) error {
+	if err := l.check(e.ID); err != nil {
+		return err
+	}
 	b, err := encode(e)
 	if err != nil {
 		return err
@@ -256,6 +287,9 @@ func (l *Library) SaveDraft(e Entry) error {
 func (l *Library) deleteDraft(id string) error {
 	if !validID.MatchString(id) {
 		return fmt.Errorf("%.60q isn't one of your themes", id)
+	}
+	if err := l.check(id); err != nil {
+		return err
 	}
 	if err := store.RemoveFile(filepath.Join(l.draftDir(), id+".json")); err != nil {
 		return err
@@ -333,7 +367,10 @@ func Export(e Entry, path string, overwrite bool) error {
 			return err
 		}
 		_, err = f.Write(b.Bytes())
-		return errors.Join(err, f.Close())
+		if err = errors.Join(err, f.Close()); err != nil {
+			os.Remove(path) // half a theme is no use
+		}
+		return err
 	}
 	mode := fs.FileMode(0o644)
 	if info != nil {
