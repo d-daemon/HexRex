@@ -143,7 +143,7 @@ func TestEscGoesBack(t *testing.T) {
 
 func TestSavingFromSearch(t *testing.T) {
 	x := newList(t)
-	x.keys("/").typeText("grove").tick().rexEnter(false)
+	x.open("all").keys("/").typeText("grove").tick().rexEnter(false)
 	x.sees("Using Grove.")
 	x.want("the search is over", x.query+x.tab()+" "+x.current.ID, "all grove")
 	x.keys("esc")

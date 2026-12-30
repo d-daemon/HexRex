@@ -74,18 +74,18 @@ func TestOfferRow(t *testing.T) {
 
 func TestDownload(t *testing.T) {
 	h, f := newDownloads(t)
-	h.keys("/").typeText("aurora")
+	h.open("all").keys("/").typeText("aurora")
 	h.keys("down", "end", "enter", "y")
 	if f.fetched != 1 || h.overlay != nil {
 		t.Fatal("it didn't finish")
 	}
 	h.sees("Added 2 themes.")
 	h.want("search and highlight", h.query+" "+h.current.ID, "aurora aurora-day")
-	h.want("listed", h.listed(), "aurora-night aurora-day aurora-extra")
+	h.want("listed", h.listed(), "aurora-night aurora-extra aurora-day")
 	if strings.Contains(plain(h.screen()), "extra themes") {
 		t.Error("the offer is still there")
 	}
-	h.keys("end").sees("License unknown, Author of Aurora Extra, downloaded")
+	h.keys("home", "down").sees("License unknown, Author of Aurora Extra, downloaded")
 	h.keys("esc").sees("Twin (Cy)")
 
 	h.keys("/").typeText("aurora")
@@ -93,7 +93,7 @@ func TestDownload(t *testing.T) {
 	if h.overlay != nil {
 		t.Error("a built-in theme can't be deleted")
 	}
-	h.keys("end", "f", "x").sees("Delete Aurora Extra from HexRex?")
+	h.keys("home", "down", "f", "x").sees("Delete Aurora Extra from HexRex?")
 	h.keys("enter", "n")
 	if f.removed != 0 {
 		t.Error("only y may delete")

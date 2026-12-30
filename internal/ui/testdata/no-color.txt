@@ -21,4 +21,4 @@
  #c880a0 #c888a0 #c890a0 #c898a0 #c8a0a0 #c8a8a0                                
  No light version                                                               
  MIT, Author of Cinder                                                          
- ↑↓ browse  Enter use  Esc leave  / search  s light/dark  f favorite  c compare 
+ ↑↓ browse  Enter use  Esc leave  ←→ lists  / search  s light/dark  f favorite  

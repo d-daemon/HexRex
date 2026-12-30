@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -140,6 +141,9 @@ func (m *model) list(l layout) []string {
 		text := emptyText(m.tabs[m.active].ID)
 		if m.query != "" {
 			text = fmt.Sprintf("No themes match %q. Press Esc to clear.", m.query)
+			if slices.Max(m.counts) > 0 {
+				text = fmt.Sprintf("No match for %q in this list. Press ← or → to search the others.", m.query)
+			}
 		}
 		for i, line := range wrap(text, l.listW-2) {
 			if at := len(m.actions) + i; at < len(out) {
@@ -214,7 +218,7 @@ func (m *model) status(w int) string {
 	if m.note != "" {
 		return fit(" "+theme.CleanText(m.note), w)
 	}
-	hints := []string{"↑↓ browse", "Enter use", "Esc leave", "/ search", "s light/dark", "f favorite", "c compare", "? help"}
+	hints := []string{"↑↓ browse", "Enter use", "Esc leave", "←→ lists", "/ search", "s light/dark", "f favorite", "c compare", "? help"}
 	keep := 2
 	switch {
 	case m.overlay != nil:
@@ -223,12 +227,12 @@ func (m *model) status(w int) string {
 			hints = append(hints, o.hints()...)
 		}
 	case m.isOwnTab():
-		hints = []string{"↑↓ browse", "Enter use", "Esc leave", "e edit", "R rename", "x export", "d delete", "? help"}
+		hints = []string{"↑↓ browse", "Enter use", "Esc leave", "←→ lists", "e edit", "R rename", "x export", "d delete", "? help"}
 		if m.query != "" {
 			hints[2] = "Esc clear"
 		}
 	case m.typing:
-		hints, keep = []string{"Type to search", "↑↓ browse", "Esc clear"}, 2
+		hints, keep = []string{"Type to search", "↑↓ browse", "Esc clear", "←→ search other lists"}, 2
 	case m.query != "":
 		hints[2] = "Esc clear"
 	}

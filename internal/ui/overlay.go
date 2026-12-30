@@ -34,9 +34,9 @@ func (help) View(int, int) string {
 	return strings.Join([]string{
 		"",
 		" " + style(bold, "Keys"),
-		" ↑ ↓ PgUp PgDn    Move and preview",
-		" Tab, Shift-Tab   Next or previous tab",
-		" /                Search all themes by name or author",
+		" ↑ ↓ PgUp PgDn    Move and preview. ↑ at the top goes to the end",
+		" ← →, Tab         Previous or next list",
+		" /                Search this list. ← → search the others",
 		" Enter            Use this theme now",
 		" s                Set it for light or dark mode only",
 		" f                Add or remove a favorite",

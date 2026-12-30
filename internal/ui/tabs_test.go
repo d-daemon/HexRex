@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	tea "charm.land/bubbletea/v2"
+
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
@@ -35,6 +37,19 @@ func TestTabKeysWrapAndRemember(t *testing.T) {
 	h.want("Popular Dark remembers", h.current.ID, "east")
 	h.keys("tab", "tab")
 	h.want("All remembers", h.current.ID, "aurora-night")
+}
+
+func TestArrowsChangeTheList(t *testing.T) {
+	h := newHarness(t)
+	h.keys("right")
+	h.want("right", h.tab(), "popular-light")
+	h.keys("left", "left")
+	h.want("left goes around too", h.tab(), "recent")
+	h.keys("up", "down") // an empty list
+	h.keys("right", "up")
+	h.want("up at the top", h.current.ID, "east")
+	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
+	h.want("the wheel stops at the end", h.current.ID, "east")
 }
 
 // Every step between a dark and a light theme flashes the whole tab.
@@ -137,17 +152,20 @@ func TestMoving(t *testing.T) {
 		}
 		h.sees("> ")
 	}
-	at("up", 0)
 	at("pgup", 0)
 	at("j", 1)
 	at("k", 0)
 	at("pgdown", 6)
 	at("pgdown", 11)
-	at("down", 11)
+	at("pgdown", 11)
 	at("pgup", 5)
 	at("end", 11)
 	at("up", 10)
 	at("home", 0)
+	at("up", 11) // around the ends
+	at("down", 0)
+	at("k", 11)
+	at("j", 0)
 }
 
 func TestRowsAreSafe(t *testing.T) {

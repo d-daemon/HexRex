@@ -37,8 +37,14 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		return m.quit()
 	case "up", "k":
+		if m.cur == 0 {
+			return move(last)
+		}
 		return move(m.cur - 1)
 	case "down", "j":
+		if m.cur >= last {
+			return move(0)
+		}
 		return move(m.cur + 1)
 	case "pgup":
 		return move(m.cur - rows)
@@ -48,12 +54,12 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		return move(0)
 	case "end":
 		return move(last)
-	case "tab":
+	case "tab", "right":
 		return m.openTab((m.active + 1) % len(m.tabs))
-	case "shift+tab":
+	case "shift+tab", "left":
 		return m.openTab((m.active + len(m.tabs) - 1) % len(m.tabs))
 	case "/":
-		return m.startSearch()
+		m.typing = true // in this list; Left and Right search the others
 	case "f":
 		return m.toggleFavorite()
 	case "s":
@@ -121,7 +127,8 @@ func (m *model) click(x, y int) tea.Cmd {
 		return nil
 	}
 	if y == 1 {
-		return m.startSearch()
+		m.typing = true
+		return nil
 	}
 	row := m.top + y - l.listY
 	if x < l.listX || x >= l.listX+l.listW || y < l.listY || y >= l.listY+l.rows || row >= len(m.themes)+len(m.actions) {

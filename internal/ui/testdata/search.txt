@@ -1,7 +1,7 @@
- Popular Dark   Popular Light  \x1b[34;7m All 2 \x1b[m  Light   Dark   Favorites   Recent       
+\x1b[34;7m Popular Dark 1 \x1b[m  Popular Light   All   Light   Dark   Favorites   Recent       
 \x1b[1m Search: \x1b[maurora                                                                 
 \x1b[34;7m> Aurora Night                                                                  \x1b[m
-  Aurora Day                                                                  ☼ 
+                                                                                
                                                                                 
                                                                                 
                                                                                 
@@ -21,4 +21,4 @@
  text \x1b[31mred\x1b[m \x1b[32mgreen\x1b[m \x1b[33myellow\x1b[m \x1b[34mblue\x1b[m \x1b[35mmagenta\x1b[m \x1b[36mcyan\x1b[m                                        
  Light version: Aurora Day                                                      
  MIT, Author of Aurora Night                                                    
- Type to search  ↑↓ browse  Esc clear                                           
+ Type to search  ↑↓ browse  Esc clear  ←→ search other lists                    

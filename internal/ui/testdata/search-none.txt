@@ -1,4 +1,4 @@
- Popular Dark   Popular Light  \x1b[34;7m All 0 \x1b[m  Light   Dark   Favorites   Recent       
+\x1b[34;7m Popular Dark 0 \x1b[m  Popular Light   All   Light   Dark   Favorites   Recent       
 \x1b[1m Search: \x1b[mxyz                                                                    
  No themes match "xyz". Press Esc to clear.                                     
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
- Type to search  ↑↓ browse  Esc clear                                           
+ Type to search  ↑↓ browse  Esc clear  ←→ search other lists                    

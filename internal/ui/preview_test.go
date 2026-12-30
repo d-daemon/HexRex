@@ -15,9 +15,9 @@ import (
 func TestOpeningChangesNothing(t *testing.T) {
 	h := newHarness(t)
 	h.screen()
-	h.keys("up", "home", "?", "esc")
+	h.keys("home", "?", "esc")
 	h.want("calls", h.fake.calls(), "")
-	h.keys("down", "down", "end", "end", "down")
+	h.keys("down", "down", "end", "end")
 	h.want("one call per new highlight", h.fake.calls(), "show cinder, show east")
 }
 
@@ -49,7 +49,7 @@ func TestCompareWithASlowRestore(t *testing.T) {
 	_, slow := h.Update(press("c"))
 	done := make(chan tea.Msg)
 	go func() { done <- slow() }()
-	h.keys("down", "down")
+	h.keys("home", "end") // two moves, and only the last one counts
 	h.want("nothing shows during a restore", h.fake.calls(), "show cinder")
 	close(h.fake.hold)
 	h.send(<-done)

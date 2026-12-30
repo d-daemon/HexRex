@@ -44,19 +44,13 @@ func buildTabs(c *catalog.Catalog, s *store.Store) []tab {
 	}
 	// Favorites may no longer be in the catalog, so these search their own list.
 	within := func(list func() []theme.Theme) func(string) []theme.Theme {
-		return func(q string) []theme.Theme { return catalog.Match(list(), q) }
+		return func(q string) []theme.Theme { return darkFirst(catalog.Match(list(), q)) }
 	}
 	return []tab{
 		// Dark and light are apart, because every step between them flashes.
 		{ID: "popular-dark", Title: "Popular Dark", Themes: popular(catalog.DarkOnly)},
 		{ID: "popular-light", Title: "Popular Light", Themes: popular(catalog.LightOnly)},
-		{ID: allTab, Title: "All", Themes: func(q string) []theme.Theme {
-			all := c.Search(q, catalog.Filter{})
-			if q == "" {
-				all = darkFirst(all)
-			}
-			return all
-		}},
+		{ID: allTab, Title: "All", Themes: func(q string) []theme.Theme { return darkFirst(c.Search(q, catalog.Filter{})) }},
 		{ID: "light", Title: "Light", Themes: search(catalog.LightOnly)},
 		{ID: "dark", Title: "Dark", Themes: search(catalog.DarkOnly)},
 		{ID: favoritesTab, Title: "Favorites", Themes: within(s.Favorites)},
@@ -66,7 +60,7 @@ func buildTabs(c *catalog.Catalog, s *store.Store) []tab {
 
 func isPopular(id string) bool { return strings.HasPrefix(id, "popular-") }
 
-// darkFirst keeps the order otherwise. It leaves one flash in a list, where
+// darkFirst keeps the order otherwise, also in a search. It leaves one flash in a list, where
 // a mixed one has hundreds.
 func darkFirst(themes []theme.Theme) []theme.Theme {
 	var dark, light []theme.Theme

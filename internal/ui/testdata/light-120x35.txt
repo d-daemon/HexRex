@@ -32,4 +32,4 @@
 │                                                    │                                                                 │
 │                                                    │                                                                 │
 └────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────┘
- ↑↓ browse  Enter use  Esc leave  / search  s light/dark  f favorite  c compare  ? help                                 
+ ↑↓ browse  Enter use  Esc leave  ←→ lists  / search  s light/dark  f favorite  c compare  ? help                       

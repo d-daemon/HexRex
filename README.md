@@ -43,9 +43,9 @@ Open Rex's command palette and choose **HexRex: Browse Themes**.
 
 | Key | Does |
 |---|---|
-| `↑` `↓` or `j` `k` | move through the themes |
-| `Tab` | next list: popular dark, popular light, all, light, dark, favorites, recent, mine |
-| `/` | search by name or author. From a popular list, this searches all themes |
+| `↑` `↓` or `j` `k` | move through the themes. `↑` at the top goes to the end, and `↓` at the end goes to the top |
+| `←` `→` or `Shift`+`Tab` `Tab` | previous or next list: popular dark, popular light, all, light, dark, favorites, recent, mine |
+| `/` | search the current list by name or author. `←` and `→` search the other lists |
 | `Enter` | use this theme now |
 | `s` | set it for light or dark mode only |
 | `f` | add to favorites, or remove |

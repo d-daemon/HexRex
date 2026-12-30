@@ -9,4 +9,4 @@
 ──────────────────────────────────────────────────
  \x1b[1mEast\x1b[m                            \x1b[48;2;200;120;160m  \x1b[48;2;200;128;160m  \x1b[48;2;200;136;160m  \x1b[48;2;200;144;160m  \x1b[48;2;200;152;160m  \x1b[48;2;200;160;160m  \x1b[48;2;200;168;160m  \x1b[48;2;200;176;160m  \x1b[m 
  No light version. MIT, Author of East            
- ↑↓ browse  Enter use  Esc leave  / search        
+ ↑↓ browse  Enter use  Esc leave  ←→ lists        

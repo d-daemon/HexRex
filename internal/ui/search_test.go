@@ -55,8 +55,8 @@ func TestTypingIsText(t *testing.T) {
 		h.keys("backspace")
 	}
 	h.want("empty", h.query, "")
-	h.typeText("aurora")
-	h.keys("down", "j", "k", "k")
+	h.open("all").typeText("aurora")
+	h.keys("down", "j", "j", "k")
 	h.want("an arrow stops typing", h.query+" "+h.current.ID, "aurora aurora-night")
 	h.keys("/").typeText(" d")
 	h.want("typing again", h.query+" "+h.listed(), "aurora d aurora-day")
@@ -67,7 +67,7 @@ func TestSearchCountsAndTabs(t *testing.T) {
 	h.keys("/").typeText("aurora")
 	h.sees(" Popular Dark 1   Popular Light 1   All 2   Light 1   Dark 1   Favorites 0   Recent 0")
 	h.keys("tab")
-	h.want("the search goes along", h.tab()+": "+h.listed(), "light: aurora-day")
+	h.want("the search goes along", h.tab()+": "+h.listed(), "popular-light: aurora-day")
 }
 
 func TestPaste(t *testing.T) {
@@ -109,7 +109,8 @@ func TestStoredTabsSearchLikeTheCatalog(t *testing.T) {
 	}
 }
 
-func TestSearchFromPopularCoversEverything(t *testing.T) {
+// Moving to All would mix dark and light themes, which is hard on the eyes.
+func TestSearchStaysInTheList(t *testing.T) {
 	for name, start := range map[string]func(*harness){
 		"key":   func(h *harness) { h.keys("/") },
 		"click": func(h *harness) { h.send(click(12, 1)) },
@@ -119,16 +120,44 @@ func TestSearchFromPopularCoversEverything(t *testing.T) {
 		h.sees("Search: press / and type a name")
 		calls := h.fake.calls()
 		start(h)
-		h.want(name+" opens All at the same theme", h.tab()+" "+h.current.ID, "all cinder")
-		h.want("without a new preview", h.fake.calls(), calls)
-		h.typeText("grove") // not a popular one
-		h.want("found", h.listed(), "grove")
-		h.want("previewed", h.current.ID, "grove")
+		h.want(name+" changes nothing yet", h.tab()+" "+h.current.ID+h.fake.calls(), "popular-dark cinder"+calls)
+		h.typeText("aur")
+		h.want("only this list", h.tab()+": "+h.listed(), "popular-dark: aurora-night")
+		h.keys("right")
+		h.want("the next list", h.tab()+": "+h.listed(), "popular-light: aurora-day")
+		h.typeText("ora n")
+		h.want("typing continues there", h.query+": "+h.listed(), "aurora n: ")
+		h.send(resize(80, 24))
+		h.sees(`No match for "aurora n" in this list. Press ← or → to search the others.`)
+		h.keys("left")
+		h.want("and back", h.tab()+": "+h.listed(), "popular-dark: aurora-night")
 	}
 	h := newHarness(t)
 	h.open("light").keys("/").typeText("dune")
-	h.want("other tabs search themselves", h.tab()+" "+h.listed(), "light dune")
 	if c := h.View().Cursor; c == nil || c.Position.X != len(" Search: dune") || c.Position.Y != 1 {
 		t.Errorf("cursor: %+v", c)
+	}
+}
+
+func TestSearchResultsDontFlash(t *testing.T) {
+	h := newHarness(t)
+	for _, th := range h.deps.Catalog.All() {
+		h.favorite(th.ID)
+		h.st.AddRecent(th)
+	}
+	for _, id := range []string{"all", "favorites", "recent"} {
+		for _, q := range []string{"", "a", "author"} {
+			h.open(id)
+			h.run(h.search(q))
+			changes := 0
+			for i := 1; i < len(h.themes); i++ {
+				if h.themes[i].Light != h.themes[i-1].Light {
+					changes++
+				}
+			}
+			if changes != 1 {
+				t.Errorf("%s, %q: %d changes between dark and light", id, q, changes)
+			}
+		}
 	}
 }

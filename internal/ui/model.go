@@ -348,22 +348,10 @@ func (m *model) toggleCompare() tea.Cmd {
 }
 
 func (m *model) openTab(i int) tea.Cmd {
-	m.active, m.typing = i, false
+	m.active = i // a search goes along, and typing can continue
 	m.reload()
 	m.top = 0
 	return m.find(m.marks[m.tabs[i].ID], 0)
-}
-
-// startSearch searches every theme, not only the short popular lists.
-func (m *model) startSearch() tea.Cmd {
-	m.typing = true
-	if !isPopular(m.tabs[m.active].ID) {
-		return nil
-	}
-	m.active = slices.IndexFunc(m.tabs, func(t tab) bool { return t.ID == allTab })
-	m.reload()
-	m.top = 0
-	return m.find(m.current.ID, 0)
 }
 
 func (m *model) search(q string) tea.Cmd {
