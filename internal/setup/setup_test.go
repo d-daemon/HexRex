@@ -819,3 +819,33 @@ func TestStateDirs(t *testing.T) {
 		t.Error(got)
 	}
 }
+
+// The plugin accepts ~ in bin, so a block with it isn't broken.
+func TestHomeShortcutInTheBlock(t *testing.T) {
+	w := newWorld(t, "a\n")
+	w.setup(yes)
+	w.write(w.cfg, strings.Replace(w.read(w.cfg), `bin = "`+w.env.Home, `bin = "~`, 1), 0o640)
+	before := w.read(w.cfg)
+	w.out.Reset()
+	if err := w.setup(yes); err != nil || w.read(w.cfg) != before {
+		t.Errorf("setup changed it: %v\n%s", err, w.out)
+	}
+	if strings.Contains(w.out.String(), "Rex uses the copy at") {
+		t.Errorf("it's the same copy:\n%s", w.out)
+	}
+	w.cli.server = []string{"hexrex"}
+	if !Doctor(context.Background(), w.env, w.cli, w.rex) {
+		t.Errorf("doctor:\n%s", w.out)
+	}
+}
+
+func TestUninstallNamesEveryKeptFolder(t *testing.T) {
+	w := newWorld(t, "a\n")
+	w.setup(yes)
+	w.write(w.cfg, strings.Replace(w.read(w.cfg), `/hexrex" })`, `/hexrex", state_dir = "~/own" })`, 1), 0o640)
+	w.write(filepath.Join(w.env.Home, "own", "state.json"), `{"version":1}`, 0o600)
+	if err := w.uninstall(yes); err != nil {
+		t.Fatal(err)
+	}
+	w.says("are kept in ~/own.")
+}

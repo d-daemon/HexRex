@@ -42,6 +42,14 @@ func (e Env) short(path string) string {
 	return rex.CleanLine(path)
 }
 
+// full replaces ~ at the start of a path, as the plugin does.
+func (e Env) full(path string) string {
+	if path == "~" || strings.HasPrefix(path, "~/") {
+		return e.Home + path[1:]
+	}
+	return path
+}
+
 func (e Env) say(format string, args ...any) {
 	fmt.Fprintln(e.Out, rex.CleanLine(fmt.Sprintf(format, args...)))
 }

@@ -168,12 +168,12 @@ func (b *block) moveTo(install Install) (lines []string, ok bool) {
 }
 
 // missing returns the first file of the block that's gone, or "".
-func (b *block) missing() string {
+func (b *block) missing(env Env) string {
 	for _, path := range []string{b.programPath(), b.pluginPath()} {
 		if path == "" {
 			continue
 		}
-		if _, err := os.Stat(path); errors.Is(err, fs.ErrNotExist) {
+		if _, err := os.Stat(env.full(path)); errors.Is(err, fs.ErrNotExist) {
 			return path
 		}
 	}

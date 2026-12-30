@@ -171,7 +171,7 @@ func pluginChecks(env Env, found Loaded, haveRex bool, say func(level, string, .
 		}
 		say(warn, "HexRex is loaded twice", fixes...)
 	case found.Block != nil:
-		if gone := found.Block.missing(); gone != "" {
+		if gone := found.Block.missing(env); gone != "" {
 			say(bad, "Rex loads HexRex from a file that is missing: "+env.short(gone), "Run: hexrex setup")
 			break
 		}

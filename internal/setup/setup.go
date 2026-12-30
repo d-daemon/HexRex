@@ -31,13 +31,13 @@ func Setup(ctx context.Context, env Env, cli RexCLI, o Options) error {
 	}
 	gone := "" // a file that the block needs, if it was deleted or moved
 	if found.Block != nil {
-		gone = found.Block.missing()
+		gone = found.Block.missing(env)
 	}
 	switch {
 	case gone != "":
 	case found.Block != nil:
 		env.say("HexRex is already set up in %s, at line %d. Nothing was changed.", env.short(cfg.Path), found.Block.first)
-		uses := found.Block.programPath()
+		uses := env.full(found.Block.programPath())
 		if in, err := FindInstall(env); err == nil && uses != "" && realFolder(uses) != realFolder(in.Program) {
 			env.say("Rex uses the copy at %s. To use this one instead, run uninstall and then setup from %s", env.short(uses), env.short(in.Program))
 		}

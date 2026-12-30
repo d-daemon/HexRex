@@ -157,8 +157,18 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 	listLeftThemes(ctx, env, c, dir) // before the files it compares with go
 	if o.Purge {
 		failed = errors.Join(failed, purge(env, dir, doomed, keepRecovery))
-	} else if _, err := os.Stat(dir); err == nil {
-		env.say("Your favorites and own themes are kept in %s. To delete them too, run: hexrex uninstall --purge", env.short(dir))
+	} else {
+		for i, kept := range dirs {
+			if _, err := os.Stat(kept); err != nil {
+				continue
+			}
+			env.say("Your favorites and own themes are kept in %s. To delete them too, run:", env.short(kept))
+			if i == 0 {
+				env.say("  hexrex uninstall --purge")
+			} else {
+				env.say("  HEXREX_STATE_DIR=%s hexrex uninstall --purge", shellQuote(kept))
+			}
+		}
 	}
 	if in, err := FindInstall(env); err == nil && in.Homebrew {
 		env.say("Last step: brew uninstall hexrex")

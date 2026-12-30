@@ -340,3 +340,21 @@ func TestRestoreLooksInEveryFolder(t *testing.T) {
 		t.Error("it claims to have restored something")
 	}
 }
+
+func TestFilesOfANewerVersion(t *testing.T) {
+	s := newSandbox(t, "exit 1\n")
+	file := filepath.Join(s.state, "state.json")
+	os.MkdirAll(s.state, 0o700)
+	os.WriteFile(file, []byte(`{"version":2}`), 0o600)
+	x := startOn(t, s.command())
+	x.waitFor("A newer HexRex saved your favorites")
+	x.master.WriteString("\x1b[C") // another list, which HexRex would remember
+	x.waitFor("Catppuccin Latte")
+	x.master.WriteString("\x1b")
+	if code := x.exit(); code != 0 {
+		t.Errorf("exit code %d", code)
+	}
+	if b, _ := os.ReadFile(file); string(b) != `{"version":2}` {
+		t.Errorf("the file is now %s", b)
+	}
+}

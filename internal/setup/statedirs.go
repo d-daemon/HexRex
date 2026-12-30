@@ -4,7 +4,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
-	"strings"
 
 	"github.com/d-daemon/hexrex/internal/store"
 )
@@ -31,11 +30,7 @@ func StateDirs(env Env) ([]string, error) {
 	}
 	if cfg, err := FindConfig(env); err == nil {
 		for _, m := range stateOption.FindAllStringSubmatch(withoutComments(string(cfg.Data)), -1) {
-			dir := m[1] + m[2]
-			if dir == "~" || strings.HasPrefix(dir, "~/") {
-				dir = env.Home + dir[1:]
-			}
-			add(dir)
+			add(env.full(m[1] + m[2]))
 		}
 	}
 	if env.Home != "" {
