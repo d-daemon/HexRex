@@ -5,7 +5,7 @@ name: Theme updates
 
 on:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "37 4 * * 0" # Sunday 04:37 UTC, a quiet time. GitHub delays or drops jobs when busy, mostly on the hour
   workflow_dispatch:
 
 permissions:
