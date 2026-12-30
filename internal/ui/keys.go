@@ -66,7 +66,11 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 		if e, own := m.own(); own && e.Draft && m.isOwnTab() {
 			return nil
 		}
-		if t, ok := m.selected(); ok && !m.quick.working {
+		if t, ok := m.selected(); ok {
+			if m.quick.working {
+				m.note = m.stillSaving()
+				return nil
+			}
 			var cmd tea.Cmd
 			m.overlay, cmd = m.openSave(t)
 			return cmd

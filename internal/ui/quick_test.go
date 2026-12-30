@@ -227,3 +227,18 @@ func TestTakenWhileMovingOn(t *testing.T) {
 		t.Error("nothing is on offer now")
 	}
 }
+
+// Checking a save can take seconds, and any key clears the line that says so.
+func TestKeysWhileSaving(t *testing.T) {
+	x := newList(t)
+	x.tick()
+	os.Remove(x.file())
+	x.Update(quickWatchMsg{x.quick.seq}) // Rex took it, and the check isn't done
+	x.keys("enter").sees("Saving…")      // still held down
+	for _, k := range []string{"s", "enter"} {
+		x.keys("down", k).sees("Still saving Aurora Night. Try again in a moment.")
+		if x.overlay != nil {
+			t.Error("a second save could mix with the first")
+		}
+	}
+}

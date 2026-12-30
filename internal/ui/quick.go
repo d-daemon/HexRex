@@ -14,6 +14,8 @@ import (
 const (
 	offerDelay = 80 * time.Millisecond // so scrolling doesn't write a file per theme
 	stateAge   = 10 * time.Second      // read Rex's settings again after this
+
+	savingNote = "Saving…"
 )
 
 // quickSave keeps the highlighted theme on offer to the plugin, so that one
@@ -187,7 +189,11 @@ func (m *model) quickOffer() tea.Cmd {
 func (m *model) quickEnter(t theme.Theme) tea.Cmd {
 	q := &m.quick
 	switch {
+	case q.working && sameTheme(t, q.theme): // likely a held Enter
+		m.note = savingNote
+		return nil
 	case q.working:
+		m.note = m.stillSaving()
 		return nil
 	case q.saved != nil:
 		m.note = theme.CleanText(t.Name) + " is already your current theme."
@@ -205,6 +211,11 @@ func (m *model) quickEnter(t theme.Theme) tea.Cmd {
 	}
 	m.note = "Press Enter again to use " + theme.CleanText(t.Name) + "."
 	return nil
+}
+
+// stillSaving says why another save has to wait.
+func (m *model) stillSaving() string {
+	return "Still saving " + theme.CleanText(m.quick.theme.Name) + ". Try again in a moment."
 }
 
 // quickTaken checks what became of an offer that the plugin took.
@@ -233,7 +244,7 @@ type quickDirectMsg struct {
 }
 
 func (m *model) quickConfirm(t theme.Theme, step save.Request, apply bool) tea.Cmd {
-	m.note = "Saving…"
+	m.note = savingNote
 	client, st := m.deps.Rex, m.deps.Store
 	return func() tea.Msg {
 		out := quickResultMsg{t: t, step: step}
