@@ -75,7 +75,8 @@ func (c *client) PanesInWindow(ctx context.Context, session, window string) ([]P
 		}()
 	}
 	wg.Wait()
-	if err := ctx.Err(); err != nil {
+	// If time ran out, the panes found so far are still good.
+	if err := ctx.Err(); errors.Is(err, context.Canceled) {
 		return nil, err
 	}
 	return panes, nil

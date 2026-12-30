@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -17,6 +18,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/preview"
 	"github.com/d-daemon/hexrex/internal/rex"
 	"github.com/d-daemon/hexrex/internal/save"
+	"github.com/d-daemon/hexrex/internal/setup"
 	"github.com/d-daemon/hexrex/internal/store"
 	"github.com/d-daemon/hexrex/internal/theme"
 	"github.com/d-daemon/hexrex/internal/ui"
@@ -72,6 +74,9 @@ func browse(stdout, stderr io.Writer) int {
 	if d := st.Damaged(); d != "" {
 		notices = append(notices, "Your saved favorites were damaged. The old file is "+d)
 	}
+	if st.Newer() {
+		notices = append(notices, "A newer HexRex saved your favorites. Update HexRex to see and change them.")
+	}
 	client, rexErr := rex.New(rex.Options{ClientID: os.Getenv("HEXREX_CLIENT"), OwnBlock: os.Getenv("REX_BLOCK")})
 	ctx := context.Background()
 	if err := preview.Recover(ctx, recoveryPath(st)); err != nil {
@@ -98,6 +103,9 @@ func browse(stdout, stderr io.Writer) int {
 	}
 	if d := own.Damaged(); len(d) > 0 {
 		notices = append(notices, "A theme of yours was damaged. The old file is "+d[0])
+	}
+	if own != nil && own.Newer() > 0 {
+		notices = append(notices, "A newer HexRex made some of your themes. Update HexRex to see them.")
 	}
 	var panes []rex.Pane
 	if rexErr == nil {
@@ -134,13 +142,33 @@ func restore(stdout, stderr io.Writer) int {
 		return code
 	}
 	defer unlock()
-	err := preview.Recover(context.Background(), recoveryPath(st))
+	path := recoveryPath(st)
+	_, statErr := os.Lstat(path)
+	found := !errors.Is(statErr, fs.ErrNotExist)
+	err := preview.Recover(context.Background(), path)
+	home, _ := os.UserHomeDir()
+	dirs, dirsErr := setup.StateDirs(setup.Env{Home: home, Getenv: os.Getenv})
+	err = errors.Join(err, dirsErr)
+	for _, dir := range dirs {
+		if dir == st.Dir() {
+			continue
+		}
+		more, moreErr := setup.RestoreIn(context.Background(), dir)
+		found, err = found || more, errors.Join(err, moreErr)
+	}
 	// HexRex may have been started by hand in this very pane.
 	if out, ok := terminal(stdout); ok {
 		err = errors.Join(err, preview.ResetTerminal(out))
 	}
 	if err != nil {
 		return fail(stderr, err)
+	}
+	if !found {
+		fmt.Fprintln(stdout, "No other pane has leftover preview colors, as far as HexRex knows. It looked in:")
+		for _, dir := range dirs {
+			fmt.Fprintln(stdout, "  "+rex.CleanLine(dir))
+		}
+		return exitOK
 	}
 	fmt.Fprintln(stdout, "Pane colors are back to your Rex theme.")
 	return exitOK

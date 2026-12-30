@@ -2,9 +2,13 @@ package setup
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
+	"io/fs"
+	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -106,6 +110,18 @@ func findBlock(data []byte) (*block, error) {
 	return b, nil
 }
 
+func (b *block) replace(data []byte, lines []string) []byte {
+	old, nl := data[b.from:b.to], "\n"
+	if bytes.Contains(old, []byte("\r\n")) {
+		nl = "\r\n"
+	}
+	text := strings.Join(lines, nl)
+	if bytes.HasSuffix(old, []byte("\n")) {
+		text += nl
+	}
+	return slices.Concat(data[:b.from], []byte(text), data[b.to:])
+}
+
 func removeBlock(data []byte, b *block) []byte {
 	before, after := data[:b.from], data[b.to:]
 	cut := bytes.TrimSuffix(bytes.TrimSuffix(before, []byte("\n")), []byte("\r"))
@@ -118,8 +134,51 @@ func removeBlock(data []byte, b *block) []byte {
 
 var (
 	dofilePath  = regexp.MustCompile(`dofile, "([^"\\]+)"`)
+	program     = regexp.MustCompile(`\bbin = "([^"\\]+)"`)
 	requirePath = regexp.MustCompile(`package\.path = "([^"\\?]+)\?\.lua;"[^\n]*\n.*require, "([^"\\]+)"`)
 )
+
+func (b *block) programPath() string {
+	if m := program.FindStringSubmatch(strings.Join(b.lines, "\n")); m != nil {
+		return m[1]
+	}
+	return ""
+}
+
+// moveTo returns the lines with the paths of another install, and keeps
+// everything else, such as options. ok is false if someone changed the lines
+// too much for that.
+func (b *block) moveTo(install Install) (lines []string, ok bool) {
+	text := strings.Join(b.lines, "\n")
+	put := func(re *regexp.Regexp, group int, value string) {
+		if m := re.FindStringSubmatchIndex(text); m != nil {
+			quoted := luaString(value)
+			text = text[:m[2*group]] + quoted[1:len(quoted)-1] + text[m[2*group+1]:]
+		}
+	}
+	dir, file := filepath.Split(install.Plugin)
+	put(program, 1, install.Program)
+	put(dofilePath, 1, install.Plugin)
+	if !strings.ContainsAny(dir, "?;") {
+		put(requirePath, 1, dir)
+		put(requirePath, 2, strings.TrimSuffix(file, ".lua"))
+	}
+	b = &block{lines: strings.Split(text, "\n")}
+	return b.lines, b.pluginPath() == install.Plugin && b.programPath() == install.Program
+}
+
+// missing returns the first file of the block that's gone, or "".
+func (b *block) missing() string {
+	for _, path := range []string{b.programPath(), b.pluginPath()} {
+		if path == "" {
+			continue
+		}
+		if _, err := os.Stat(path); errors.Is(err, fs.ErrNotExist) {
+			return path
+		}
+	}
+	return ""
+}
 
 func (b *block) pluginPath() string {
 	text := strings.Join(b.lines, "\n")

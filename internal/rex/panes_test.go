@@ -1,6 +1,7 @@
 package rex
 
 import (
+	"context"
 	"fmt"
 	"reflect"
 	"strings"
@@ -126,5 +127,19 @@ func TestPanesAreLookedUpTogether(t *testing.T) {
 	// One at a time, eight lookups would take at least 1.6 seconds.
 	if d := elapsed(8); d > 1400*time.Millisecond {
 		t.Errorf("eight panes took %v", d)
+	}
+}
+
+func TestAHangingPaneDoesNotHideTheOthers(t *testing.T) {
+	f := newFakes(t)
+	f.blocks("s", block("block:hangs", "w", terminal, "placed"), block("block:good", "w", terminal, "placed"))
+	f.process("s", "block:hangs", reply{Out: `{"child":{"pid":5}}`, Delay: 10 * time.Second})
+	f.pane("s", "block:good", 24, "ttys009")
+	ctx, cancel := context.WithTimeout(context.Background(), 1500*time.Millisecond)
+	defer cancel()
+	got, err := f.client().PanesInWindow(ctx, "s", "w")
+	want := []Pane{{BlockID: "block:hangs"}, {"block:good", "/dev/ttys009", 24}}
+	if err != nil || !reflect.DeepEqual(got, want) {
+		t.Errorf("%+v, %v", got, err)
 	}
 }

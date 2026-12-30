@@ -305,7 +305,11 @@ func TestFailuresAtEachStep(t *testing.T) {
 func TestReload(t *testing.T) {
 	w := newWorld(t, "x\n")
 	w.cli.reloadErr = errors.New("no server")
-	if err := w.setup(yes); err == nil || !strings.Contains(err.Error(), "rex config reload") || !strings.Contains(w.read(w.cfg), startMark) {
+	if err := w.setup(yes); err != nil || !strings.Contains(w.read(w.cfg), startMark) {
+		t.Errorf("%v", err)
+	}
+	w.says("run this in it: rex config reload")
+	if err := w.uninstall(yes); err != nil || w.read(w.cfg) != "x\n" {
 		t.Errorf("%v", err)
 	}
 	w = newWorld(t, "x\n")
@@ -620,11 +624,12 @@ func TestDoctor(t *testing.T) {
 		"broken config":   {func(w *world) { w.write(w.cfg, "BROKEN\n"+w.read(w.cfg), 0o600) }, false, "fail  Rex config"},
 		"no config":       {func(w *world) { os.Remove(w.cfg); w.cli.server = nil }, false, "warn  There's no Rex config"},
 		"not loaded":      {func(w *world) { w.write(w.cfg, "x\n", 0o600); w.cli.server = nil }, false, "fail  Rex doesn't load the plugin"},
-		"plugin deleted":  {func(w *world) { os.RemoveAll(w.app + "/lua") }, false, "fail  The plugin file is missing"},
+		"plugin deleted":  {func(w *world) { os.RemoveAll(w.app + "/lua") }, false, "fail  Rex loads HexRex from a file that is missing"},
 		"twice, rexpkg":   {func(w *world) { w.write(w.cfg, w.read(w.cfg)+"require(\"rexpkg\")\n", 0o600); rexpkgLoader(w) }, true, "Rex uses the rexpkg copy, because it comes last"},
 		"twice, ours":     {func(w *world) { w.write(w.cfg, "require(\"rexpkg\")\n"+w.read(w.cfg), 0o600); rexpkgLoader(w) }, true, "Rex uses the copy from hexrex setup"},
 		"server lacks it": {func(w *world) { w.cli.server = nil }, true, "hasn't loaded the plugin yet"},
 		"versioned folder": {func(w *world) {
+			w.write(w.env.Home+"/Cellar/hexrex/1/bin/hexrex", "p", 0o755)
 			w.write(w.cfg, strings.ReplaceAll(w.read(w.cfg), "/Apps/hexrex/hexrex", "/Cellar/hexrex/1/bin/hexrex"), 0o600)
 		}, true, "warn  Your config names a versioned"},
 		"theme settings": {func(w *world) { w.rex.NoSlots = true }, true, "warn  Rex's theme settings"},
@@ -688,5 +693,129 @@ func TestBlockLoadsWithRequire(t *testing.T) {
 	old := &block{lines: []string{`  local ok, hexrex = pcall(dofile, "/x/lua/hexrex.lua")`}}
 	if old.pluginPath() != "/x/lua/hexrex.lua" {
 		t.Error("a block from an earlier version")
+	}
+}
+
+func TestSetupAfterAMove(t *testing.T) {
+	for name, gone := range map[string]string{"folder": "", "program": "hexrex", "plugin": "lua"} {
+		w := newWorld(t, "a\r\nb\r\n")
+		w.setup(yes)
+		custom := strings.Replace(w.read(w.cfg), `/hexrex" })`, `/hexrex", key = "cmd+shift+t" })`, 1) + "below\r\n"
+		w.write(w.cfg, custom, 0o640)
+		os.RemoveAll(filepath.Join(w.app, gone))
+		next := filepath.Join(w.env.Home, "New", "hexrex")
+		w.write(filepath.Join(next, "hexrex"), "program", 0o755)
+		w.write(filepath.Join(next, "lua", "hexrex.lua"), "works", 0o644)
+		w.env.Exe = filepath.Join(next, "hexrex")
+		w.out.Reset()
+		if err := w.setup(yes); err != nil {
+			t.Fatalf("%s: %v\n%s", name, err, w.out)
+		}
+		w.says("which is gone")
+		if got, want := w.read(w.cfg), strings.ReplaceAll(custom, w.app, next); got != want || w.cli.reloads != 2 {
+			t.Errorf("%s: got %q, want %q", name, got, want)
+		}
+	}
+	w := newWorld(t, "a\n")
+	w.setup(yes)
+	edited := strings.Replace(w.read(w.cfg), "pcall(require", "pcall(my_loader", 1)
+	edited = strings.Replace(edited, w.app+"/hexrex", "/gone/hexrex", 1)
+	w.write(w.cfg, edited, 0o640)
+	if err := w.setup(yes); err == nil || !strings.Contains(err.Error(), "edited by hand") || w.read(w.cfg) != edited {
+		t.Errorf("lines edited by hand: %v", err)
+	}
+}
+
+func TestSetupNamesTheOtherCopy(t *testing.T) {
+	w := newWorld(t, "a\n")
+	w.setup(yes)
+	w.says("Added.")
+	next := filepath.Join(w.env.Home, "New")
+	w.write(filepath.Join(next, "hexrex"), "program", 0o755)
+	w.write(filepath.Join(next, "lua", "hexrex.lua"), "works", 0o644)
+	w.env.Exe = filepath.Join(next, "hexrex")
+	if err := w.setup(yes); err != nil {
+		t.Error(err)
+	}
+	w.says("Rex uses the copy at ~/Apps/hexrex/hexrex.")
+}
+
+func TestPurgeWithADamagedFile(t *testing.T) {
+	w := newWorld(t, "a\n")
+	w.setup(yes)
+	dir := fillState(w)
+	w.write(filepath.Join(dir, "state.json"), "{", 0o600)
+	if err := w.uninstall(Options{Yes: true, Purge: true}); err != nil {
+		t.Error(err)
+	}
+	if left, err := os.ReadDir(dir); !os.IsNotExist(err) {
+		t.Errorf("left %v", left)
+	}
+}
+
+func TestHalfABackupIsRemoved(t *testing.T) {
+	w := newWorld(t, "a\n")
+	t.Cleanup(func() { atStep = func(string) error { return nil } })
+	atStep = func(step string) error {
+		if step == "backup written" {
+			return errors.New("disk full")
+		}
+		return nil
+	}
+	if err := w.setup(yes); err == nil || w.read(w.cfg) != "a\n" || len(backups(Config{Real: w.cfg})) != 0 {
+		t.Errorf("%v, backups %v", err, backups(Config{Real: w.cfg}))
+	}
+}
+
+func TestOnlyLoadingCounts(t *testing.T) {
+	for config, loads := range map[string]bool{
+		`folders = { "~/src/hexrex" }`: false, `hexrex_dir = 1`: false, `title = "hexrex"`: false,
+		`pcall(require, "hexrex")`: true, `dofile(home .. "/hexrex/lua/hexrex.lua")`: true, `local p = "/x/hexrex.lua"`: true, `hexrex.setup{}`: true,
+	} {
+		l, err := findLoaded(context.Background(), Config{Data: []byte(config)}, nil)
+		if err != nil || (l.Line > 0) != loads {
+			t.Errorf("%s: %+v %v", config, l, err)
+		}
+	}
+}
+
+func TestStateDirs(t *testing.T) {
+	w := newWorld(t, "x\n")
+	dirs := func() string {
+		d, err := StateDirs(w.env)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return strings.ReplaceAll(strings.Join(d, " "), w.env.Home, "~")
+	}
+	const usual = "~/.local/state/hexrex"
+	if got := dirs(); got != usual {
+		t.Error(got)
+	}
+	w.setup(yes)
+	w.write(w.cfg, strings.Replace(w.read(w.cfg), `/hexrex" })`, `/hexrex", state_dir = "~/own/" })`, 1)+"-- hexrex.setup{ state_dir = '/no' }\nother.setup{ state_dir = '/no' }\n", 0o640)
+	w.vars["XDG_STATE_HOME"] = w.env.Home + "/xdg"
+	if got := dirs(); got != "~/xdg/hexrex ~/own "+usual {
+		t.Error(got)
+	}
+
+	own := filepath.Join(w.env.Home, "own")
+	w.write(filepath.Join(own, "recovery.json"), `{"version":1,"panes":[]}`, 0o600)
+	w.cli.server = []string{"hexrex"}
+	w.out.Reset()
+	Doctor(context.Background(), w.env, w.cli, w.rex)
+	w.says("Run: hexrex restore")
+	w.says("Stored files: ~/own")
+	w.write(filepath.Join(own, "state.json"), `{"version":1}`, 0o600)
+	if err := w.uninstall(Options{Yes: true, Purge: true}); err != nil {
+		t.Fatal(err)
+	}
+	w.says("HEXREX_STATE_DIR='" + own + "' hexrex uninstall --purge")
+	if w.read(filepath.Join(own, "state.json")) == "" {
+		t.Error("another folder was purged without asking")
+	}
+	w.vars["HEXREX_STATE_DIR"] = own
+	if got := dirs(); got != "~/own" {
+		t.Error(got)
 	}
 }
