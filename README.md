@@ -29,13 +29,21 @@ hexrex setup
 
 **By hand**
 
-1. Download the archive for your Mac from [Releases](https://github.com/d-daemon/hexrex/releases): `arm64` for Apple silicon, `amd64` for Intel.
-2. Unpack it into a folder that will stay where it is, such as `~/Apps/hexrex`.
-3. Run `~/Apps/hexrex/hexrex setup`.
+Pick a folder that will stay where it is, such as `~/Apps/hexrex`. On an Intel Mac, replace `arm64` with `amd64`.
 
-To update, replace the folder's contents, then run `rex config reload`. To remove HexRex, run `hexrex uninstall` from that folder, then delete the folder. Add `--purge` to delete your favorites, downloaded themes and the themes you made too.
+```sh
+mkdir -p ~/Apps/hexrex
+curl -fL https://github.com/d-daemon/hexrex/releases/latest/download/hexrex_darwin_arm64.tar.gz | tar -xz -C ~/Apps/hexrex
+~/Apps/hexrex/hexrex setup
+```
+
+If you download the archive from [Releases](https://github.com/d-daemon/hexrex/releases) with a browser instead, macOS may refuse to open HexRex, because it isn't signed with an Apple developer certificate. The commands above avoid that. Each release also has a `checksums.txt`.
+
+To update, run the `curl` line again, then `rex config reload`. To remove HexRex, run `~/Apps/hexrex/hexrex uninstall`, then delete the folder. Add `--purge` to delete your favorites, downloaded themes and the themes you made too.
 
 `hexrex setup --dry-run` and `hexrex uninstall --dry-run` show what would change, and change nothing. If something seems wrong, run `hexrex doctor`.
+
+After installing by hand, type `~/Apps/hexrex/hexrex` wherever this page or HexRex says `hexrex`. If you moved the folder, or changed how you install HexRex, run `setup` again to update your Rex config.
 
 ## Use
 
@@ -61,8 +69,6 @@ If HexRex is ever killed and leaves its colors behind, open it again or run `hex
 `Enter` saves the theme and shows it right away. If Rex is in the other mode, HexRex switches Rex to light or dark, and it stays there. To follow macOS again, set Color Scheme to Auto in Rex Settings > Interface > Appearance.
 
 ## Make a theme
-
-*From version 0.2.*
 
 Press `n` and choose how to start. Every change shows in your panes right away.
 
@@ -105,7 +111,7 @@ if ok then pcall(hexrex.setup, { bin = "/path/to/hexrex", key = "cmd+shift+t" })
 
 Rex plugins aren't sandboxed, so here is everything HexRex touches.
 
-- **Reads** the list of panes in the current tab, and Rex's saved theme settings. `setup`, `uninstall` and `doctor` also read your Rex config.
+- **Reads** the list of panes in the current tab, Rex's saved theme settings, and whether macOS is in light or dark mode. `setup`, `uninstall` and `doctor` also read your Rex config.
 - **Writes** color codes to the terminals in the current tab during a preview, and its own files in `~/.local/state/hexrex`. Exporting a theme writes one file where you choose. `setup` and `uninstall` change your Rex config, after showing you the change and making a backup.
 - **Asks Rex** to import a theme, to change your light or dark theme, and to switch between light and dark mode if the theme wouldn't show otherwise. Only when you save.
 - **Runs** `rex`, `/bin/ps` and `/usr/bin/defaults`. The plugin's short notices use `/bin/sh` and `/bin/sleep`.

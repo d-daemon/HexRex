@@ -9,6 +9,9 @@ Do this on the oldest supported Rex (1.0.1) and on the newest preview. It change
 | Rex app and `rex --version` | |
 | macOS and processor | |
 
+- [ ] The repository is public. Until then, nobody else can download a release.
+- [ ] A beta tag, such as `v0.1.0-beta.1`, ran the release workflow. Its archives install from the address of that tag. `releases/latest` skips betas.
+- [ ] If the themes were updated, each new project has its copyright line in `data/licenses/theme-copyrights.txt`.
 - [ ] The full test suite passes on a Mac with Rex, including the plugin test.
 - [ ] Preview with a shell, Neovim, `less` and a coding agent open. No stray characters or distracting flicker.
 - [ ] Preview with one pane paused by Ctrl-S. HexRex doesn't freeze.
@@ -28,5 +31,6 @@ Do this on the oldest supported Rex (1.0.1) and on the newest preview. It change
 
 ## After publishing
 
+- [ ] Run the install commands from the README, exactly as written, in a clean macOS account.
 - [ ] Fill in the formula with `tools/release/formula.sh VERSION checksums.txt`, and update the tap. Full releases only.
 - [ ] Open the registry pull request with `packaging/rexpkg/plugin.json` and `recipe.json`. When it's merged, install with `rexpkg install hexrex` and add that to the README.
