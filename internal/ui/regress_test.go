@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/d-daemon/hexrex/internal/builder"
+	"github.com/d-daemon/hexrex/internal/mine"
 	"github.com/d-daemon/hexrex/internal/rex/rextest"
 	"github.com/d-daemon/hexrex/internal/theme"
 )
@@ -299,4 +300,53 @@ func TestSecondStepKeepsAChangeMadeInRex(t *testing.T) {
 	x.rexEnter(false)
 	x.slots("FAKE-1", "their-choice")
 	x.sees("Aurora Night is now your light theme.")
+}
+
+// After any edits, closing the editor or a signal must leave the work on disk
+// exactly as it was on the screen. Colors the user picked change only when they
+// edit that color, undo, or agree to it.
+func TestEditsAlwaysReachTheDisk(t *testing.T) {
+	keys := []string{"up", "down", "tab", "left", "right", "[", "]", "{", "}", "-", "=", ",", ".", "1", "3", "8", "enter", "l", "a", "r", "u", "U", "c", "f", "F", "m", "y", "n", "o", "tick"}
+	asks := map[string]bool{"u": true, "U": true, "y": true, "o": true, "enter": true}
+	for seed := range uint64(40) {
+		r := rand.New(rand.NewPCG(seed, 2))
+		x := newMaker(t)
+		saved, _ := x.deps.Catalog.ByID([]string{"aurora-night", "aurora-day", "faint"}[r.IntN(3)])
+		x.run(x.edit(saved))
+		e := x.ed()
+		var log []string
+		for range 60 {
+			k := keys[r.IntN(len(keys))]
+			before, slot := e.s.palette, e.slot()
+			log = append(log, k)
+			if k == "tick" {
+				x.tick()
+			} else {
+				x.keys(k)
+			}
+			for s, locked := range before.Locked {
+				if locked && builder.Slot(s) != slot && !asks[k] && e.s.palette.Colors[s] != before.Colors[s] {
+					t.Fatalf("seed %d: %s changed by itself after %q", seed, builder.Slot(s), log)
+				}
+			}
+		}
+		if _, editing := x.overlay.(*editor); !editing {
+			x.keys("esc")
+		}
+		want := e.now()
+		if seed%2 == 0 {
+			x.keys("esc")
+		} else if err := x.finish(time.Second); err != nil {
+			t.Fatal(err)
+		}
+		lib, err := mine.Open(x.st.Dir())
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, ok := lib.Get(want.ID)
+		changed := want.Palette != e.base.Palette || want.AutoFill != e.base.AutoFill
+		if ok != changed || ok && (got.Palette != want.Palette || got.AutoFill != want.AutoFill) {
+			t.Fatalf("seed %d: on disk %v, changed %v, or different colors, after %q", seed, ok, changed, log)
+		}
+	}
 }
