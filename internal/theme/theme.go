@@ -22,13 +22,13 @@ type Theme struct {
 	SelectionBG RGB         `json:"selection_bg"`
 	SelectionFG RGB         `json:"selection_fg"`
 	ANSI        [16]RGB     `json:"ansi"`
-	Extra       map[int]RGB `json:"extra,omitempty"` // colors 16 to 255, if the file sets them
-	License     string      `json:"license"`         // SPDX name, or "unknown"
+	Extra       map[int]RGB `json:"extra,omitempty"`
+	License     string      `json:"license"`
 	Author      string      `json:"author,omitempty"`
 	SourceURL   string      `json:"source_url,omitempty"`
-	PairID      string      `json:"pair_id,omitempty"` // matching light or dark theme, if any
-	Rank        int         `json:"rank,omitempty"`    // position in the popular list, 0 if not in it
-	Origin      string      `json:"origin,omitempty"`  // Builtin, Downloaded or Mine
+	PairID      string      `json:"pair_id,omitempty"`
+	Rank        int         `json:"rank,omitempty"` // position in the popular list, 0 if not in it
+	Origin      string      `json:"origin,omitempty"`
 }
 
 // Palette256 returns the full terminal palette. Colors 16 to 255 come from
@@ -61,7 +61,6 @@ func isLight(background, foreground RGB) bool {
 	return Luminance(background) > Luminance(foreground)
 }
 
-// Contrast returns the WCAG 2 contrast of two colors, from 1 to 21.
 func Contrast(a, b RGB) float64 {
 	x, y := Luminance(a), Luminance(b)
 	return (max(x, y) + 0.05) / (min(x, y) + 0.05)
@@ -73,7 +72,6 @@ func Luminance(c RGB) float64 {
 	return float64(float64(0.2126*Linear(c.R))+float64(0.7152*Linear(c.G))) + float64(0.0722*Linear(c.B))
 }
 
-// Linear turns one sRGB value into linear light, from 0 to 1.
 func Linear(v uint8) float64 {
 	c := float64(v) / 255
 	if c <= 0.04045 {

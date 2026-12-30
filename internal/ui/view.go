@@ -58,7 +58,6 @@ func (m *model) content() string {
 	return strings.Join(lines[:min(len(lines), h)], "\n")
 }
 
-// clip makes text exactly this wide and high.
 func clip(s string, w, h int) []string {
 	lines := strings.Split(s, "\n")
 	out := make([]string, h)
@@ -72,7 +71,6 @@ func clip(s string, w, h int) []string {
 	return out
 }
 
-// visibleQuery is the end of the search text, as much as fits.
 func (m *model) visibleQuery() string {
 	q := []rune(m.query)
 	for width(string(q)) > max(0, m.winW-width(searchLabel)-18) {

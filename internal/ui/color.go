@@ -12,14 +12,13 @@ import (
 const (
 	bold    = "1"
 	reverse = "7"
-	accent  = 4 // ANSI blue, for the active tab and the highlighted row
+	accent  = 4
 )
 
 func style(codes, s string) string { return "\x1b[" + codes + "m" + s + "\x1b[m" }
 
 func width(s string) int { return ansi.StringWidth(s) }
 
-// fit cuts or pads text to an exact width.
 func fit(s string, w int) string {
 	if w <= 0 {
 		return ""
@@ -77,7 +76,6 @@ func readable(lines []string, t theme.Theme) []string {
 	return out
 }
 
-// swatch is one color block, or its value where colors are off.
 func swatch(c theme.RGB, noColor bool) string {
 	if noColor {
 		return c.Hex()
@@ -95,7 +93,6 @@ func swatches(t theme.Theme, from, to int) string {
 	return b.String() + "\x1b[m"
 }
 
-// sample shows words in the terminal's own colors.
 func sample() string {
 	out := "text"
 	for i, name := range []string{"red", "green", "yellow", "blue", "magenta", "cyan"} {
@@ -104,7 +101,6 @@ func sample() string {
 	return out
 }
 
-// lowContrast reports whether some text may be hard to read.
 func lowContrast(t theme.Theme) bool {
 	if theme.Contrast(t.Foreground, t.Background) < 7 {
 		return true

@@ -26,8 +26,6 @@ type (
 	}
 )
 
-// addOffers puts the download row at the end of the All tab, and of a search
-// in the other catalog tabs.
 func (m *model) addOffers() {
 	for i := range m.tabs {
 		id := m.tabs[i].ID
@@ -47,7 +45,6 @@ func (m *model) addOffers() {
 	}
 }
 
-// downloadBox asks before anything uses the network, and reports how it went.
 type downloadBox struct {
 	m     *model
 	busy  bool
@@ -155,13 +152,11 @@ func (b *downloadBox) View(w, h int) string {
 	return strings.Join(append(lines, " y download   n cancel"), "\n")
 }
 
-// deletable reports whether HexRex has its own downloaded copy of a theme.
 func (m *model) deletable(t theme.Theme) bool {
 	have, ok := m.deps.Catalog.ByID(t.ID)
 	return ok && have.Origin == theme.Downloaded && m.deps.Download != nil
 }
 
-// deleteBox asks before deleting a downloaded theme. Only y deletes.
 func (m *model) deleteBox(t theme.Theme) overlay {
 	b := &box{m: m, title: "Delete " + theme.CleanText(t.Name) + " from HexRex?"}
 	b.text = says("If it's a favorite, or saved in Rex, it stays there. Downloading the extra themes again brings it back.", "", "y delete   n cancel")

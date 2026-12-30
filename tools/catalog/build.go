@@ -324,7 +324,6 @@ This file is written by `+"`tools/catalog`"+`. Don't edit it by hand.
 	return b.Bytes()
 }
 
-// writeAll writes every file to a temporary one first, then renames them.
 func writeAll(files map[string][]byte) error {
 	tmp := map[string]string{}
 	defer func() {
@@ -400,7 +399,6 @@ func (r *report) print(w io.Writer, f catalog.File, size int) {
 	list("Retired IDs", r.retired)
 }
 
-// check confirms that the checked-in files still agree with each other.
 func check(ps paths) error {
 	var u upstream
 	var over overrideFile

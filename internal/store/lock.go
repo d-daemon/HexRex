@@ -8,7 +8,6 @@ import (
 	"syscall"
 )
 
-// ErrLocked means another copy of HexRex holds the lock.
 var ErrLocked = errors.New("HexRex is already open")
 
 // Lock takes the lock without waiting, then reads the state again, because
@@ -42,8 +41,7 @@ func (s *Store) Lock() (unlock func(), err error) {
 	return func() { once.Do(func() { f.Close() }) }, nil
 }
 
-// InUse reports whether a HexRex holds the lock of a state folder. Unlike
-// Lock, it creates and changes nothing.
+// Unlike Lock, it creates and changes nothing.
 func InUse(dir string) bool {
 	f, err := os.Open(filepath.Join(dir, LockFile))
 	if err != nil {

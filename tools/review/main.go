@@ -1,8 +1,3 @@
-// Command review makes the 20 themes that the owner looks at before a release
-// with the theme builder. It writes them to a folder of their own.
-//
-//	go run ./tools/review <folder>
-//	HEXREX_STATE_DIR=<folder> hexrex
 package main
 
 import (
@@ -18,8 +13,8 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// The inputs never change, so a new version of the builder can be compared
-// with the old one. The mix is our own judgment.
+// These never change, so a new version of the builder can be compared with the
+// old one.
 var inputs = []struct {
 	name, background string
 	accents          []string

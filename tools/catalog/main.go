@@ -1,5 +1,3 @@
-// Command catalog builds the themes that ship inside HexRex from pinned
-// upstream files. It isn't part of the program itself.
 package main
 
 import (

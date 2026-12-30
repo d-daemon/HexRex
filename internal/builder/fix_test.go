@@ -134,7 +134,6 @@ func TestFixRedGreenPrefersGeneratedColors(t *testing.T) {
 		}
 		f := find(p.Lock(Green, true))
 		if f.TouchesLocked() {
-			// Then red alone must not be enough.
 			only := p.Lock(Green, true)
 			for _, c := range []theme.RGB{a} {
 				x := color.ToLCH(c)

@@ -14,14 +14,12 @@ const (
 	mineTab      = "mine"
 )
 
-// tab is one list of themes. Adding one needs no other change.
 type tab struct {
 	ID, Title string
 	Themes    func(query string) []theme.Theme
-	Extra     func(query string) []actionRow // rows after the themes, usually nil
+	Extra     func(query string) []actionRow
 }
 
-// actionRow is a row that opens something instead of showing a theme.
 type actionRow struct {
 	Label string
 	Open  func() overlay

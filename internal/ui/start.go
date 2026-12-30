@@ -14,7 +14,6 @@ import (
 
 const newName = "My Theme"
 
-// newStartMenu offers the ways to make a theme. All of them end in the editor.
 func newStartMenu(m *model) overlay {
 	b := &box{m: m, title: "New theme"}
 	for _, e := range m.deps.Mine.List() {
@@ -31,14 +30,12 @@ func newStartMenu(m *model) overlay {
 	return b
 }
 
-// edit opens the editor for a theme in the list.
 func (m *model) edit(t theme.Theme) tea.Cmd {
 	var cmd tea.Cmd
 	m.overlay, cmd = m.editorFor(t)
 	return cmd
 }
 
-// editorFor edits one of the user's themes, or starts a new one from any other.
 func (m *model) editorFor(t theme.Theme) (overlay, tea.Cmd) {
 	if e, ok := m.deps.Mine.Get(t.ID); ok {
 		return m.openEntry(e)
@@ -80,7 +77,6 @@ type namedColor struct {
 	c    theme.RGB
 }
 
-// Ready-made choices, in our own judgment. Any color can be typed instead.
 var backgrounds = []namedColor{
 	{"Dark gray", lch(.23, .003, 250)}, {"Dark blue", lch(.23, .03, 265)}, {"Dark purple", lch(.23, .035, 300)},
 	{"Dark green", lch(.23, .025, 165)}, {"Dark brown", lch(.23, .02, 60)}, {"Near black", lch(.16, .008, 265)},
@@ -98,7 +94,6 @@ func accentChoices(bg theme.RGB) []namedColor {
 		{"Orange", lch(l, c, 55)}, {"Yellow", lch(l, c, 90)}, {"Green", lch(l, c, 145)}, {"Teal", lch(l, c, 190)}}
 }
 
-// askColor shows a list of colors, and # for typing one.
 func (m *model) askColor(title, text string, colors []namedColor, look func(theme.RGB) func() theme.Theme,
 	use func(theme.RGB) (overlay, tea.Cmd), back action) *box {
 	b := &box{m: m, title: title, text: says(text), back: back, more: []string{"# type a color"}}
@@ -125,7 +120,6 @@ func (m *model) askBackground(back action) (overlay, tea.Cmd) {
 	return b.open()
 }
 
-// midToneBox explains a background that no text is easy to read on.
 func (m *model) midToneBox(bg theme.RGB, use func(theme.RGB) (overlay, tea.Cmd), look func(theme.RGB) func() theme.Theme, back action) *box {
 	darker, lighter := builder.BackgroundOffers(bg)
 	b := &box{m: m, title: "Text will be hard to read on this background", back: back,
@@ -183,7 +177,6 @@ func (m *model) askTone(back action) (overlay, tea.Cmd) {
 	return b.open()
 }
 
-// themePicker is a list of every theme, to start from one.
 type themePicker struct {
 	m      *model
 	query  string

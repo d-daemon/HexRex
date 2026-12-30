@@ -19,7 +19,7 @@ const (
 )
 
 type (
-	noteMsg     string // shows a line until the next key press
+	noteMsg     string
 	favoriteMsg struct{ err error }
 	restoredMsg struct{ err error }
 	skippedMsg  struct{ seq int }
@@ -31,32 +31,32 @@ type model struct {
 	drafts       drafter
 	draftSeq     int // counts changes, so only the last one is written
 	index        *builder.Index
-	stopDownload func() // cancels the running download, if any
+	stopDownload func()
 
-	after func(time.Duration, tea.Msg) tea.Cmd // a timer, except in tests
+	after func(time.Duration, tea.Msg) tea.Cmd
 
 	tabs   []tab
 	active int
-	counts []int             // themes per tab, after the search
-	marks  map[string]string // tab ID to the theme highlighted there
+	counts []int
+	marks  map[string]string
 
-	themes    []theme.Theme // rows of the active tab
-	actions   []actionRow   // rows after the themes
+	themes    []theme.Theme
+	actions   []actionRow
 	repeated  map[string]bool
 	favorites map[string]bool
-	cur, top  int         // highlighted row, and first visible row
-	current   theme.Theme // the last highlighted theme
+	cur, top  int
+	current   theme.Theme
 
 	query  string
 	typing bool
 
-	showing   bool // the preview is on screen, not the original colors
+	showing   bool
 	compare   bool
 	restoring bool
-	pending   bool        // show the wanted theme once restoring is done
-	wanted    theme.Theme // the theme that was asked for last
-	seq       int         // counts previews
-	told      int         // skipped panes already mentioned
+	pending   bool
+	wanted    theme.Theme
+	seq       int
+	told      int
 
 	quick quickSave
 
@@ -203,7 +203,6 @@ func (m *model) update(msg tea.Msg) tea.Cmd {
 	return nil
 }
 
-// reload reads every tab again, with the current search.
 func (m *model) reload() {
 	m.counts = make([]int, len(m.tabs))
 	for i, t := range m.tabs {
@@ -228,7 +227,6 @@ func (m *model) reload() {
 	}
 }
 
-// row is where a theme is in the list, or -1.
 func (m *model) row(id string) int {
 	return slices.IndexFunc(m.themes, func(t theme.Theme) bool { return t.ID == id })
 }
@@ -237,7 +235,6 @@ func sameTheme(a, b theme.Theme) bool {
 	return a.ID == b.ID && builder.FromTheme(a) == builder.FromTheme(b)
 }
 
-// find highlights a theme by ID, or else a row by number.
 func (m *model) find(id string, otherwise int) tea.Cmd {
 	i := m.row(id)
 	if i < 0 {
@@ -246,7 +243,6 @@ func (m *model) find(id string, otherwise int) tea.Cmd {
 	return m.move(i)
 }
 
-// move highlights a row, or the nearest one there is.
 func (m *model) move(row int) tea.Cmd {
 	m.cur = max(0, min(row, len(m.themes)+len(m.actions)-1))
 	m.scroll()
@@ -262,8 +258,6 @@ func (m *model) scroll() {
 	m.top = min(max(m.top, m.cur-rows+1), m.cur)
 }
 
-// selected returns the highlighted theme, unless the highlight is on another
-// kind of row or the list is empty.
 func (m *model) selected() (theme.Theme, bool) {
 	if m.cur < len(m.themes) {
 		return m.themes[m.cur], true
@@ -284,7 +278,6 @@ func (m *model) setHighlight(t theme.Theme) tea.Cmd {
 
 func (m *model) show() tea.Cmd { return m.showTheme(m.current) }
 
-// showTheme previews any theme, such as one that's being edited.
 func (m *model) showTheme(t theme.Theme) tea.Cmd {
 	m.compare, m.wanted = false, t
 	if m.restoring {
@@ -315,7 +308,6 @@ func (m *model) noteSkipped(seq int) {
 	}
 }
 
-// toggleCompare switches between the original colors and the highlighted theme.
 func (m *model) toggleCompare() tea.Cmd {
 	if _, ok := m.selected(); !ok {
 		return nil

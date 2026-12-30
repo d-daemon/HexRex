@@ -45,7 +45,7 @@ func TestArrowsChangeTheList(t *testing.T) {
 	h.want("right", h.tab(), "popular-light")
 	h.keys("left", "left")
 	h.want("left goes around too", h.tab(), "recent")
-	h.keys("up", "down") // an empty list
+	h.keys("up", "down")
 	h.keys("right", "up")
 	h.want("up at the top", h.current.ID, "east")
 	h.send(tea.MouseWheelMsg{Button: tea.MouseWheelDown})
@@ -139,7 +139,7 @@ func TestFavoriteThatCannotBeSaved(t *testing.T) {
 
 func TestMoving(t *testing.T) {
 	h := newHarness(t)
-	h.send(resize(60, 12)) // six rows
+	h.send(resize(60, 12))
 	h.open("all")
 	at := func(k string, want int) {
 		t.Helper()
@@ -162,7 +162,7 @@ func TestMoving(t *testing.T) {
 	at("end", 11)
 	at("up", 10)
 	at("home", 0)
-	at("up", 11) // around the ends
+	at("up", 11)
 	at("down", 0)
 	at("k", 11)
 	at("j", 0)

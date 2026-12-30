@@ -11,7 +11,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// newMaker is a saver with the builder on.
 func newMaker(t *testing.T, change ...func(*Deps)) *saver {
 	t.Helper()
 	return newSaver(t, append([]func(*Deps){func(d *Deps) {
@@ -32,7 +31,6 @@ func (x *saver) ed() *editor {
 	return e
 }
 
-// starts opens the editor on a palette, with auto-fill on.
 func (x *saver) starts(p builder.Palette) *editor {
 	x.t.Helper()
 	e := mine.Entry{ID: mine.NewID(), Name: "My Theme", Palette: p, AutoFill: true}
@@ -55,7 +53,7 @@ func TestEditorKeys(t *testing.T) {
 	x := newMaker(t)
 	e := x.starts(startPalette())
 	color := func(s builder.Slot) theme.RGB { return e.s.palette.Colors[s] }
-	x.keys("down", "down") // background, text, red
+	x.keys("down", "down")
 	x.want("slot", e.slot().String(), "red")
 
 	for _, k := range []string{"[", "]", "{", "}", "-", "=", "_", "+", ",", ".", "<", ">"} {
@@ -68,7 +66,7 @@ func TestEditorKeys(t *testing.T) {
 			t.Errorf("%s: the preview has other colors", k)
 		}
 	}
-	x.keys("tab", "down") // sliders, strength
+	x.keys("tab", "down")
 	x.want("slider", sliderNames[e.slider], "Strength")
 	for _, k := range []string{"left", "right"} {
 		before := color(builder.Red)
@@ -78,7 +76,7 @@ func TestEditorKeys(t *testing.T) {
 		}
 	}
 
-	x.keys("tab") // suggestions
+	x.keys("tab")
 	x.keys("down", "enter")
 	if color(builder.Red) != e.suggestions[1].Color && color(builder.Red) != e.s.palette.Colors[builder.Red] {
 		t.Error("Enter should use the suggestion")
@@ -168,7 +166,7 @@ func TestWarnings(t *testing.T) {
 	}
 	x.sees("red: hard to read")
 
-	x.keys("f") // red is the user's, so it asks
+	x.keys("f")
 	x.sees("This changes a color you picked, #402020 to #")
 	x.keys("n")
 	if e.s.palette != p {
@@ -199,7 +197,7 @@ func TestWarnings(t *testing.T) {
 		t.Error("m should hide the warning")
 	}
 	x.lacks("red: hard to read")
-	e.goTo(2) // red
+	e.goTo(2)
 	x.keys("]", "[")
 	if len(e.warnings) != n-1 {
 		t.Error("the same colors again should stay hidden")
@@ -211,7 +209,7 @@ func TestWarnings(t *testing.T) {
 func TestFixOnlyTheOthers(t *testing.T) {
 	x := newMaker(t)
 	p := startPalette().With(builder.Red, rgb("402020"))
-	p.Colors[builder.Cyan] = rgb("203030") // not picked by the user
+	p.Colors[builder.Cyan] = rgb("203030")
 	e := x.starts(p)
 	x.keys("F").sees("Other colors:")
 	x.keys("o")
@@ -219,14 +217,14 @@ func TestFixOnlyTheOthers(t *testing.T) {
 		t.Errorf("red %s, cyan %s", e.s.palette.Colors[builder.Red].Hex(), e.s.palette.Colors[builder.Cyan].Hex())
 	}
 	fixed := e.s.palette.Colors[builder.Cyan]
-	x.keys("]") // changes the background, and refills
+	x.keys("]")
 	x.want("a fixed color stays", e.s.palette.Colors[builder.Cyan].Hex(), fixed.Hex())
 }
 
 func TestFixedColorsStayFixed(t *testing.T) {
 	x := newMaker(t)
 	p := startPalette()
-	p.Colors[builder.Cyan] = rgb("203030") // not picked by the user
+	p.Colors[builder.Cyan] = rgb("203030")
 	e := x.starts(p)
 	x.keys("f")
 	fixed := e.s.palette.Colors[builder.Cyan]
@@ -252,7 +250,7 @@ func TestMidToneBackground(t *testing.T) {
 	x.keys("f").sees("Keep mine")
 	x.keys("esc")
 	x.want("Esc shows the theme again", x.wanted.Background.Hex(), "#777777")
-	x.keys("f", "end", "enter") // keep mine
+	x.keys("f", "end", "enter")
 	x.want("kept", e.s.palette.Colors[builder.Background].Hex(), "#777777")
 	x.lacks("no text is easy to read")
 	e.hidden = map[builder.Warning]bool{}
@@ -284,7 +282,7 @@ func TestStaleFixIsShownAgain(t *testing.T) {
 	x := newMaker(t)
 	e := x.starts(startPalette().With(builder.Red, rgb("402020")))
 	x.keys("f")
-	e.s.palette = e.s.palette.With(builder.Red, rgb("302020")) // moved on meanwhile
+	e.s.palette = e.s.palette.With(builder.Red, rgb("302020"))
 	e.refresh()
 	x.keys("y").sees("#302020 to #")
 	x.want("not applied", e.s.palette.Colors[builder.Red].Hex(), "#302020")

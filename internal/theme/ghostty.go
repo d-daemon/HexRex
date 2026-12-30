@@ -26,9 +26,6 @@ var namedColors = []namedColor{
 	{"selection-foreground", func(t *Theme) *RGB { return &t.SelectionFG }},
 }
 
-// ParseGhostty reads a Ghostty theme file. The file doesn't hold the theme's
-// name, so the caller gives it. All six named colors and palette colors 0 to
-// 15 are required, and a repeated color is an error.
 func ParseGhostty(name string, r io.Reader) (Theme, error) {
 	t := Theme{Name: CleanText(name), License: "unknown"}
 	if t.Name == "" {

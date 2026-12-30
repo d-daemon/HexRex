@@ -63,7 +63,7 @@ type override struct {
 	Source         string `json:"source"`
 	Checked        string `json:"checked"`
 	ColorsCompared bool   `json:"colors_compared"`
-	Note           string `json:"note,omitempty"` // any colors that differ
+	Note           string `json:"note,omitempty"`
 }
 
 type overrideFile struct {
@@ -71,8 +71,6 @@ type overrideFile struct {
 	Overrides []override `json:"overrides"`
 }
 
-// authorEntry credits a theme whose author can't be read from upstream's
-// files. Source is where the credit was found.
 type authorEntry struct {
 	Author string `json:"author"`
 	Source string `json:"source"`
@@ -93,7 +91,6 @@ type popularFile struct {
 	Themes  []popularEntry `json:"themes"`
 }
 
-// readJSON reads a hand-edited file and refuses anything unexpected in it.
 func readJSON(file string, v any) error {
 	b, err := os.ReadFile(file)
 	if err != nil {
@@ -137,7 +134,6 @@ func readPinned(ps paths, u upstream) (map[string][]byte, error) {
 	return out, nil
 }
 
-// get downloads one file over HTTPS.
 func get(transport http.RoundTripper, url string) ([]byte, error) {
 	client := &http.Client{Transport: transport, Timeout: time.Minute, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 		if r.URL.Scheme != "https" || len(via) > 5 {
@@ -184,7 +180,6 @@ func fetch(ps paths, out io.Writer) error {
 	return nil
 }
 
-// readArchive returns the theme files by name, without unpacking to disk.
 func readArchive(b []byte) (map[string][]byte, error) {
 	z, err := gzip.NewReader(bytes.NewReader(b))
 	if err != nil {
@@ -243,7 +238,6 @@ func readLicenses(b []byte) (map[string]licenseEntry, error) {
 	return out, nil
 }
 
-// goodLink returns the link if it's safe to show and open, or "".
 func goodLink(s string) string {
 	u, err := url.Parse(s)
 	if err != nil || u.Scheme != "https" || u.Host == "" || len(s) > maxLinkLength ||
@@ -269,7 +263,6 @@ func sourceLink(s string) string {
 	return first
 }
 
-// credits holds the sentences of upstream's CREDITS.md that name an author.
 type credits []credit
 
 type credit struct{ themes, author string }
@@ -327,8 +320,6 @@ func (c credits) author(theme string) string {
 	return found
 }
 
-// lists reports whether a sentence such as "The A, B, and C themes were"
-// names exactly this theme.
 func lists(sentence, theme string) bool {
 	for from := 0; ; {
 		i := strings.Index(sentence[from:], theme)

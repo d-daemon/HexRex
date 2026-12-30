@@ -2,21 +2,17 @@ package color
 
 import "github.com/d-daemon/hexrex/internal/theme"
 
-// IsDark reports whether white text reads at least as well as black on bg.
 func IsDark(bg theme.RGB) bool {
 	return theme.Contrast(theme.RGB{R: 255, G: 255, B: 255}, bg) >= theme.Contrast(theme.RGB{}, bg)
 }
 
-// Direction is a way to move a color's lightness.
 type Direction int
 
-// The two directions.
 const (
 	Lighter Direction = iota
 	Darker
 )
 
-// Away is the direction that adds contrast with bg.
 func Away(bg theme.RGB) Direction {
 	if IsDark(bg) {
 		return Lighter
@@ -24,17 +20,14 @@ func Away(bg theme.RGB) Direction {
 	return Darker
 }
 
-// Reached is the result of ReachContrast.
 type Reached struct {
 	Color theme.RGB
-	L     float64 // the unrounded lightness that was reached
-	OK    bool    // false if the target can't be met
+	L     float64
+	OK    bool
 }
 
-const lightnessStep = 0.004 // our own judgment
+const lightnessStep = 0.004
 
-// ReachContrast moves the lightness of c until the rounded color reaches the
-// target contrast with bg, or there's no lightness left.
 func ReachContrast(c LCH, bg theme.RGB, target float64, dir Direction) Reached {
 	step := lightnessStep
 	if dir == Darker {

@@ -1,4 +1,3 @@
-// Package mine keeps the themes that the user made, and unfinished drafts.
 package mine
 
 import (
@@ -33,27 +32,23 @@ const (
 // An ID becomes a folder name, so nothing else is accepted.
 var validID = regexp.MustCompile(`^mine-[0-9a-f]{16}$`)
 
-// ErrExists means that an export would overwrite a file.
 var ErrExists = errors.New("that file already exists")
 
-// Entry is a theme the user made.
 type Entry struct {
 	ID, Name string
 	Palette  builder.Palette
 	AutoFill bool
-	BasedOn  string // name of the starting theme, if any
+	BasedOn  string
 	Updated  time.Time
 	Draft    bool
 }
 
-// Theme is the entry as the rest of HexRex sees it.
 func (e Entry) Theme() theme.Theme {
 	t := e.Palette.Theme(e.Name)
 	t.ID = e.ID
 	return t
 }
 
-// NewID makes an ID that no other theme has.
 func NewID() string {
 	var b [8]byte
 	rand.Read(b[:])
@@ -68,7 +63,7 @@ type file struct {
 	AutoFill bool     `json:"auto_fill"`
 	BasedOn  string   `json:"based_on,omitempty"`
 	Seed     int      `json:"seed"`
-	Colors   []string `json:"colors"` // in Slot order
+	Colors   []string `json:"colors"`
 	Locked   []int    `json:"locked"`
 }
 
@@ -90,7 +85,7 @@ func encode(e Entry) ([]byte, error) {
 
 var errDamaged = errors.New("damaged")
 
-// decode trusts nothing in the file.
+// It trusts nothing in the file.
 func decode(b []byte, id string) (Entry, error) {
 	var f file
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -121,7 +116,6 @@ func decode(b []byte, id string) (Entry, error) {
 	return e, nil
 }
 
-// Library is safe to use from several goroutines.
 type Library struct {
 	dir     string
 	mu      sync.Mutex
@@ -130,8 +124,7 @@ type Library struct {
 	damaged []string
 }
 
-// Open reads the themes in the state folder. It moves damaged files aside and
-// goes on.
+// It moves damaged files aside and goes on.
 func Open(stateDir string) (*Library, error) {
 	l := &Library{dir: filepath.Join(stateDir, store.MineDir)}
 	var err, draftErr error
@@ -192,11 +185,8 @@ func readFile(path string) ([]byte, error) {
 	return b, err
 }
 
-// Damaged lists the files that Open moved aside.
 func (l *Library) Damaged() []string { return l.damaged }
 
-// List returns every theme, the newest first. A draft replaces its saved
-// version.
 func (l *Library) List() []Entry {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -213,7 +203,6 @@ func (l *Library) List() []Entry {
 	return out
 }
 
-// Get returns the draft if there is one, or else the saved theme.
 func (l *Library) Get(id string) (Entry, bool) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -224,7 +213,6 @@ func (l *Library) Get(id string) (Entry, bool) {
 	return e, ok
 }
 
-// Saved returns the saved theme, even if there's a newer draft.
 func (l *Library) Saved(id string) (Entry, bool) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -243,7 +231,6 @@ func (l *Library) write(e Entry, dir string) error {
 	return store.WriteFileAtomic(filepath.Join(dir, e.ID+".json"), b)
 }
 
-// Save stores a finished theme and removes its draft.
 func (l *Library) Save(e Entry) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -255,7 +242,6 @@ func (l *Library) Save(e Entry) error {
 	return l.deleteDraft(e.ID)
 }
 
-// SaveDraft stores unfinished work next to the saved theme, if there is one.
 func (l *Library) SaveDraft(e Entry) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -278,14 +264,12 @@ func (l *Library) deleteDraft(id string) error {
 	return nil
 }
 
-// DeleteDraft removes only the draft.
 func (l *Library) DeleteDraft(id string) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	return l.deleteDraft(id)
 }
 
-// Rename changes the name of a theme and its draft. Two themes may share one.
 func (l *Library) Rename(id, name string) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -312,7 +296,6 @@ func (l *Library) Rename(id, name string) error {
 	return nil
 }
 
-// Delete removes a theme and its draft.
 func (l *Library) Delete(id string) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -326,8 +309,6 @@ func (l *Library) Delete(id string) error {
 	return nil
 }
 
-// Export writes a Ghostty theme file. The folder has to exist. A file that it
-// overwrites keeps its permissions.
 func Export(e Entry, path string, overwrite bool) error {
 	var b bytes.Buffer
 	if err := e.Theme().WriteGhostty(&b); err != nil {

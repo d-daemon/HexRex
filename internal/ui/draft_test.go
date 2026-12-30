@@ -45,7 +45,7 @@ func TestDrafts(t *testing.T) {
 	if x.ed().s.palette != want || x.ed().entry.BasedOn != "Cinder" {
 		t.Error("continuing gave something else")
 	}
-	x.keys("]", "[", "esc") // back to how the draft was
+	x.keys("]", "[", "esc")
 	if len(reopened(t, x.harness).List()) != 1 {
 		t.Error("the draft is gone")
 	}

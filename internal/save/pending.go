@@ -53,7 +53,6 @@ func Withdraw(dir string) (taken bool, err error) {
 	return false, err
 }
 
-// Taken reports whether pending.json is gone.
 func Taken(dir string) bool {
 	_, err := os.Lstat(pendingPath(dir))
 	return errors.Is(err, fs.ErrNotExist)

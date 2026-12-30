@@ -61,7 +61,6 @@ func archive(t *testing.T, entries []entry) []byte {
 	return b.Bytes()
 }
 
-// project is a small, valid set of input files that a test can break.
 type project struct {
 	t         *testing.T
 	root      string
@@ -71,7 +70,7 @@ type project struct {
 	overrides string
 	authors   string
 	popular   []popularEntry
-	noText    string // leave out this license's text
+	noText    string
 }
 
 func newProject(t *testing.T) *project {
@@ -367,7 +366,6 @@ func TestIDs(t *testing.T) {
 		t.Fatal("two builds of the same input differ")
 	}
 
-	// Removed: its ID is retired and never given to another theme.
 	gone := append([]entry(nil), p.entries[len(p.entries)-2:]...)
 	p.entries = p.entries[:len(p.entries)-2]
 	cut := strings.Index(p.licenses, `"Two Words"`)
@@ -379,7 +377,6 @@ func TestIDs(t *testing.T) {
 		t.Fatalf("ID %q was reused", id)
 	}
 
-	// Back again: it gets its old ID.
 	p.entries = append(p.entries, gone...)
 	p.licenses += "Two Words:\n  license: MIT\n  source: https://github.com/a/b\nTwo-Words:\n  license: MIT\n  source: https://github.com/a/b\n"
 	f, _ = p.mustBuild()
@@ -401,7 +398,7 @@ func TestRename(t *testing.T) {
 	ps := newPaths(p.root)
 	saved, _ := os.ReadFile(ps.ids)
 
-	f, _ = p.mustBuild("New Name") // the person says it's a different theme
+	f, _ = p.mustBuild("New Name")
 	if _, got := find(f, "New Name"); got == id {
 		t.Fatal("a different theme got the old ID")
 	}

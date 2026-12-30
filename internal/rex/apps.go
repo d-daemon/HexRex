@@ -5,7 +5,6 @@ import (
 	"fmt"
 )
 
-// app returns the client to send actions to.
 func (c *client) app(ctx context.Context) (string, error) {
 	if c.opts.ClientID != "" {
 		return c.opts.ClientID, nil

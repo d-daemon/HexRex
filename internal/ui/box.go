@@ -9,35 +9,29 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// hinted is an overlay that belongs to the theme editor. It adds its keys to
-// the status line, and its plain text stays readable with any theme.
 type hinted interface{ hints() []string }
 
-// action does something and says which overlay comes next.
 type action func() (overlay, tea.Cmd)
 
-// boxRow is one choice.
 type boxRow struct {
-	key    string // also chooses this row
+	key    string
 	label  string
 	swatch *theme.RGB
-	look   func() theme.Theme // previewed while the row is highlighted
+	look   func() theme.Theme
 	do     action
 }
 
-// box shows text and choices.
 type box struct {
 	m        *model
 	title    string
-	text     func(w int) []string // may be nil
+	text     func(w int) []string
 	rows     []boxRow
-	keys     map[string]action // other keys
-	more     []string          // hints for them
-	back     action            // Esc; nil returns to the list
+	keys     map[string]action
+	more     []string
+	back     action // Esc; nil returns to the list
 	cur, top int
 }
 
-// says is fixed text for a box.
 func says(paragraphs ...string) func(int) []string {
 	return func(w int) []string {
 		var out []string
@@ -48,14 +42,12 @@ func says(paragraphs ...string) func(int) []string {
 	}
 }
 
-// to is an action that only opens something.
 func to(o overlay) action { return func() (overlay, tea.Cmd) { return o, nil } }
 
 func closeWith(o overlay, note string) (overlay, tea.Cmd) {
 	return o, func() tea.Msg { return closeOverlayMsg{Note: note} }
 }
 
-// open shows a box, with the preview of its highlighted row.
 func (b *box) open() (overlay, tea.Cmd) { return b, b.preview() }
 
 func (b *box) preview() tea.Cmd {
@@ -126,7 +118,6 @@ func (b *box) Update(msg tea.Msg) (overlay, tea.Cmd) {
 	return b, nil
 }
 
-// arrange returns the lines above the rows, and which screen lines hold rows.
 func (b *box) arrange(w, h int) (above []string, first, count int) {
 	above = []string{" " + style(bold, fit(b.title, min(width(b.title), w-2)))}
 	if b.text != nil {
@@ -190,7 +181,6 @@ func (m *model) rowCode() string {
 	return accentCode(t, m.showing, m.deps.NoColor)
 }
 
-// input asks for a line of text.
 type input struct {
 	title, value string
 	text         func(w int) []string
@@ -260,7 +250,6 @@ func (b *input) View(w, _ int) string {
 
 func (b *input) hints() []string { return []string{"Enter accept", "Ctrl-U clear"} }
 
-// colorInput asks for a hex value.
 func colorInput(title string, accept func(theme.RGB) (overlay, tea.Cmd), back action) *input {
 	return &input{title: title, limit: 32, text: says("Six digits, such as #7aa2f7."), back: back,
 		accept: func(s string) (overlay, tea.Cmd, string) {

@@ -1,4 +1,3 @@
-// Package release tests the release scripts.
 package release
 
 import (

@@ -65,7 +65,6 @@ func TestGoldenFile(t *testing.T) {
 	if s.LastTab() != "popular" || ids(s.Recents()) != "golden" {
 		t.Errorf("last tab %q, recents %q", s.LastTab(), ids(s.Recents()))
 	}
-	// Writing the same state gives the same JSON.
 	must(t, s.AddRecent(want))
 	now, err := os.ReadFile(filepath.Join(dir, "state.json"))
 	must(t, err)

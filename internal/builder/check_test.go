@@ -9,7 +9,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// gray has at least the given contrast with black, and the next darker gray doesn't.
 func gray(contrast float64) (above, below theme.RGB) {
 	for v := 1; v < 256; v++ {
 		g := theme.RGB{R: uint8(v), G: uint8(v), B: uint8(v)}
@@ -102,7 +101,7 @@ func TestCheckOrder(t *testing.T) {
 	p.Colors[Red], p.Colors[Green] = hex("ddaaaa"), hex("ddaaab")
 	got := Check(p)
 	seen := map[Warning]bool{}
-	stage := 0 // mid-tone, strong, others in order, red and green
+	stage := 0
 	last := -1
 	for i, w := range got {
 		now := 2

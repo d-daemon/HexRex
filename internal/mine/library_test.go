@@ -66,7 +66,7 @@ func TestLibrary(t *testing.T) {
 	changed.Palette = a.Palette.With(builder.Red, theme.RGB{R: 255})
 	ok(t, l.SaveDraft(changed))
 
-	for range 2 { // from memory, then from disk
+	for range 2 {
 		if got := listed(l); got != "A2* B" {
 			t.Errorf("listed %q", got)
 		}
@@ -90,7 +90,7 @@ func TestLibrary(t *testing.T) {
 		t.Errorf("listed %q", got)
 	}
 	ok(t, l.SaveDraft(changed))
-	ok(t, l.Rename(a.ID, "B")) // names may repeat
+	ok(t, l.Rename(a.ID, "B"))
 	if got := listed(l) + ", " + listed(open(t, dir)); got != "B* B, B* B" {
 		t.Errorf("listed %q", got)
 	}
@@ -100,7 +100,7 @@ func TestLibrary(t *testing.T) {
 	}
 	ok(t, l.SaveDraft(changed))
 	ok(t, l.Delete(a.ID))
-	ok(t, l.Delete(a.ID)) // twice is fine
+	ok(t, l.Delete(a.ID))
 	if got := listed(l) + ", " + listed(open(t, dir)); got != "B, B" {
 		t.Errorf("listed %q", got)
 	}
@@ -164,7 +164,6 @@ func TestDamagedFiles(t *testing.T) {
 			t.Errorf("%s: still complains", name)
 		}
 	}
-	// Files that aren't ours stay where they are.
 	ok(t, os.WriteFile(filepath.Join(dir, "mine", "notes.json"), []byte("x"), 0o600))
 	ok(t, os.Symlink("/etc/hosts", path))
 	if l := open(t, dir); listed(l) != "Good" || len(l.Damaged()) != 0 {

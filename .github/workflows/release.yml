@@ -1,7 +1,5 @@
 name: Release
 
-# To release, tag a commit on main and push the tag:
-#   git tag v1.2.3 && git push origin v1.2.3
 # A tag with a suffix, such as v1.2.3-beta.1, becomes a pre-release.
 # The release stays a draft until someone publishes it on GitHub.
 

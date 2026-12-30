@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Prints the Homebrew formula for a built release.
-#   tools/release/formula.sh 0.1.0 dist/release/checksums.txt
 set -euo pipefail
 
 version=${1:-} sums=${2:-}

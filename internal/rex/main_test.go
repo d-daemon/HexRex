@@ -11,13 +11,12 @@ import (
 	"time"
 )
 
-// reply is what a fake program answers to one exact call.
 type reply struct {
 	Out, Err string
 	Code     int
 	Delay    time.Duration
-	Child    bool // leave a child running that holds the output open
-	Flood    int  // write this many bytes instead of Out
+	Child    bool
+	Flood    int
 }
 
 type call struct {
@@ -25,7 +24,6 @@ type call struct {
 	Args    []string
 }
 
-// TestMain lets the test binary act as rex, ps or defaults.
 func TestMain(m *testing.M) {
 	dir := os.Getenv("HEXREX_FAKE_DIR")
 	if dir == "" {
@@ -79,8 +77,8 @@ type fakes struct {
 	opts    Options
 }
 
-// newFakes sets up fake programs. The real ones can't be reached: HOME and
-// PATH are empty folders, and Options names the fakes.
+// The real programs can't be reached: HOME and PATH are empty folders, and
+// Options names the fakes.
 func newFakes(t *testing.T) *fakes {
 	t.Helper()
 	f := &fakes{t: t, dir: t.TempDir(), replies: map[string]reply{}}

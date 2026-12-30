@@ -1,4 +1,3 @@
-// Package catalog holds the themes built into HexRex, and searches them.
 package catalog
 
 import (
@@ -14,15 +13,13 @@ import (
 //go:embed catalog.json.gz
 var embedded []byte
 
-// Catalog is a set of themes. Its methods return copies.
 type Catalog struct {
 	source  Source
 	others  []Other
 	nonfree map[string]bool
-	themes  []theme.Theme // sorted for All
+	themes  []theme.Theme
 }
 
-// Load returns a new catalog of the built-in themes.
 func Load() (*Catalog, error) {
 	f, err := Decode(embedded)
 	if err != nil {
@@ -31,7 +28,6 @@ func Load() (*Catalog, error) {
 	return New(f), nil
 }
 
-// New returns a catalog with the content of a file.
 func New(f File) *Catalog {
 	c := &Catalog{source: f.Source, others: f.Others, nonfree: map[string]bool{}, themes: slices.Clone(f.Themes)}
 	for _, n := range f.Nonfree {
@@ -60,7 +56,6 @@ func clone(t theme.Theme) theme.Theme {
 	return t
 }
 
-// All returns every theme, sorted by name.
 func (c *Catalog) All() []theme.Theme { return c.filter(func(theme.Theme) bool { return true }) }
 
 func (c *Catalog) filter(keep func(theme.Theme) bool) []theme.Theme {
@@ -73,7 +68,6 @@ func (c *Catalog) filter(keep func(theme.Theme) bool) []theme.Theme {
 	return out
 }
 
-// ByID finds one theme.
 func (c *Catalog) ByID(id string) (theme.Theme, bool) {
 	if i := c.index(id); i >= 0 {
 		return clone(c.themes[i]), true
@@ -90,14 +84,12 @@ func (c *Catalog) index(id string) int {
 	return -1
 }
 
-// Popular returns the hand-picked themes in rank order.
 func (c *Catalog) Popular() []theme.Theme {
 	out := c.filter(func(t theme.Theme) bool { return t.Rank > 0 })
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Rank < out[j].Rank })
 	return out
 }
 
-// Pair returns the matching light or dark theme, if there is one.
 func (c *Catalog) Pair(id string) (theme.Theme, bool) {
 	t, ok := c.ByID(id)
 	if !ok || t.PairID == "" {
@@ -110,10 +102,9 @@ func (c *Catalog) Pair(id string) (theme.Theme, bool) {
 	return p, true
 }
 
-// Add brings in downloaded themes and ignores all others. A theme with no ID
-// is looked up by name in the list of allowed downloads. Nonfree themes and
-// themes that would replace a built-in one are skipped. A newer copy of an
-// added theme replaces the older one.
+// Add ignores themes that aren't on the list of allowed downloads. A theme with
+// no ID is looked up there by name. Nonfree themes and themes that would replace
+// a built-in one are skipped.
 //
 // Add must not run at the same time as any other method.
 func (c *Catalog) Add(themes []theme.Theme) {
@@ -141,8 +132,7 @@ func (c *Catalog) Add(themes []theme.Theme) {
 	c.sort()
 }
 
-// Drop takes out a downloaded theme. Like Add, it must not run at the same
-// time as any other method.
+// Like Add, it must not run at the same time as any other method.
 func (c *Catalog) Drop(id string) {
 	if i := c.index(id); i >= 0 && c.themes[i].Origin == theme.Downloaded {
 		c.themes = slices.Delete(c.themes, i, i+1)
@@ -158,7 +148,6 @@ func (c *Catalog) other(name string) (Other, bool) {
 	return Other{}, false
 }
 
-// IsNonfree reports whether a theme with this name must not be offered.
 func (c *Catalog) IsNonfree(name string) bool { return c.nonfree[plainName(name)] }
 
 func plainName(s string) string { return strings.Join(strings.Fields(strings.ToLower(s)), " ") }

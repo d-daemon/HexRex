@@ -49,13 +49,12 @@ func TestCompareWithASlowRestore(t *testing.T) {
 	_, slow := h.Update(press("c"))
 	done := make(chan tea.Msg)
 	go func() { done <- slow() }()
-	h.keys("home", "end") // two moves, and only the last one counts
+	h.keys("home", "end")
 	h.want("nothing shows during a restore", h.fake.calls(), "show cinder")
 	close(h.fake.hold)
 	h.send(<-done)
 	h.want("then the last choice", h.fake.calls(), "show cinder, restore, show east")
 
-	// c twice during a restore ends on the original colors.
 	h.fake.hold = make(chan struct{})
 	_, slow = h.Update(press("c"))
 	go func() { done <- slow() }()
@@ -94,7 +93,6 @@ func TestNothingShowsAfterQuitting(t *testing.T) {
 	h.want("keys do nothing", h.fake.calls(), calls)
 }
 
-// stuckShow never returns from Show until block is closed.
 type stuckShow struct {
 	*fakePreview
 	block chan struct{}

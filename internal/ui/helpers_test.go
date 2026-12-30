@@ -16,14 +16,13 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// fakePreview records what a preview session would do.
 type fakePreview struct {
 	mu      sync.Mutex
-	log     []string // "show ID" and "restore"
+	log     []string
 	skipped int
-	hold    chan struct{} // Restore waits for this, if set
+	hold    chan struct{}
 	err     error
-	ctxErr  error // the state of the context Restore got
+	ctxErr  error
 }
 
 func (f *fakePreview) Show(t theme.Theme) {
@@ -56,7 +55,6 @@ func (f *fakePreview) calls() string {
 
 func gray(v uint8) theme.RGB { return theme.RGB{R: v, G: v, B: v} }
 
-// made returns an invented theme with readable colors.
 func made(id, name string, light bool, rank int) theme.Theme {
 	t := theme.Theme{
 		ID: id, Name: name, Light: light, Rank: rank, Background: gray(16), Foreground: gray(240), Cursor: gray(200),
@@ -112,7 +110,6 @@ func newHarness(t *testing.T, change ...func(*Deps)) *harness {
 	return h
 }
 
-// send delivers a message and runs the commands that follow.
 func (h *harness) send(msg tea.Msg) {
 	h.t.Helper()
 	_, cmd := h.Update(msg)
@@ -174,7 +171,6 @@ func (h *harness) typeText(s string) *harness {
 	return h
 }
 
-// open goes to a tab by its ID.
 func (h *harness) open(id string) *harness {
 	h.t.Helper()
 	for i, t := range h.tabs {
@@ -205,7 +201,6 @@ func (h *harness) want(what, got, want string) {
 	}
 }
 
-// refresh reads the lists again, like after a download.
 func (h *harness) refresh() {
 	h.t.Helper()
 	h.reload()

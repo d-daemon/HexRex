@@ -16,7 +16,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/rex"
 )
 
-// buffer is HexRex's own pane.
 type buffer struct {
 	mu sync.Mutex
 	b  bytes.Buffer
@@ -80,7 +79,6 @@ func TestShowAndRestore(t *testing.T) {
 			t.Errorf("pane %d after Restore: %+v", i, c)
 		}
 	}
-	// The session can be used again.
 	s.Show(sample(2))
 	eventually(t, "second preview", func() bool { return read(a.bytes()).shows(2) == nil })
 	if gone(path) {
@@ -123,7 +121,7 @@ func TestSlowReaderGetsEverything(t *testing.T) {
 	s, _, _ := start(t, a.pane)
 	s.Show(sample(1))
 	a.waitFor(t, "\x1b]4;30;")
-	for i := 2; i <= 5; i++ { // arrive while the pane is busy
+	for i := 2; i <= 5; i++ {
 		s.Show(sample(uint8(i)))
 		time.Sleep(35 * time.Millisecond)
 	}
@@ -171,7 +169,6 @@ func TestBlockedPane(t *testing.T) {
 		t.Errorf("recovery file: %s", b)
 	}
 
-	// The next bytes are a terminator and the resets, then the new theme.
 	stuck.paused.Store(false)
 	before := len(stuck.settled())
 	s.Show(sample(2))
@@ -233,7 +230,7 @@ func TestRestoreAtRandomMoments(t *testing.T) {
 				s.Show(sample(uint8(i)))
 				time.Sleep(25*time.Millisecond + rand.N(40*time.Millisecond))
 				var both sync.WaitGroup
-				for range 1 + i%2 { // sometimes two at once
+				for range 1 + i%2 {
 					both.Add(1)
 					go func() { defer both.Done(); restore(t, s) }()
 				}
@@ -263,7 +260,7 @@ func TestShowDuringRestore(t *testing.T) {
 	a.waitFor(t, "\x1b]11;")
 	a.paused.Store(true)
 	s.Show(sample(2))
-	time.Sleep(60 * time.Millisecond) // the pane is now stuck in a paint
+	time.Sleep(60 * time.Millisecond)
 	done := make(chan error)
 	go func() { done <- s.Restore(context.Background()) }()
 	time.Sleep(50 * time.Millisecond)
@@ -293,7 +290,6 @@ func TestClosedPane(t *testing.T) {
 	b.waitFor(t, "#100200")
 	restore(t, s)
 
-	// Closing in the middle of a paint.
 	c := newScreen(t)
 	c.paused.Store(true)
 	s, _, path := start(t, c.pane)
@@ -404,7 +400,6 @@ func TestCancelStopsAWrite(t *testing.T) {
 	}
 }
 
-// gate is a terminal that takes nothing until it's opened.
 type gate struct {
 	buffer
 	open chan struct{}
@@ -416,7 +411,7 @@ func TestOwnPaneShowAfterRestore(t *testing.T) {
 	own := &gate{open: make(chan struct{})}
 	s := New(nil, own, filepath.Join(t.TempDir(), "recovery.json"))
 	var shows sync.WaitGroup
-	for i := range 8 { // one is stuck writing, the rest wait for it
+	for i := range 8 {
 		shows.Add(1)
 		go func() { defer shows.Done(); s.Show(sample(uint8(i))) }()
 	}
@@ -465,7 +460,7 @@ func TestRestoreWhileTheFileIsWritten(t *testing.T) {
 	s.save = func(path string, panes []target) error {
 		once.Do(func() {
 			close(writing)
-			time.Sleep(60 * time.Millisecond) // Restore begins now
+			time.Sleep(60 * time.Millisecond)
 		})
 		return writeRecovery(path, panes)
 	}

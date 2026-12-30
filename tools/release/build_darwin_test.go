@@ -71,7 +71,6 @@ func TestBuild(t *testing.T) {
 	}
 }
 
-// testArchive checks what's inside, and returns the program.
 func testArchive(t *testing.T, file string) (program []byte) {
 	t.Helper()
 	f, err := os.Open(file)

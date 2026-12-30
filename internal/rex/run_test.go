@@ -41,13 +41,13 @@ func TestFindRex(t *testing.T) {
 	expect(expect2)
 	expect(program(t, apps+insideApp, 0o755))
 	t.Setenv("PATH", path)
-	program(t, path+"/rex", 0o644) // can't be run
+	program(t, path+"/rex", 0o644)
 	expect(apps + insideApp)
 	os.Remove(path + "/rex")
 	expect(program(t, path+"/rex", 0o755))
 	t.Setenv("PATH", "relative:"+path)
 	expect(path + "/rex")
-	os.MkdirAll(bin+"/rex", 0o755) // a folder
+	os.MkdirAll(bin+"/rex", 0o755)
 	expect(path + "/rex")
 	os.Remove(bin + "/rex")
 	expect(program(t, bin+"/rex", 0o755))

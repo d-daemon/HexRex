@@ -11,7 +11,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// newList is the list as the plugin opens it, with the first theme on offer.
 func newList(t *testing.T) *saver {
 	t.Helper()
 	x := newSaver(t)
@@ -25,7 +24,6 @@ func (x *saver) escGoesBack() bool {
 	return string(b) == "block:own"
 }
 
-// The owner's journey: open, choose, Enter, Esc. A light theme on a dark Mac.
 func TestEnterThenEsc(t *testing.T) {
 	x := newList(t)
 	x.open("popular-light").keys("down").tick()
@@ -234,7 +232,7 @@ func TestKeysWhileSaving(t *testing.T) {
 	x.tick()
 	os.Remove(x.file())
 	x.Update(quickWatchMsg{x.quick.seq}) // Rex took it, and the check isn't done
-	x.keys("enter").sees("Saving…")      // still held down
+	x.keys("enter").sees("Saving…")
 	for _, k := range []string{"s", "enter"} {
 		x.keys("down", k).sees("Still saving Aurora Night. Try again in a moment.")
 		if x.overlay != nil {

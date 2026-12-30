@@ -11,7 +11,7 @@ import (
 
 func TestSearchKeepsTheHighlight(t *testing.T) {
 	h := newHarness(t)
-	h.open("all").keys("home", "down") // Aurora Night
+	h.open("all").keys("home", "down")
 	h.want("start", h.current.ID, "aurora-night")
 	calls := h.fake.calls()
 	h.keys("/").typeText("aur")

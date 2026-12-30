@@ -18,7 +18,6 @@ func put(t *testing.T, dir string, b []byte) string {
 	return path
 }
 
-// stored returns the file for a store with these favorites, after an edit.
 func stored(t *testing.T, edit func(m map[string]any), names ...string) []byte {
 	t.Helper()
 	dir := t.TempDir()

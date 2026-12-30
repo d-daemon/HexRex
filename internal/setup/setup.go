@@ -19,7 +19,6 @@ func problems(what string, c rex.Check) error {
 	return errors.New(text)
 }
 
-// Setup adds HexRex to Rex's config.
 func Setup(ctx context.Context, env Env, cli RexCLI, o Options) error {
 	cfg, err := FindConfig(env)
 	if err != nil {
@@ -122,7 +121,6 @@ func saidBackup(env Env, cfg Config, backup string) {
 	}
 }
 
-// reload makes Rex use the new config, and checks whether it did.
 func reload(ctx context.Context, env Env, cli RexCLI, want bool) error {
 	if err := cli.ConfigReload(ctx); err != nil {
 		return fmt.Errorf("the config is changed, but Rex didn't reload it. Run this in Rex: rex config reload\n  %w", err)

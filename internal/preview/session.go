@@ -15,11 +15,10 @@ import (
 )
 
 const (
-	pause          = 30 * time.Millisecond // before painting other panes
+	pause          = 30 * time.Millisecond
 	restoreDefault = time.Second
 )
 
-// send writes the chunks to an open terminal and closes it.
 func send(ctx context.Context, fd int, chunks [][]byte) error {
 	defer unix.Close(fd)
 	for _, c := range chunks {
@@ -30,27 +29,26 @@ func send(ctx context.Context, fd int, chunks [][]byte) error {
 	return nil
 }
 
-// Session previews themes in HexRex's own pane and some others.
 type Session struct {
 	own          io.Writer
 	recoveryPath string
-	save         func(path string, panes []target) error // writeRecovery, except in tests
+	save         func(path string, panes []target) error
 	panes        []*pane
-	noTTY        int // panes that can't be painted at all
+	noTTY        int
 
 	mu        sync.Mutex
 	round     int // goes up with each Restore, so that older work stops
 	restoring int
 	latest    [][]byte
 	timer     *time.Timer
-	blocked   bool // the recovery file couldn't be written
+	blocked   bool
 
-	ownMu      sync.Mutex // guards writes to own
+	ownMu      sync.Mutex
 	ownPainted bool
 
-	fileMu   sync.Mutex // guards the recovery file
-	hasFile  bool       // it exists
-	complete bool       // and lists every pane
+	fileMu   sync.Mutex
+	hasFile  bool
+	complete bool
 }
 
 // New prepares a preview of other panes. own is HexRex's own terminal, and
@@ -69,9 +67,6 @@ func New(panes []rex.Pane, own io.Writer, recoveryPath string) *Session {
 	return s
 }
 
-// Show paints HexRex's own pane before it returns. The other panes follow
-// after a short pause, with the newest theme only. During a Restore it does
-// nothing.
 func (s *Session) Show(t theme.Theme) {
 	chunks := paintFor(t)
 	s.mu.Lock()
@@ -95,7 +90,6 @@ func (s *Session) Show(t theme.Theme) {
 	}
 }
 
-// current reports whether no Restore has begun since a round.
 func (s *Session) current(round int) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -138,7 +132,6 @@ func (s *Session) paintOthers(round int) {
 	}
 }
 
-// Skipped counts the other panes that don't show the preview.
 func (s *Session) Skipped() int {
 	s.mu.Lock()
 	blocked := s.blocked
@@ -152,10 +145,6 @@ func (s *Session) Skipped() int {
 	return n
 }
 
-// Restore stops the preview and puts every pane's colors back. Without a
-// deadline in ctx, it takes at most a second. The session can be used again
-// afterward. An error says how many panes still show preview colors; they
-// stay in the recovery file.
 func (s *Session) Restore(ctx context.Context) error {
 	if _, ok := ctx.Deadline(); !ok {
 		var cancel context.CancelFunc

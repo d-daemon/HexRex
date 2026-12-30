@@ -57,7 +57,6 @@ func items(f catalog.File) map[string]item {
 	return out
 }
 
-// diff writes what changed, and reports whether a popular theme was lost.
 // Colors are compared only for themes built into both catalogs.
 func diff(before, after catalog.File, overridden map[string]bool, out io.Writer) (lost bool) {
 	a, b := items(before), items(after)

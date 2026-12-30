@@ -18,15 +18,14 @@ import (
 	"github.com/d-daemon/hexrex/internal/rex"
 )
 
-// screen is a real pseudo-terminal with a harmless program on it.
 type screen struct {
 	pane   rex.Pane
 	cmd    *exec.Cmd
 	master *os.File
 
 	paused atomic.Bool
-	delay  atomic.Int64 // between reads
-	size   atomic.Int64 // bytes per read
+	delay  atomic.Int64
+	size   atomic.Int64
 
 	mu  sync.Mutex
 	got []byte
@@ -90,7 +89,6 @@ func (s *screen) bytes() []byte {
 	return bytes.Clone(s.got)
 }
 
-// settled waits until nothing new arrives for a while.
 func (s *screen) settled() []byte {
 	last, since := -1, time.Now()
 	for time.Since(since) < 40*time.Millisecond {
@@ -102,7 +100,6 @@ func (s *screen) settled() []byte {
 	return s.bytes()
 }
 
-// waitFor waits until the screen has received some text.
 func (s *screen) waitFor(t *testing.T, text string) {
 	t.Helper()
 	for end := time.Now().Add(3 * time.Second); time.Now().Before(end); time.Sleep(time.Millisecond) {
@@ -121,13 +118,12 @@ func panesOf(screens ...*screen) []rex.Pane {
 	return out
 }
 
-// colors is what a terminal would show after reading some bytes.
 type colors struct {
-	set      map[string]string // "10" or "4;12" to a color
-	paints   int               // how often the background was set
+	set      map[string]string
+	paints   int
 	resets   int
-	garbled  int  // codes that make no sense
-	open     bool // ends inside a code
+	garbled  int
+	open     bool
 	text     string
 	lastCode string
 }

@@ -10,11 +10,10 @@ import (
 )
 
 const (
-	backgroundWeight = 4    // our own judgment, from the prototype
+	backgroundWeight = 4
 	familyDistance   = 0.03 // themes closer than this are versions of one theme
 )
 
-// Index finds built-in themes that resemble a palette.
 type Index struct{ entries []indexed }
 
 type indexed struct {
@@ -45,7 +44,6 @@ func squared(a, b color.Lab) float64 {
 	return float64(l*l) + float64(x*x) + float64(y*y)
 }
 
-// family is the mean distance over the background, text and terminal colors.
 func (e *indexed) family(o *indexed) float64 {
 	sum := 0.0
 	for s := Black; s <= Foreground; s++ {
@@ -54,14 +52,11 @@ func (e *indexed) family(o *indexed) float64 {
 	return sum / float64(Foreground+1)
 }
 
-// Match is a similar theme. A lower score is closer.
 type Match struct {
 	Theme theme.Theme
 	Score float64
 }
 
-// Similar returns up to n themes, the closest first. It compares the
-// background and the locked accents.
 func (ix *Index) Similar(p Palette, n int) []Match {
 	type scored struct {
 		*indexed

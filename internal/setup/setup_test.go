@@ -116,7 +116,6 @@ func (w *world) says(text string) {
 	}
 }
 
-// tree lists every file under the home folder with its mode and contents.
 func (w *world) tree() string {
 	var b strings.Builder
 	filepath.WalkDir(w.env.Home, func(p string, d fs.DirEntry, err error) error {
@@ -386,7 +385,7 @@ func TestBlock(t *testing.T) {
 	if !strings.Contains(text, `"/a \"b\"\\c/漢"`) || !strings.Contains(text, `"/d\010/?.lua;"`) {
 		t.Error(text)
 	}
-	for _, c := range [][3]string{ // before the block, after it, what's left
+	for _, c := range [][3]string{
 		{"x\n\n", "y\n", "x\ny\n"}, {"x\n", "y\n", "x\ny\n"}, {"x\n", "", "x"}, {"", "y\n", "y\n"}, {"x\n\nz\n\n", "", "x\n\nz\n"},
 	} {
 		data := []byte(c[0] + text + "\n" + c[1])
@@ -492,7 +491,7 @@ func TestUninstallKeepsOtherLines(t *testing.T) {
 	w := newWorld(t, "a\n")
 	w.setup(yes)
 	w.write(w.cfg, "top\n"+w.read(w.cfg)+"below\n", 0o640)
-	os.RemoveAll(w.app) // deleted in the wrong order
+	os.RemoveAll(w.app)
 	if err := w.uninstall(yes); err != nil || w.read(w.cfg) != "top\na\nbelow\n" {
 		t.Errorf("%v, %q", err, w.read(w.cfg))
 	}
@@ -510,7 +509,6 @@ func TestUninstallKeepsOtherLines(t *testing.T) {
 		t.Errorf("a broken config: %v", err)
 	}
 
-	// Removing causes an error: put it back.
 	w = newWorld(t, "a\n")
 	w.setup(yes)
 	with := w.read(w.cfg)

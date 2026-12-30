@@ -6,11 +6,8 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Lab is a color in OKLab. L goes from 0 to 1.
 type Lab struct{ L, A, B float64 }
 
-// LCH is a color in OKLCH: lightness from 0 to 1, chroma (0 is gray), and hue
-// in degrees, from 0 up to 360. The hue of a near-gray is only noise.
 type LCH struct{ L, C, H float64 }
 
 type linear struct{ r, g, b float64 }
@@ -56,16 +53,13 @@ func (c LCH) linear() linear {
 	}
 }
 
-// ToLab converts a color to OKLab.
 func ToLab(c theme.RGB) Lab { return linearRGB(c).lab() }
 
-// ToLCH converts a color to OKLCH.
 func ToLCH(c theme.RGB) LCH {
 	p := ToLab(c)
 	return LCH{p.L, math.Hypot(p.A, p.B), wrap(math.Atan2(p.B, p.A) * (180 / math.Pi))}
 }
 
-// wrap moves an angle into 0 up to 360.
 func wrap(h float64) float64 {
 	h = math.Mod(h, 360)
 	if h < 0 {
@@ -77,11 +71,8 @@ func wrap(h float64) float64 {
 	return h
 }
 
-// HueDelta is a minus b, the short way around: from -180 up to 180.
 func HueDelta(a, b float64) float64 { return wrap(a-b+180) - 180 }
 
-// Distance is how different two colors look: the straight line between them
-// in OKLab. CSS Color 4 calls 0.02 just noticeable.
 func Distance(a, b theme.RGB) float64 { return ToLab(a).distance(ToLab(b)) }
 
 func (p Lab) distance(q Lab) float64 {

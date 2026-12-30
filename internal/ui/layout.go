@@ -9,8 +9,8 @@ type layoutKind int
 
 const (
 	tooSmall layoutKind = iota
-	narrow              // details below the list
-	wide                // details beside the list
+	narrow
+	wide
 )
 
 const (
@@ -21,8 +21,8 @@ const (
 type layout struct {
 	kind                layoutKind
 	listX, listY, listW int
-	rows                int // height of the list
-	details             int // height of the details
+	rows                int
+	details             int
 	detailsW            int
 }
 
@@ -31,7 +31,7 @@ func (m *model) layout() layout {
 	switch {
 	case w < minWidth || h < minHeight:
 		return layout{}
-	case w >= wideWidth: // tabs, search, border, list, border, status
+	case w >= wideWidth:
 		listW := (w - 3) * 45 / 100
 		return layout{kind: wide, listX: 1, listY: 3, listW: listW, rows: h - 5, details: h - 5, detailsW: w - 3 - listW}
 	}
@@ -39,13 +39,11 @@ func (m *model) layout() layout {
 	if h >= 18 {
 		details = 5
 	}
-	// tabs, search, list, line, details, status
 	return layout{kind: narrow, listY: 2, listW: w, rows: h - 4 - details, details: details, detailsW: w}
 }
 
 type span struct{ tab, from, to int }
 
-// tabRow draws the tabs and says where each one is.
 func (m *model) tabRow(w int) (string, []span) {
 	cells := func(allCounts bool) []string {
 		var out []string
@@ -108,7 +106,6 @@ func arrows(first, last, n int) int {
 	return a
 }
 
-// wrap breaks text into lines at spaces, and cuts words that are too long.
 func wrap(s string, w int) []string {
 	var lines []string
 	line := ""

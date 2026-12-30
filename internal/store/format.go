@@ -164,7 +164,6 @@ func load(path string) (s state, damaged bool, err error) {
 	return s, bad1 || bad2, nil
 }
 
-// decodeThemes keeps the valid themes, and the first of any that repeat.
 func decodeThemes(in []json.RawMessage) (out []theme.Theme, bad bool) {
 	seen := map[string]bool{}
 	for _, raw := range in {
@@ -202,7 +201,7 @@ func renameNew(from, to string) error {
 	return os.Rename(from, to)
 }
 
-// moveDamaged moves a damaged state.json aside. The caller holds mu.
+// The caller holds mu.
 func (s *Store) moveDamaged() error {
 	if !s.broken {
 		return nil

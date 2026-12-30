@@ -58,7 +58,7 @@ func TestSuggest(t *testing.T) {
 	}
 }
 
-func TestSuggestHard(t *testing.T) { // must not panic or repeat itself
+func TestSuggestHard(t *testing.T) {
 	ix := realIndex(t)
 	r := rand.New(rand.NewPCG(6, 6))
 	for range 100 {

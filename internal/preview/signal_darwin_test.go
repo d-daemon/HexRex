@@ -28,7 +28,6 @@ func openForTest(t *testing.T, tty string) int {
 	return fd
 }
 
-// fill writes until the terminal takes no more.
 func fill(t *testing.T, fd int) {
 	t.Helper()
 	for refused := 0; refused < 5; {
@@ -39,7 +38,6 @@ func fill(t *testing.T, fd int) {
 	}
 }
 
-// TestMain lets the test binary act as a small HexRex that previews nonstop.
 func TestMain(m *testing.M) {
 	if os.Getenv("HEXREX_TEST_PREVIEW") == "" {
 		os.Exit(m.Run())

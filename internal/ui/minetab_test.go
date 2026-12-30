@@ -25,7 +25,7 @@ func (x *saver) keep(name string, at int64, draft bool) mine.Entry {
 }
 
 func (x *saver) openMine() *saver {
-	x.keys("shift+tab") // the last tab
+	x.keys("shift+tab")
 	x.want("tab", x.tab(), mineTab)
 	return x
 }
@@ -49,7 +49,7 @@ func TestMineTab(t *testing.T) {
 	x.want("search", x.listed(), a.ID)
 	x.keys("esc", "home")
 
-	x.keys("enter") // a draft opens in the editor
+	x.keys("enter")
 	x.want("editor", x.ed().entry.Name, "Beta")
 	x.keys("esc", "end", "up", "s").sees("> Set as current theme")
 	x.keys("esc", "e")
@@ -78,7 +78,7 @@ func TestRenameAndDelete(t *testing.T) {
 	}
 	x.typeText("Gamma").keys("enter").sees("Renamed.")
 	x.sees("> Gamma")
-	x.keys("shift+tab", "shift+tab") // favorites
+	x.keys("shift+tab", "shift+tab")
 	x.want("tab", x.tab(), favoritesTab)
 	x.sees("Gamma")
 
@@ -99,7 +99,6 @@ func TestRenameAndDelete(t *testing.T) {
 	}
 	x.keys("d", "y").sees("Deleted Gamma.")
 	x.want("list", x.listed(), "")
-	// Keys for own themes do nothing on others.
 	x.openTab(0)
 	for _, k := range []string{"R", "d", "x"} {
 		if x.keys(k); x.overlay != nil {
@@ -145,7 +144,6 @@ func TestExportKey(t *testing.T) {
 			t.Errorf("%q: %q %q", in, got, problem)
 		}
 	}
-	// From the editor, it goes back there.
 	x.keys("esc", "e", "x", "esc")
 	x.ed()
 }

@@ -73,7 +73,7 @@ func TestActionRow(t *testing.T) {
 		t.Error("moving up should reach the last theme")
 	}
 	h.keys("/").typeText("zzz")
-	h.sees("> Download more themes") // still offered when nothing matches
+	h.sees("> Download more themes")
 	h.keys("enter")
 	if opened != 2 {
 		t.Error("the row can't be opened in an empty search")

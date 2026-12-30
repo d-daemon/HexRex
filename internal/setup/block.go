@@ -71,14 +71,12 @@ func addBlock(data []byte, lines []string) []byte {
 	return append(out, strings.Join(lines, nl)+nl...)
 }
 
-// block is where the marked lines are, from from up to to.
 type block struct {
 	from, to int
-	first    int // line number
+	first    int
 	lines    []string
 }
 
-// findBlock returns nil if there's no block.
 func findBlock(data []byte) (*block, error) {
 	var b *block
 	open, at, n := false, 0, 0
@@ -108,7 +106,6 @@ func findBlock(data []byte) (*block, error) {
 	return b, nil
 }
 
-// removeBlock takes out the block and the newline that addBlock put before it.
 func removeBlock(data []byte, b *block) []byte {
 	before, after := data[:b.from], data[b.to:]
 	cut := bytes.TrimSuffix(bytes.TrimSuffix(before, []byte("\n")), []byte("\r"))
@@ -124,7 +121,6 @@ var (
 	requirePath = regexp.MustCompile(`package\.path = "([^"\\?]+)\?\.lua;"[^\n]*\n.*require, "([^"\\]+)"`)
 )
 
-// pluginPath is the plugin file that a block loads, or "" if that's unclear.
 func (b *block) pluginPath() string {
 	text := strings.Join(b.lines, "\n")
 	if m := requirePath.FindStringSubmatch(text); m != nil {

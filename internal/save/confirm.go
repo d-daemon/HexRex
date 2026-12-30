@@ -13,26 +13,22 @@ const (
 	readEvery    = 200 * time.Millisecond
 )
 
-// Status is how a step ended.
 type Status int
 
 const (
-	Done       Status = iota // every slot holds what it should
-	NeedsStep                // one more key press will finish it
-	Failed                   // it didn't work
-	Unverified               // Rex's settings couldn't be read
+	Done Status = iota
+	NeedsStep
+	Failed
+	Unverified
 )
 
-// Result says how a step ended. Next is the follow-up or put-back step, if
-// there is one.
 type Result struct {
 	Status Status
 	After  Slots
 	Next   *Request
 }
 
-// Confirm watches Rex's settings until the step has worked, or for up to 4
-// seconds, or until ctx ends. Nothing else shows whether a step worked.
+// Nothing but Rex's settings shows whether a step worked.
 func Confirm(ctx context.Context, c rex.Client, r Request) (Result, error) {
 	if c == nil {
 		return Result{Status: Unverified}, nil
@@ -57,8 +53,6 @@ func Confirm(ctx context.Context, c rex.Client, r Request) (Result, error) {
 	}
 }
 
-// judge compares Rex's state with what the step should lead to. It's final
-// when waiting longer can't improve it.
 func judge(r Request, s State) (res Result, final bool) {
 	res.After = s.slots()
 	unread := false

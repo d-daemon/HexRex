@@ -45,7 +45,7 @@ func TestNoColor(t *testing.T) {
 				t.Errorf("color code %q", m[1])
 			}
 		}
-		h.sees("#101010") // the background, as text
+		h.sees("#101010")
 	}
 }
 

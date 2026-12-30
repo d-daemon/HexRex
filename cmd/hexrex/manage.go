@@ -14,7 +14,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/setup"
 )
 
-// manage runs setup, uninstall and doctor.
 func manage(name string, args []string, stdout, stderr io.Writer) int {
 	var o setup.Options
 	for _, a := range args {

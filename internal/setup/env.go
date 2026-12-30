@@ -1,4 +1,3 @@
-// Package setup adds HexRex to Rex's config, removes it, and finds problems.
 package setup
 
 import (
@@ -14,20 +13,17 @@ import (
 	"github.com/d-daemon/hexrex/internal/rex"
 )
 
-// Env is everything the commands take from the outside, so that tests never
-// touch the real thing.
 type Env struct {
 	Home    string
 	Getenv  func(string) string
-	Exe     string // path of the running program
-	Version string // of the running program
+	Exe     string
+	Version string
 	Now     func() time.Time
 	In      io.Reader
 	Out     io.Writer
-	IsTerm  bool // whether a person can answer a question
+	IsTerm  bool
 }
 
-// RexCLI is what the commands need from the rex program. *rex.CLI is one.
 type RexCLI interface {
 	ConfigCheck(ctx context.Context, path string) (rex.Check, error)
 	ConfigReload(ctx context.Context) error
@@ -35,13 +31,10 @@ type RexCLI interface {
 	Version(ctx context.Context) (string, error)
 }
 
-// Options are the command line flags.
 type Options struct{ DryRun, Yes, Purge bool }
 
-// ErrUsage means the command can't run the way it was started.
 var ErrUsage = errors.New("wrong usage")
 
-// short shows the home folder as ~.
 func (e Env) short(path string) string {
 	if e.Home != "" && (path == e.Home || strings.HasPrefix(path, e.Home+"/")) {
 		path = "~" + path[len(e.Home):]
@@ -49,7 +42,6 @@ func (e Env) short(path string) string {
 	return rex.CleanLine(path)
 }
 
-// say prints one cleaned line.
 func (e Env) say(format string, args ...any) {
 	fmt.Fprintln(e.Out, rex.CleanLine(fmt.Sprintf(format, args...)))
 }
@@ -60,7 +52,6 @@ func (e Env) sayAll(indent string, lines []string) {
 	}
 }
 
-// confirm asks a question. Only y or yes means yes.
 func (e Env) confirm(o Options, question string) (bool, error) {
 	if o.Yes {
 		return true, nil

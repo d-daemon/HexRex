@@ -22,7 +22,6 @@ func startPalette() builder.Palette {
 	return p
 }
 
-// testState has a clock that only moves when told.
 func testState(autoFill bool) (*editState, *time.Time) {
 	now := time.Unix(1000, 0)
 	s := newEditState(startPalette(), autoFill)

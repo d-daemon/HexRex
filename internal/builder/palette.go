@@ -1,5 +1,3 @@
-// Package builder fills in, suggests, checks and fixes the colors of a theme
-// that someone is making. A color they picked never changes unless they agree.
 package builder
 
 import (
@@ -7,10 +5,8 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Slot is one of a theme's 22 colors. 0 to 15 are the terminal colors.
 type Slot int
 
-// The slots.
 const (
 	Black Slot = iota
 	Red
@@ -53,7 +49,6 @@ func (s Slot) String() string {
 func (s Slot) normal() bool { return s >= Red && s <= Cyan }
 func (s Slot) bright() bool { return s >= BrightRed && s <= BrightCyan }
 
-// Order is the order for going color by color.
 func Order() []Slot {
 	return []Slot{Background, Foreground, Red, Green, Yellow, Blue, Magenta, Cyan, BrightBlack,
 		BrightRed, BrightGreen, BrightYellow, BrightBlue, BrightMagenta, BrightCyan,
@@ -64,11 +59,10 @@ func Order() []Slot {
 // copy. No function in this package changes one in place.
 type Palette struct {
 	Colors [SlotCount]theme.RGB
-	Locked [SlotCount]bool // picked by the user
-	Seed   Slot            // the first accent. Black (0) means none
+	Locked [SlotCount]bool
+	Seed   Slot // the first accent. Black (0) means none
 }
 
-// Blank is a neutral starting point, with nothing locked.
 func Blank(dark bool) Palette {
 	bg := color.LCH{L: .96, C: .011, H: 249}
 	if dark {
@@ -80,8 +74,7 @@ func Blank(dark bool) Palette {
 	return p
 }
 
-// FromTheme starts from a theme, with nothing locked. It leaves out colors 16
-// to 255.
+// It leaves out colors 16 to 255.
 func FromTheme(t theme.Theme) Palette {
 	var p Palette
 	copy(p.Colors[:], t.ANSI[:])
@@ -91,7 +84,6 @@ func FromTheme(t theme.Theme) Palette {
 	return p
 }
 
-// Theme turns the palette into a theme of the user's own.
 func (p Palette) Theme(name string) theme.Theme {
 	t := theme.Theme{
 		Name: theme.CleanText(name), Origin: theme.Mine,
@@ -104,13 +96,11 @@ func (p Palette) Theme(name string) theme.Theme {
 	return t
 }
 
-// With sets a color and locks it.
 func (p Palette) With(s Slot, c theme.RGB) Palette {
 	p.Colors[s] = c
 	return p.Lock(s, true)
 }
 
-// Lock marks a color as the user's own, or gives it back to HexRex.
 func (p Palette) Lock(s Slot, on bool) Palette {
 	p.Locked[s] = on
 	if p.Seed.normal() && p.Locked[p.Seed] {

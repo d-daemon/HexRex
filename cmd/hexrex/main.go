@@ -1,4 +1,3 @@
-// Command hexrex is a theme manager for the Rex terminal.
 package main
 
 import (

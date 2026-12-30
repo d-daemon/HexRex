@@ -37,7 +37,6 @@ func TestPickAFewColors(t *testing.T) {
 		t.Error("auto-fill should be on, and the work kept")
 	}
 
-	// Typed colors, with two accents, one of them gray.
 	x = newMaker(t)
 	x.keys("n", "enter", "#").typeText("ffffff").keys("enter")
 	x.keys("#").typeText("cc3333").keys("enter")
@@ -82,12 +81,12 @@ func TestEscGoesBackOneStep(t *testing.T) {
 
 func TestColorByColor(t *testing.T) {
 	x := newMaker(t)
-	x.keys("n", "down", "enter", "end", "enter") // light
+	x.keys("n", "down", "enter", "end", "enter")
 	e := x.ed()
 	if !e.now().Theme().Light {
 		t.Error("it should be light")
 	}
-	x.keys("enter", "tab") // keep the background, skip the text
+	x.keys("enter", "tab")
 	x.sees("Color 3 of 22")
 	x.keys("#").typeText("cc3333").keys("enter").sees("Color 3 of 22")
 	x.keys("enter")

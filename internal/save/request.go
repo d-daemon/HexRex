@@ -1,5 +1,3 @@
-// Package save plans a save, hands it to the Lua plugin, and checks what Rex
-// did with it.
 package save
 
 import (
@@ -10,14 +8,12 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Slots holds the IDs of the themes in use. An empty one is unknown.
+// An empty ID is unknown.
 type Slots struct{ Light, Dark string }
 
-// State is what Rex has at one moment.
 type State struct{ rex.Settings }
 
-// Read asks Rex for its state. The client may be nil, and then all of it is
-// unknown.
+// The client may be nil, and then all of it is unknown.
 func Read(ctx context.Context, c rex.Client) State {
 	if c == nil {
 		return State{}
@@ -34,8 +30,6 @@ func (s State) Find(t theme.Theme) (id string, ok bool) {
 	return id, exact || id != "" && t.Origin != theme.Mine
 }
 
-// nearest prefers a theme with exactly the same colors. If there's none, the
-// background, text and terminal colors are enough.
 func (s State) nearest(t theme.Theme) (id string, exact bool) {
 	for _, x := range s.Themes {
 		if !sameColors(x, t) {
@@ -52,7 +46,6 @@ func (s State) nearest(t theme.Theme) (id string, exact bool) {
 	return id, false
 }
 
-// SameName reports whether Rex already has a different theme by this name.
 func (s State) SameName(t theme.Theme) bool {
 	if _, same := s.Find(t); same {
 		return false
@@ -79,17 +72,16 @@ func sameColors(x rex.SavedTheme, t theme.Theme) bool {
 	return c.Name != "" && c.Background == t.Background && c.Foreground == t.Foreground && c.ANSI == t.ANSI
 }
 
-// Request is one step: what a single key press asks Rex to do.
 type Request struct {
-	BlockID string // HexRex's own pane
+	BlockID string
 	Created time.Time
 	Imports []string
-	Light   string // ID to set after the imports, or empty
+	Light   string
 	Dark    string
-	Scheme  string // Color Scheme to set at the end, or empty
+	Scheme  string
 
 	// Not written to pending.json:
-	Before    Slots        // both slots when the menu opened
+	Before    Slots
 	WantLight *theme.Theme // what the slot should hold at the end; nil means as before
 	WantDark  *theme.Theme
 	OldScheme string // for putting Scheme back; empty if unknown
@@ -98,11 +90,9 @@ type Request struct {
 	second   bool
 }
 
-// PutsBack reports whether this step only restores the original themes.
 func (r Request) PutsBack() bool { return r.WantLight == nil && r.WantDark == nil }
 
-// Plan makes the first step, and writes the theme files it needs. A nil theme
-// means that slot must not change.
+// A nil theme means that slot must not change.
 func Plan(dir string, s State, light, dark *theme.Theme) (Request, error) {
 	r := Request{Before: s.slots(), WantLight: light, WantDark: dark}
 	for _, slot := range []struct {
@@ -137,8 +127,6 @@ func Plan(dir string, s State, light, dark *theme.Theme) (Request, error) {
 	return r, nil
 }
 
-// MakeVisible adds a change of Rex's Color Scheme, if the light or dark theme
-// wouldn't show without it.
 func (r *Request) MakeVisible(s State, light bool) {
 	want := "dark"
 	if light {
@@ -149,8 +137,6 @@ func (r *Request) MakeVisible(s State, light bool) {
 	}
 }
 
-// putBack makes a step that restores both slots, and the Color Scheme if this
-// step changes it.
 func (r Request) putBack() *Request {
 	return &Request{BlockID: r.BlockID, Before: r.Before, Light: r.Before.Light, Dark: r.Before.Dark, Scheme: r.OldScheme}
 }

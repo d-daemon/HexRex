@@ -8,7 +8,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Tone limits a search to light or dark themes.
 type Tone int
 
 const (
@@ -17,10 +16,9 @@ const (
 	DarkOnly
 )
 
-// Filter limits a search.
 type Filter struct {
 	Tone    Tone
-	Popular bool // only themes in the popular list
+	Popular bool
 }
 
 func (f Filter) allows(t theme.Theme) bool {
@@ -30,15 +28,10 @@ func (f Filter) allows(t theme.Theme) bool {
 	return f.Tone == AnyTone || (f.Tone == LightOnly) == t.Light
 }
 
-// Search returns the themes whose name or author contains every word of the
-// query, best matches first. It ignores case, accents and punctuation. An
-// empty query returns everything the filter allows, sorted by name.
 func (c *Catalog) Search(query string, f Filter) []theme.Theme {
 	return Match(c.filter(f.allows), query)
 }
 
-// Match searches any list of themes by the same rule. An empty query returns
-// the list as it is.
 func Match(themes []theme.Theme, query string) []theme.Theme {
 	q := searchText(query)
 	words := strings.Fields(q)
@@ -86,7 +79,6 @@ func Match(themes []theme.Theme, query string) []theme.Theme {
 	return out
 }
 
-// searchText folds text and turns punctuation into single spaces.
 func searchText(s string) string {
 	return strings.Join(strings.FieldsFunc(fold(s), func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && !unicode.IsMark(r)

@@ -12,9 +12,8 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-const maxFileName = 100 // bytes
+const maxFileName = 100
 
-// FileName is what Rex will show as the theme's name.
 func FileName(t theme.Theme) string {
 	name := strings.NewReplacer("/", "-", ":", "-").Replace(theme.CleanText(t.Name))
 	name = strings.TrimLeft(name, ". ")

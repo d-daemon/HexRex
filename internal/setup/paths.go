@@ -8,16 +8,14 @@ import (
 	"strings"
 )
 
-// Install is where the program and the plugin are.
 type Install struct {
 	Program, Plugin string
 	Homebrew        bool
-	Fragile         bool // in a folder that people tend to clean up
+	Fragile         bool
 }
 
 var cellar = regexp.MustCompile(`^(.*)/Cellar/hexrex/[^/]+/bin/hexrex$`)
 
-// FindInstall finds the plugin that belongs to the running program.
 func FindInstall(env Env) (Install, error) {
 	exe, err := filepath.EvalSymlinks(env.Exe)
 	if err != nil {

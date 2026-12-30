@@ -12,7 +12,6 @@ const (
 	upstreamRepo = "mbadolato/iTerm2-Color-Schemes"
 )
 
-// sites are the three addresses GitHub serves things from.
 type sites struct{ api, raw, web string }
 
 var github = sites{"https://api.github.com", "https://raw.githubusercontent.com", "https://github.com"}

@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Builds the release files: one archive per kind of Mac, and their checksums.
-#   tools/release/build.sh 0.1.0 dist/release
 set -euo pipefail
 
 version=${1:-} out=${2:-}
@@ -37,7 +35,6 @@ pack() {
   if [[ ! -f $text/LICENSE ]]; then text=$(dirname "$text"); fi
   grep -q 'The Go Authors' "$text/LICENSE"
   cp "$text/LICENSE" "$dir/licenses/go/go.txt"
-  # Every library that's in the program, with its own license text.
   go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}}{{end}}{{end}}' ./cmd/hexrex | sort -u >"$work/$arch.modules"
   while read -r module folder; do
     [[ -n $module ]] || continue

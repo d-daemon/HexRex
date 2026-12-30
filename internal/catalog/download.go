@@ -19,7 +19,6 @@ const (
 	maxRedirects  = 5
 )
 
-// What can go wrong with a download. Fetch wraps one of these.
 var (
 	ErrUnreachable = errors.New("couldn't reach GitHub")
 	ErrGone        = errors.New("this download is no longer available")
@@ -28,20 +27,17 @@ var (
 	ErrSaving      = errors.New("couldn't save the themes")
 )
 
-// Offer describes the download before it happens.
 type Offer struct {
-	URL    string // full HTTPS address of the pinned archive
-	Bytes  int64  // its exact size
-	Themes int    // how many themes it adds
-	Dir    string // where they're kept
+	URL    string
+	Bytes  int64
+	Themes int
+	Dir    string
 }
 
-// Downloader gets the themes that aren't built in, and keeps them on disk. It
-// only uses the network in Fetch.
 type Downloader struct {
 	dir     string
 	source  Source
-	index   map[string]Other // by name inside the archive
+	index   map[string]Other
 	nonfree func(string) bool
 	builtin map[string]bool
 	limits  limits
@@ -49,10 +45,9 @@ type Downloader struct {
 	transport http.RoundTripper
 	timeout   time.Duration
 
-	mu sync.Mutex // guards the files
+	mu sync.Mutex
 }
 
-// NewDownloader keeps themes in dir, which doesn't have to exist.
 func NewDownloader(dir string, c *Catalog) (*Downloader, error) {
 	s := c.source
 	if s.ArchiveURL == "" || len(s.ArchiveSHA256) != 64 || s.ArchiveSize <= 0 {
@@ -77,13 +72,10 @@ func NewDownloader(dir string, c *Catalog) (*Downloader, error) {
 	return d, nil
 }
 
-// Offer returns what Fetch would download.
 func (d *Downloader) Offer() Offer {
 	return Offer{URL: d.source.ArchiveURL, Bytes: d.source.ArchiveSize, Themes: len(d.index), Dir: d.dir}
 }
 
-// Fetch downloads, checks and stores the themes. If anything fails, the ones
-// from before stay as they were. It doesn't change the catalog.
 func (d *Downloader) Fetch(ctx context.Context) ([]theme.Theme, error) {
 	archive, err := d.get(ctx)
 	if err != nil {

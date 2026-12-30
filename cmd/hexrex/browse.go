@@ -22,7 +22,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/ui"
 )
 
-const listLimit = 2 * time.Second // for finding the other panes
+const listLimit = 2 * time.Second
 
 func terminal(w io.Writer) (*os.File, bool) {
 	f, ok := w.(*os.File)
@@ -34,7 +34,6 @@ func fail(stderr io.Writer, err error) int {
 	return exitFail
 }
 
-// openLocked opens the store and takes the lock.
 func openLocked(stderr io.Writer) (st *store.Store, unlock func(), code int) {
 	st, err := store.Open("")
 	if err != nil {
@@ -129,7 +128,6 @@ func browse(stdout, stderr io.Writer) int {
 	return exitOK
 }
 
-// restore cleans up after a HexRex that was killed.
 func restore(stdout, stderr io.Writer) int {
 	st, unlock, code := openLocked(stderr)
 	if code != exitOK {

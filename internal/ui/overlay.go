@@ -14,8 +14,8 @@ type overlay interface {
 }
 
 type closeOverlayMsg struct {
-	Note     string // status line text, or ""
-	Original bool   // panes were reset, so the original colors are showing
+	Note     string
+	Original bool
 }
 
 type help struct{}

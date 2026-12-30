@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Fails if a workflow uses an action that isn't pinned to a full commit hash.
-#   tools/release/check-pins.sh [FOLDER]
 set -euo pipefail
 
 folder=${1:-.github/workflows}

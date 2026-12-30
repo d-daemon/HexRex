@@ -18,7 +18,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/store"
 )
 
-// TestMain lets the test binary act as the real program.
 func TestMain(m *testing.M) {
 	if os.Getenv("HEXREX_TEST_PROGRAM") != "" {
 		os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
@@ -28,7 +27,6 @@ func TestMain(m *testing.M) {
 
 const resetCodes = "\x1b]104\x1b\\\x1b]110\x1b\\\x1b]111\x1b\\\x1b]112\x1b\\\x1b]117\x1b\\\x1b]119\x1b\\"
 
-// screen is a pseudo-terminal that runs one program.
 type screen struct {
 	t      *testing.T
 	cmd    *exec.Cmd
@@ -92,8 +90,6 @@ func (x *screen) exit() int {
 	}
 }
 
-// sandbox is an environment where the real Rex can't be reached: REX_BIN_DIR
-// comes before every other place HexRex looks for it.
 type sandbox struct {
 	t     *testing.T
 	state string
@@ -179,7 +175,6 @@ func TestBrowseWithoutPanes(t *testing.T) {
 	x.waitFor(resetCodes)
 }
 
-// pane starts a harmless program in its own terminal, and a rex that lists it.
 func paneAndRex(t *testing.T) (*screen, sandbox) {
 	other := startOn(t, exec.Command("/bin/cat"))
 	return other, newSandbox(t, fmt.Sprintf(`case "$*" in
@@ -224,7 +219,7 @@ func TestRestoreAfterAKill(t *testing.T) {
 		if code := y.exit(); code != 0 {
 			t.Errorf("run %d: exit code %d, %q", i, code, y.output())
 		}
-		y.waitFor(resetCodes) // its own pane
+		y.waitFor(resetCodes)
 	}
 	other.waitFor(resetCodes)
 	if _, err := os.Stat(file); !os.IsNotExist(err) {
@@ -283,7 +278,7 @@ func TestDraftSurvivesAKill(t *testing.T) {
 	x.master.WriteString("#")
 	x.waitFor("Six digits")
 	x.master.WriteString("123456\r")
-	pane.waitFor("\x1b]11;#123456") // the other pane follows
+	pane.waitFor("\x1b]11;#123456")
 	drafts := filepath.Join(s.state, "mine", "drafts", "*.json")
 	for end := time.Now().Add(5 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		if found, _ := filepath.Glob(drafts); len(found) == 1 {

@@ -26,7 +26,7 @@ var writeFile = store.WriteFileAtomic
 
 type stored struct {
 	Version int           `json:"version"`
-	SHA256  string        `json:"sha256"` // of the archive the themes came from
+	SHA256  string        `json:"sha256"`
 	Themes  []storedTheme `json:"themes"`
 
 	themes []theme.Theme
@@ -39,12 +39,12 @@ type storedTheme struct {
 	Author    string `json:"author"`
 	SourceURL string `json:"source_url"`
 	PairID    string `json:"pair_id"`
-	Ghostty   string `json:"ghostty"` // the colors, as a Ghostty theme file
+	Ghostty   string `json:"ghostty"`
 }
 
 func (d *Downloader) file() string { return filepath.Join(d.dir, "themes.json") }
 
-// save replaces the stored themes in one step. The caller holds mu.
+// The caller holds mu.
 func (d *Downloader) save(s stored) error {
 	s.Version, s.Themes = storedVersion, []storedTheme{}
 	for _, t := range s.themes {
@@ -134,7 +134,6 @@ func (d *Downloader) parse(b []byte) (stored, error) {
 	return s, nil
 }
 
-// Remove deletes one downloaded theme. Favorites have their own copy.
 func (d *Downloader) Remove(id string) error {
 	d.mu.Lock()
 	defer d.mu.Unlock()

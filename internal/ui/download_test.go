@@ -100,7 +100,7 @@ func TestDownload(t *testing.T) {
 	}
 	h.keys("x", "y").sees("Deleted Aurora Extra.")
 	h.want("listed", h.listed(), "aurora-night aurora-day")
-	h.sees("Update extra themes") // which brings it back
+	h.sees("Update extra themes")
 	if len(h.st.Favorites()) != 1 {
 		t.Error("the favorite is gone")
 	}
@@ -141,7 +141,7 @@ func TestCancelDownload(t *testing.T) {
 	h, f := newDownloads(t)
 	h.open("all").keys("end", "enter")
 	box := h.overlay.(*downloadBox)
-	_, start := h.Update(press("y")) // runs later, like in the real program
+	_, start := h.Update(press("y"))
 	h.sees("Esc cancels")
 	h.keys("n", "r", "y").sees("Downloading")
 	h.keys("esc").sees("Download canceled.")
@@ -154,7 +154,7 @@ func TestCancelDownload(t *testing.T) {
 		t.Error("the download wasn't canceled")
 	}
 	msg.err = errors.New("canceled")
-	h.send(msg) // too late to matter
+	h.send(msg)
 	if h.overlay != nil || box.err != nil {
 		t.Error("a canceled download still reports")
 	}

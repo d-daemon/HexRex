@@ -20,12 +20,11 @@ const (
 
 type result struct {
 	stdout    []byte
-	stderr    string // cleaned and shortened, safe to show
+	stderr    string
 	rawStderr []byte // never show this
 	code      int
 }
 
-// limited keeps the first max bytes, and calls full once there are more.
 type limited struct {
 	buf  bytes.Buffer
 	max  int
@@ -46,13 +45,11 @@ func (l *limited) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-// run starts one program without a shell and waits for it. An exit code other
-// than 0 isn't an error here.
+// An exit code other than 0 isn't an error here.
 func run(ctx context.Context, timeout time.Duration, path string, args ...string) (result, error) {
 	return runWith(ctx, nil, timeout, path, args...)
 }
 
-// runWith is run with an environment. nil means HexRex's own.
 func runWith(ctx context.Context, env []string, timeout time.Duration, path string, args ...string) (result, error) {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
@@ -79,7 +76,6 @@ func runWith(ctx context.Context, env []string, timeout time.Duration, path stri
 	return r, err
 }
 
-// failure describes a call that ended with an exit code other than 0.
 func (r result) failure() error {
 	if r.code == 0 {
 		return nil
@@ -90,7 +86,6 @@ func (r result) failure() error {
 	return fmt.Errorf("Rex says: %s", r.stderr)
 }
 
-// ask runs rex and reads its JSON reply into v.
 func (c *client) ask(ctx context.Context, v any, args ...string) error {
 	r, err := run(ctx, c.opts.Timeout, c.opts.RexPath, args...)
 	if err != nil {

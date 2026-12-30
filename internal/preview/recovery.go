@@ -28,7 +28,6 @@ type recovery struct {
 	Panes   []target `json:"panes"`
 }
 
-// writeRecovery saves which panes need a reset. With none, it removes the file.
 func writeRecovery(path string, panes []target) error {
 	if len(panes) == 0 {
 		return store.RemoveFile(path)

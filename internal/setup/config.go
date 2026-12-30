@@ -11,16 +11,14 @@ import (
 
 const maxConfig = 4 << 20
 
-// Config is the user's init.lua.
 type Config struct {
-	Path   string // where Rex looks
-	Real   string // the file to edit, after following links
+	Path   string
+	Real   string
 	Exists bool
 	Mode   fs.FileMode
 	Data   []byte
 }
 
-// FindConfig finds init.lua in the same order as Rex, and reads it.
 func FindConfig(env Env) (Config, error) {
 	var c Config
 	switch custom := env.Getenv("REX_CONFIG"); {

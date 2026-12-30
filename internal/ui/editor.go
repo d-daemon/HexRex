@@ -15,7 +15,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// part is what the arrow keys act on.
 type part int
 
 const (
@@ -27,32 +26,31 @@ const (
 )
 
 const (
-	maxStrength = .33 // a little more than any screen color in sRGB has
-	big         = 5   // what Shift does to a step
+	maxStrength = .33
+	big         = 5
 )
 
 var (
-	sliderStep  = [sliderCount]float64{.01, .01, 3} // our own judgment, like big
+	sliderStep  = [sliderCount]float64{.01, .01, 3}
 	sliderNames = [sliderCount]string{"Lightness", "Strength", "Hue"}
 )
 
-// editor changes one theme. Every change is previewed, and kept as a draft.
 type editor struct {
 	m      *model
 	s      *editState
-	entry  mine.Entry  // the colors are in s
+	entry  mine.Entry
 	base   *mine.Entry // no draft is needed while nothing differs from this
 	opened builder.Palette
 
 	order  []builder.Slot
-	cur    int // in order
+	cur    int
 	focus  part
 	slider slider
 	sug    int
 	warn   int
 
-	walking    bool   // color by color
-	beforeWalk action // the question before the first color
+	walking    bool
+	beforeWalk action
 	compare    bool
 
 	hidden      map[builder.Warning]bool
@@ -73,7 +71,6 @@ func newEditor(m *model, e mine.Entry, base *mine.Entry) *editor {
 
 func (e *editor) slot() builder.Slot { return e.order[e.cur] }
 
-// now is the theme as it is in the editor.
 func (e *editor) now() mine.Entry {
 	out := e.entry
 	out.Palette, out.AutoFill = e.s.palette, e.s.autoFill
@@ -82,7 +79,6 @@ func (e *editor) now() mine.Entry {
 
 func (e *editor) show() tea.Cmd { return e.m.showTheme(e.now().Theme()) }
 
-// refresh works out the suggestions and warnings again.
 func (e *editor) refresh() {
 	e.suggestions = e.m.index.Suggest(e.s.palette, e.slot())
 	e.suggestions = e.suggestions[:min(8, len(e.suggestions))]
@@ -101,7 +97,6 @@ func (e *editor) fix(w builder.Warning) builder.Fix {
 	return f
 }
 
-// changed runs after every change: it previews it and plans a draft.
 func (e *editor) changed() tea.Cmd {
 	e.compare = false
 	e.refresh()
@@ -117,7 +112,6 @@ func (e *editor) changed() tea.Cmd {
 	return tea.Batch(show, e.m.after(draftDelay, draftMsg{e.m.draftSeq}))
 }
 
-// did reports a change, or nothing if there was none.
 func (e *editor) did(changed bool) (overlay, tea.Cmd) {
 	if !changed {
 		return e, nil
@@ -125,7 +119,6 @@ func (e *editor) did(changed bool) (overlay, tea.Cmd) {
 	return e, e.changed()
 }
 
-// leave writes the draft and returns to the list.
 func (e *editor) leave() (overlay, tea.Cmd) {
 	return e, func() tea.Msg {
 		if err := e.m.drafts.flush(); err != nil {
@@ -311,7 +304,6 @@ var editorHelp = []string{
 	"s  save             x  export",
 }
 
-// walkKey handles the keys that differ while going color by color.
 func (e *editor) walkKey(k string) (next overlay, cmd tea.Cmd, used bool) {
 	on := func() {
 		if e.cur == len(e.order)-1 {
@@ -360,7 +352,6 @@ func (e *editor) walkKey(k string) (next overlay, cmd tea.Cmd, used bool) {
 	return next, cmd, true
 }
 
-// refill offers new colors for everything that isn't the user's.
 func (e *editor) refill() (overlay, tea.Cmd) {
 	f := builder.Refill(e.s.palette)
 	if len(f.Changes) == 0 {
@@ -386,7 +377,6 @@ func (e *editor) apply(f builder.Fix, allowLocked, keep bool, again action) (ove
 	return e, e.changed()
 }
 
-// lists shows old and new colors under a heading.
 func (e *editor) lists(heading string, changes []builder.Change) func(int) []string {
 	return func(w int) []string {
 		var out []string
@@ -459,7 +449,6 @@ func (e *editor) fixThis() (overlay, tea.Cmd) {
 	return b, nil
 }
 
-// lockedOnly is the part of a fix that changes the user's colors, or the rest.
 func lockedOnly(f builder.Fix, locked bool) builder.Fix {
 	out := builder.Fix{Solved: f.Solved}
 	for _, c := range f.Changes {
@@ -531,7 +520,6 @@ func (e *editor) askName() overlay {
 	return b
 }
 
-// spot is a place to click. The action gets the distance from its left edge.
 type spot struct {
 	y, from, to int
 	do          func(x int) (overlay, tea.Cmd)
@@ -565,7 +553,6 @@ func (e *editor) marked(on bool, focus part, s string) string {
 	return "> " + s
 }
 
-// draw returns the screen, and where to click on it.
 func (e *editor) draw(w, h int) ([]string, []spot) {
 	warnRows := 5
 	if h < 16 {
@@ -613,7 +600,6 @@ func (e *editor) drawHeader(w int) string {
 	return " " + fit(style(bold, left), w-2-width(right)) + " " + right
 }
 
-// drawColors lists the colors, with the highlighted one in view.
 func (e *editor) drawColors(clicks *spots, listW, body int, wide bool) []string {
 	noColor := e.m.deps.NoColor
 	top := max(0, min(e.cur-body/2, len(e.order)-body))
@@ -645,8 +631,6 @@ func (e *editor) drawColors(clicks *spots, listW, body int, wide bool) []string 
 	return list
 }
 
-// drawPanel shows the highlighted color, its sliders and its suggestions. x is
-// where the panel starts.
 func (e *editor) drawPanel(clicks *spots, x, panelW, body int) []string {
 	slot := e.slot()
 	whose := "not yours"
@@ -714,7 +698,6 @@ func (e *editor) drawPanel(clicks *spots, x, panelW, body int) []string {
 	return panel
 }
 
-// drawWarnings starts at screen line y.
 func (e *editor) drawWarnings(clicks *spots, y, w, warnRows int) []string {
 	noColor := e.m.deps.NoColor
 	count := " No problems found "
@@ -745,7 +728,6 @@ func (e *editor) drawWarnings(clicks *spots, y, w, warnRows int) []string {
 	return lines
 }
 
-// slideTo moves a slider to a share of its width.
 func (e *editor) slideTo(which slider, share float64) bool {
 	c := e.s.exactOf(e.slot())
 	switch which {

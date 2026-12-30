@@ -20,7 +20,6 @@ var atStep = func(string) error { return nil }
 
 var errChanged = errors.New("init.lua changed while you were deciding, so nothing was changed. Run the command again")
 
-// backupPath is a name that isn't taken yet.
 func backupPath(env Env, cfg Config) string {
 	base := cfg.Real + ".hexrex-" + env.Now().Format("20060102-150405")
 	path := base + ".bak"
@@ -80,8 +79,6 @@ func replace(path string, data []byte, mode fs.FileMode) (err error) {
 	return os.Rename(f.Name(), path)
 }
 
-// makeFolders creates a folder and its parents, and returns the new ones,
-// innermost first.
 func makeFolders(dir string) ([]string, error) {
 	var made []string
 	for d := dir; ; d = filepath.Dir(d) {
@@ -93,8 +90,6 @@ func makeFolders(dir string) ([]string, error) {
 	return made, os.MkdirAll(dir, 0o700)
 }
 
-// edit replaces the config, lets accept judge the result, and puts the
-// original back if anything goes wrong.
 func edit(ctx context.Context, env Env, cli RexCLI, cfg Config, data []byte, backup string, accept func(rex.Check) error) (rex.Check, error) {
 	now, err := FindConfig(env)
 	if err != nil {

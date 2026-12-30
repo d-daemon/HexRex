@@ -1,4 +1,3 @@
-// Package ui is HexRex's browsing screen.
 package ui
 
 import (
@@ -26,48 +25,44 @@ const (
 	signalLimit  = 300 * time.Millisecond // Rex allows under a second
 )
 
-// Deps is what the screen needs.
 type Deps struct {
 	Catalog *catalog.Catalog
 	Store   *store.Store
 	Preview Previewer
-	Output  *Terminal // shared with the preview session
-	Input   *os.File  // nil means standard input
+	Output  *Terminal
+	Input   *os.File // nil means standard input
 	NoColor bool
-	Notice  string // one line to show at start, or ""
+	Notice  string
 
 	Download   Downloader // nil if there's nothing to download
-	Downloaded bool       // the extra themes are here and up to date
-	HasOld     bool       // the extra themes are here, but from an older release
+	Downloaded bool
+	HasOld     bool
 
 	Mine *mine.Library // the user's own themes; nil turns the builder off
 
 	Rex     rex.Client // nil if Rex wasn't found
-	BlockID string     // HexRex's own pane
-	Loaded  bool       // the plugin opened HexRex, so Rex handles Enter
+	BlockID string
+	Loaded  bool // the plugin opened HexRex, so Rex handles Enter
 }
 
-// Previewer shows themes in the open panes. *preview.Session is one.
 type Previewer interface {
 	Show(theme.Theme)
 	Restore(context.Context) error
 	Skipped() int
 }
 
-// Downloader gets the themes that aren't built in. *catalog.Downloader is one.
 type Downloader interface {
 	Offer() catalog.Offer
 	Fetch(context.Context) ([]theme.Theme, error)
 	Remove(id string) error
 }
 
-// gate stops all previews once quitting starts.
 type gate struct {
 	p      Previewer
 	mu     sync.Mutex
 	closed atomic.Bool
 	once   sync.Once
-	first  func() // runs before the first restore, if set
+	first  func()
 }
 
 func (g *gate) Show(t theme.Theme) {
@@ -108,9 +103,6 @@ func (g *gate) closeWithin(limit time.Duration) error {
 	return g.close(ctx)
 }
 
-// Run shows the screen until the user quits. However it ends, it puts the
-// colors back first. An error can mean that some panes still show preview
-// colors.
 func Run(ctx context.Context, d Deps) error {
 	return runModel(ctx, newModel(d, &gate{p: d.Preview}))
 }

@@ -1,7 +1,6 @@
 name: Theme updates
 
-# Looks for a new release of iTerm2-Color-Schemes and reports what changed.
-# It opens a pull request only if the repository variable THEME_UPDATE_PR is
+# This opens a pull request only if the repository variable THEME_UPDATE_PR is
 # "true", and it never merges one.
 
 on:
@@ -65,8 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # to push the branch
-      pull-requests: write # to open the pull request
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

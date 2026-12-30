@@ -5,30 +5,26 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-const redGreenLimit = 0.05 // our own judgment
+const redGreenLimit = 0.05
 
-// WarningKind is what's wrong.
 type WarningKind int
 
-// The kinds.
 const (
 	LowContrast WarningKind = iota
 	RedGreen
 	MidTone
 )
 
-// Warning is a possible problem. Two equal warnings are ==, so it can be a map
-// key.
+// Two equal warnings are ==, so it can be a map key.
 type Warning struct {
 	Kind              WarningKind
 	Strong            bool
 	Slot              Slot
-	Other             Slot // Green for RedGreen, otherwise Background
+	Other             Slot
 	Color, OtherColor theme.RGB
-	Value, Limit      float64 // contrast, simulated distance, or luminance
+	Value, Limit      float64
 }
 
-// limits returns the contrast below which a slot warns, and warns strongly.
 func limits(s Slot) (warn, strong float64) {
 	switch {
 	case s == Foreground:
@@ -41,7 +37,6 @@ func limits(s Slot) (warn, strong float64) {
 	return 0, 0
 }
 
-// Check lists the problems, the most important first.
 func Check(p Palette) []Warning {
 	bg := p.Colors[Background]
 	var first, strong, rest []Warning

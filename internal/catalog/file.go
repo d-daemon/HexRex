@@ -16,20 +16,18 @@ import (
 
 const (
 	fileVersion = 1
-	maxFileSize = 32 << 20 // unpacked
+	maxFileSize = 32 << 20
 	maxIDLength = 64
 )
 
-// File is the content of catalog.json.gz. tools/catalog writes it.
 type File struct {
 	Version int           `json:"version"`
 	Source  Source        `json:"source"`
-	Themes  []theme.Theme `json:"themes"`  // built in, sorted by ID
-	Others  []Other       `json:"others"`  // allowed as downloads only
-	Nonfree []string      `json:"nonfree"` // names that must never be offered
+	Themes  []theme.Theme `json:"themes"`
+	Others  []Other       `json:"others"`
+	Nonfree []string      `json:"nonfree"`
 }
 
-// Source says which upstream archive the catalog was built from.
 type Source struct {
 	Release       string `json:"release"`
 	ArchiveURL    string `json:"archive_url"`
@@ -37,9 +35,8 @@ type Source struct {
 	ArchiveSize   int64  `json:"archive_size"`
 }
 
-// Other is a theme that isn't built in. It has no colors here.
 type Other struct {
-	File      string `json:"file"` // name inside the archive
+	File      string `json:"file"`
 	ID        string `json:"id"`
 	Name      string `json:"name"`
 	PairID    string `json:"pair_id,omitempty"`
@@ -48,7 +45,7 @@ type Other struct {
 	SourceURL string `json:"source_url,omitempty"`
 }
 
-// Encode compresses a file. The gzip header has no time in it.
+// The gzip header has no time in it, so the same themes give the same file.
 func Encode(f File) ([]byte, error) {
 	var b bytes.Buffer
 	z, err := gzip.NewWriterLevel(&b, gzip.BestCompression)
@@ -64,7 +61,6 @@ func Encode(f File) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// Decode reads what Encode writes, and checks the version and every ID.
 func Decode(b []byte) (File, error) {
 	z, err := gzip.NewReader(bytes.NewReader(b))
 	if err != nil {
@@ -110,15 +106,12 @@ var embeddable = map[string]bool{
 	"CC-BY-4.0": true, "WTFPL": true, "Unlicense": true, "MIT OR Apache-2.0": true,
 }
 
-// Embeddable reports whether a theme with this exact license may be built in.
 func Embeddable(license string) bool { return embeddable[license] }
 
 var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-// ValidID reports whether an ID is safe to use as a folder name.
 func ValidID(id string) bool { return len(id) <= maxIDLength && idPattern.MatchString(id) }
 
-// MakeID suggests an ID for a theme name. The caller handles collisions.
 func MakeID(name string) string {
 	var b strings.Builder
 	for _, r := range fold(strings.ReplaceAll(name, "+", " plus ")) {
@@ -151,7 +144,6 @@ var accents = func() map[rune]string {
 	return m
 }()
 
-// fold lowercases text and drops common Latin accents.
 func fold(s string) string {
 	var b strings.Builder
 	for _, r := range s {

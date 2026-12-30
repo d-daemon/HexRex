@@ -42,7 +42,6 @@ func randomColor(r *rand.Rand) theme.RGB {
 	return theme.RGB{R: uint8(r.IntN(256)), G: uint8(r.IntN(256)), B: uint8(r.IntN(256))}
 }
 
-// wild is a palette with any colors and any locks.
 func wild(r *rand.Rand) Palette {
 	var p Palette
 	for s := range p.Colors {
@@ -137,7 +136,6 @@ func TestStart(t *testing.T) {
 			t.Errorf("%d accents were accepted", len(accents))
 		}
 	}
-	// Two of the same hue take neighboring slots, unchanged.
 	p, _, err := Start(bg, []theme.RGB{red, hex("ee1111")})
 	if err != nil || p.Seed != Red || p.Colors[Red] != red || !p.Locked[Red] || !p.Locked[Background] {
 		t.Errorf("%+v %v", p, err)
@@ -176,7 +174,7 @@ func BenchmarkFill(b *testing.B) {
 	}
 }
 
-func BenchmarkFillSlow(b *testing.B) { // many red and green rounds
+func BenchmarkFillSlow(b *testing.B) {
 	p, _, _ := Start(hex("fbf1c7"), []theme.RGB{hex("b57614")})
 	for b.Loop() {
 		Fill(p)

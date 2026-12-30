@@ -10,12 +10,11 @@ import (
 	"strings"
 )
 
-// Loaded says how HexRex gets into Rex. More than one can be true.
 type Loaded struct {
-	Block  *block // our own lines
-	Rexpkg int    // line that loads rexpkg, if rexpkg loads HexRex
-	Line   int    // a line the user wrote
-	Server bool   // the running Rex server has the action
+	Block  *block
+	Rexpkg int
+	Line   int
+	Server bool
 }
 
 func (l Loaded) inConfig() bool { return l.Block != nil || l.Rexpkg > 0 || l.Line > 0 }
@@ -60,13 +59,11 @@ func findLoaded(ctx context.Context, cfg Config, cli RexCLI) (Loaded, error) {
 
 var longOpen = regexp.MustCompile(`^\[(=*)\[`)
 
-// withoutComments blanks Lua comments and keeps the line breaks.
 func withoutComments(s string) string {
 	var b strings.Builder
 	blank := func(t string) {
 		b.WriteString(strings.Repeat("\n", strings.Count(t, "\n")))
 	}
-	// long returns the length of a [[...]] at the start of t, or 0.
 	long := func(t string) int {
 		m := longOpen.FindStringSubmatch(t)
 		if m == nil {

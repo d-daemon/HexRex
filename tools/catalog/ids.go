@@ -13,7 +13,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// idFile gives every upstream theme an ID that never changes.
 type idFile struct {
 	Version int                `json:"version"`
 	IDs     map[string]idEntry `json:"ids"`
@@ -60,7 +59,7 @@ func (f *idFile) assign(names []string, parsed map[string]theme.Theme, notRename
 	for id, e := range f.IDs {
 		byName[e.Name] = id
 	}
-	missing := map[string][]string{} // colors to IDs
+	missing := map[string][]string{}
 	for id, e := range f.IDs {
 		if _, here := parsed[e.Name]; here || e.Retired {
 			continue

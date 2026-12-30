@@ -1,13 +1,3 @@
--- HexRex
--- Browse, preview and save terminal themes.
---
---   require("plugins.hexrex").setup{ key = "cmd+shift+t" }
---
--- Options, all optional:
---   key        bind "Browse Themes" to this key. No default
---   bin        full path to the hexrex program, if it isn't next to this plugin
---   state_dir  where favorites and saved themes are kept (default ~/.local/state/hexrex)
-
 local M = {}
 
 local ROOT = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*)/[^/]+$") or "."
@@ -28,7 +18,6 @@ local function notice(text)
       command = { "/bin/sh", "-c", [[printf '\033[?25l\n  \033[1m%s\033[0m\n  %s' "$1" "$2"; /bin/sleep 2.5]], "sh", "HexRex", text } } } }
 end
 
--- HexRex's pane in this session, and the window that holds `block_id`.
 local function look(view, block_id)
   local pane, window
   for _, w in ipairs(view.windows or {}) do
@@ -68,7 +57,7 @@ local function valid_path(p, state_dir)
   return id ~= nil and id ~= "." and id ~= ".." and name ~= "." and name ~= ".."
 end
 
--- The choice waiting in HexRex's save menu, or nil. The file is untrusted: any doubt means no save.
+-- The file is untrusted: any doubt means no save.
 local function read_pending(path, state_dir, block_id)
   local f = io.open(path, "r")
   if not f then return nil end
@@ -91,7 +80,6 @@ local function read_pending(path, state_dir, block_id)
   return p
 end
 
--- Saves the waiting choice. Returns false if there is none.
 local function save(state_dir, block_id)
   local path = state_dir .. "/pending.json"
   local p = read_pending(path, state_dir, block_id)
@@ -104,7 +92,6 @@ local function save(state_dir, block_id)
   return true
 end
 
--- Whether Esc would only close a menu or clear a search in HexRex.
 local function esc_goes_back(state_dir, block_id)
   local f = io.open(state_dir .. "/esc-goes-back", "r")
   if not f then return false end
@@ -114,7 +101,6 @@ local function esc_goes_back(state_dir, block_id)
 end
 
 local function find_program()
-  -- In a downloaded release, where rexpkg puts it, or where Homebrew does.
   for _, path in ipairs{ ROOT .. "/../hexrex", ROOT .. "/../bin/hexrex", ROOT .. "/../../../bin/hexrex" } do
     if readable(path) then return path end
   end
@@ -127,7 +113,6 @@ local function tidy(path)
   return (path:gsub("/+", "/"):gsub("(.)/$", "%1"))
 end
 
--- An absolute path from an option, without a trailing slash.
 local function path_option(opts, name)
   local value = opts[name]
   if value == nil then return nil end

@@ -37,7 +37,6 @@ func TestSaveAMadeTheme(t *testing.T) {
 		t.Error("the original colors should show")
 	}
 
-	// Again, with one color changed.
 	x.run(x.edit(got.Theme()))
 	x.keys("down", "down", "]", "s").sees("Rex will keep the earlier version too.")
 	x.sees("Night/Shift 2")
@@ -53,7 +52,7 @@ func TestSaveADarkThemeAsLight(t *testing.T) {
 	x.starts(startPalette())
 	x.keys("s", "enter").tick()
 	x.keys("down").sees("> Set as light theme")
-	x.rexEnter(false).tick().rexEnter(false) // Rex needs a second step for this
+	x.rexEnter(false).tick().rexEnter(false)
 	x.want("light", x.rex.Light, "FAKE-1")
 }
 
@@ -62,7 +61,7 @@ func TestNoDraftAfterSaving(t *testing.T) {
 	x.starts(startPalette())
 	x.keys("]", "s", "enter").tick() // the draft's timer fires after the save
 	x.keys("esc")
-	if err := x.drafts.flush(); err != nil { // as when quitting
+	if err := x.drafts.flush(); err != nil {
 		t.Fatal(err)
 	}
 	if l := reopened(t, x.harness).List(); len(l) != 1 || l[0].Draft {

@@ -18,7 +18,7 @@ func TestReviewThemes(t *testing.T) {
 	t.Setenv("HEXREX_STATE_DIR", filepath.Join(home, "chosen"))
 	t.Setenv("XDG_STATE_HOME", "")
 	dir := filepath.Join(home, "review")
-	for range 2 { // running it again replaces the same themes
+	for range 2 {
 		if err := write(dir, time.Unix(1e9, 0)); err != nil {
 			t.Fatal(err)
 		}

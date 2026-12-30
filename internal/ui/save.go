@@ -14,21 +14,20 @@ import (
 type saveStage int
 
 const (
-	saveReading  saveStage = iota // reading Rex's settings
-	saveMenuOpen                  // choosing what to do
-	saveNextStep                  // one more Enter is needed
-	saveWorking                   // checking what Rex did
-	saveFinished                  // any key closes
+	saveReading saveStage = iota
+	saveMenuOpen
+	saveNextStep
+	saveWorking
+	saveFinished
 )
 
 type saveItem struct {
 	label       string
 	light, dark *theme.Theme // what each slot should hold; nil means no change
-	current     bool         // and make it show right away
-	keep        bool         // changes nothing in Rex
+	current     bool
+	keep        bool
 }
 
-// saveMenu offers every choice, and explains it when a save goes wrong.
 type saveMenu struct {
 	pending
 	m     *model
@@ -38,13 +37,13 @@ type saveMenu struct {
 	items []saveItem
 	cur   int
 
-	ready   bool // the next Enter counts
-	current bool // the chosen theme should show right away
+	ready   bool
+	current bool
 	last    save.Result
 
-	lines    []string // what to say
-	note     string   // for the status line after closing
-	original bool     // the panes were reset
+	lines    []string
+	note     string
+	original bool
 }
 
 type (
@@ -200,7 +199,6 @@ func (s *saveMenu) enter() tea.Cmd {
 	return s.apply()
 }
 
-// settle waits before the step is offered. Each call starts the wait again.
 func (s *saveMenu) settle() tea.Cmd {
 	s.withdraw()
 	return s.m.after(settleTime, saveSettledMsg{s, s.seq})
@@ -208,13 +206,11 @@ func (s *saveMenu) settle() tea.Cmd {
 
 func (s *saveMenu) watch() tea.Cmd { return s.m.after(watchEvery, saveWatchMsg{s, s.seq}) }
 
-// withdraw ends the offer, and tells whether the plugin took it first.
 func (s *saveMenu) withdraw() (taken bool) {
 	s.ready = false
 	return s.takeBack(s.dir())
 }
 
-// offer puts the highlighted choice, or the next step, up for the next Enter.
 func (s *saveMenu) offer() tea.Cmd {
 	if s.withdraw() {
 		return s.taken()
@@ -251,7 +247,6 @@ func (s *saveMenu) fail(err error) {
 
 func (s *saveMenu) finish(lines ...string) { s.stage, s.lines = saveFinished, lines }
 
-// taken checks what became of a step that the plugin took.
 func (s *saveMenu) taken() tea.Cmd {
 	s.end()
 	s.ready, s.stage = false, saveWorking
@@ -301,7 +296,6 @@ func (s *saveMenu) result(res save.Result, err error) tea.Cmd {
 	return nil
 }
 
-// stepLines asks for the next step, or returns nothing in the menu.
 func (s *saveMenu) stepLines() []string {
 	switch {
 	case s.stage != saveNextStep:

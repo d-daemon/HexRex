@@ -5,7 +5,7 @@ import (
 	"unicode"
 )
 
-const maxTextLength = 80 // characters
+const maxTextLength = 80
 
 // CleanText makes an untrusted name or author safe to show in a terminal. It
 // removes control and invisible format characters, turns any run of

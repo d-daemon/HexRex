@@ -1,4 +1,3 @@
-// Package rextest has an in-memory rex.Client for tests.
 package rextest
 
 import (
@@ -20,11 +19,11 @@ type Fake struct {
 	Panes                       []rex.Pane
 	Light, Dark                 string
 	Themes                      []rex.SavedTheme
-	Scheme                      string           // "" means "auto"
-	MacLight                    bool             // macOS is in light mode
-	RemoteOff                   bool             // makes Import, SetSlot and SetScheme fail
-	NoSlots, NoThemes, NoScheme bool             // what Settings can't read
-	Fail                        map[string]error // method name to the error it returns
+	Scheme                      string // "" means "auto"
+	MacLight                    bool
+	RemoteOff                   bool
+	NoSlots, NoThemes, NoScheme bool
+	Fail                        map[string]error
 
 	mu    sync.Mutex
 	calls []string
@@ -33,21 +32,19 @@ type Fake struct {
 
 var _ rex.Client = (*Fake)(nil)
 
-// Calls lists the calls so far, such as "SetSlot light ID".
 func (f *Fake) Calls() []string {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return slices.Clone(f.calls)
 }
 
-// Update changes the fields while other goroutines use the fake.
 func (f *Fake) Update(change func(*Fake)) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	change(f)
 }
 
-// begin locks the fake and logs a call. The caller must unlock it.
+// The caller must unlock it.
 func (f *Fake) begin(ctx context.Context, method, detail string) error {
 	f.mu.Lock()
 	if detail != "" {

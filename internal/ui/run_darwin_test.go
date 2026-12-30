@@ -26,7 +26,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// console is a real pseudo-terminal, 100 by 30.
 type console struct {
 	master, slave *os.File
 	mu            sync.Mutex
@@ -73,7 +72,6 @@ func waitUntil(t *testing.T, what string, ok func() bool) {
 	t.Fatalf("timed out: %s", what)
 }
 
-// running is a screen on a console, with a fake preview unless told otherwise.
 type running struct {
 	*console
 	fake *fakePreview
@@ -201,9 +199,6 @@ var (
 	oneCode    = regexp.MustCompile(`^\x1b\][0-9;]+#[0-9a-f]{6}\x1b\\`)
 )
 
-// TestRealPreview runs the real program with a real preview session. It also
-// answers an open question: whether Bubble Tea's drawing and the color codes
-// can mix on one terminal.
 func TestRealPreview(t *testing.T) {
 	other := newConsole(t)
 	cat := exec.Command("/bin/cat")
@@ -221,7 +216,7 @@ func TestRealPreview(t *testing.T) {
 		d.Store.SetLastTab("all")
 	})
 	r.start(t)
-	for i := range 20 { // down 10, then up 10
+	for i := range 20 {
 		r.typeKeys(map[bool]string{true: "j", false: "k"}[i < 10])
 		time.Sleep(12 * time.Millisecond)
 	}
@@ -251,7 +246,7 @@ func TestRealPreview(t *testing.T) {
 			break
 		}
 		rest = rest[i:]
-		for n := range 261 { // 5 main colors and 256 palette colors, with nothing in between
+		for n := range 261 {
 			code := oneCode.Find(rest)
 			if code == nil {
 				t.Fatalf("paint %d is broken after %d codes: %q", paints, n, rest[:min(60, len(rest))])
@@ -262,7 +257,6 @@ func TestRealPreview(t *testing.T) {
 	if paints != 20 {
 		t.Errorf("own pane was painted %d times, want 20", paints)
 	}
-	// Bubble Tea saw a real terminal and its size.
 	if !bytes.Contains(out, []byte("┌")) || !bytes.Contains(out, []byte("\x1b[48;2;")) {
 		t.Error("no wide layout or no 24-bit colors")
 	}

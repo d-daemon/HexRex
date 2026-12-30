@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Checks a release tag, and prints "release" or "prerelease".
-#   tools/release/check-tag.sh v0.1.0 COMMIT [MAIN]
 set -euo pipefail
 
 tag=${1:-} commit=${2:-} main=${3:-origin/main}

@@ -15,7 +15,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Uninstall removes HexRex from Rex's config and, with Purge, its own files.
 func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options) error {
 	cfg, err := FindConfig(env)
 	if err != nil {
@@ -157,7 +156,6 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 
 func stateDir(env Env) (string, error) { return store.DirFor(env.Getenv, env.Home) }
 
-// purgeList names HexRex's own files in the state folder, and nothing else.
 func purgeList(env Env, dir string) ([]string, error) {
 	dir = filepath.Clean(dir)
 	if !filepath.IsAbs(dir) || dir == "/" || dir == filepath.Clean(env.Home) || realFolder(dir) == realFolder(env.Home) {

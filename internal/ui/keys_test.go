@@ -36,7 +36,7 @@ func TestQuitReturnsQuit(t *testing.T) {
 	for _, k := range []string{"esc", "ctrl+c"} {
 		h := newHarness(t)
 		if k == "ctrl+c" {
-			h.keys("?") // Ctrl-C works from anywhere
+			h.keys("?")
 		}
 		_, cmd := h.Update(press(k))
 		if _, ok := cmd().(tea.QuitMsg); !ok || h.fake.calls() != "restore" {

@@ -9,7 +9,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-const ( // our own judgment
+const (
 	maxHistory = 200
 	groupTime  = 800 * time.Millisecond // one held key is one undo step
 	grayChroma = 0.03                   // below this, a hue is only noise
@@ -20,7 +20,6 @@ type version struct {
 	autoFill bool
 }
 
-// slider is one of the three values that keys adjust.
 type slider int
 
 const (
@@ -30,7 +29,6 @@ const (
 	sliderCount
 )
 
-// editState is the theme being edited, and its history. It draws nothing.
 type editState struct {
 	version
 	past, future []version
@@ -53,8 +51,6 @@ func newEditState(p builder.Palette, autoFill bool) *editState {
 	return &editState{version: version{p, autoFill}, clock: time.Now}
 }
 
-// commit makes a change, which undo can take back. It reports whether anything
-// is different.
 func (s *editState) commit(next version) bool {
 	if next == s.version {
 		return false
@@ -74,13 +70,11 @@ func (s *editState) filled(p builder.Palette) builder.Palette {
 	return p
 }
 
-// set gives a slot a color, and marks it as the user's.
 func (s *editState) set(slot builder.Slot, c theme.RGB) bool {
 	s.hasExact = false
 	return s.commit(version{s.filled(s.palette.With(slot, c)), s.autoFill})
 }
 
-// exactOf is the unrounded color of a slot.
 func (s *editState) exactOf(slot builder.Slot) color.LCH {
 	now := s.palette.Colors[slot]
 	if !s.hasExact || s.exactSlot != slot || s.exactRGB != now {
@@ -133,7 +127,6 @@ func (s *editState) adjust(slot builder.Slot, which slider, by float64) bool {
 	return true
 }
 
-// toggleLock marks a color as the user's, or gives it back.
 func (s *editState) toggleLock(slot builder.Slot) bool {
 	return s.commit(version{s.filled(s.palette.Lock(slot, !s.palette.Locked[slot])), s.autoFill})
 }
@@ -147,8 +140,6 @@ func (s *editState) toggleAutoFill() {
 	s.commit(version{p, on})
 }
 
-// apply makes the changes of a fix as one step. With keep, they count as the
-// user's from now on, or else the next refill would undo them.
 func (s *editState) apply(f builder.Fix, allowLocked, keep bool) error {
 	p, err := builder.Apply(s.palette, f, allowLocked)
 	if err != nil {

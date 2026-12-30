@@ -1,4 +1,3 @@
-// Package tests checks the Lua plugin with a fake rex table.
 package tests
 
 import (
@@ -15,17 +14,16 @@ import (
 
 const own = "block:own"
 
-// host is a fake Rex that records what the plugin asks for.
 type host struct {
 	t       *testing.T
 	L       *lua.LState
 	home    string
 	state   string
 	bin     string
-	calls   []string // in order: bind, queue, layer, focus
+	calls   []string
 	actions map[string]*lua.LTable
-	layer   *lua.LTable // the last floating pane
-	view    string      // JSON
+	layer   *lua.LTable
+	view    string
 }
 
 const (
@@ -136,7 +134,6 @@ func toLua(L *lua.LState, v any) lua.LValue {
 	return lua.LNil
 }
 
-// json writes a flat table as " {...}", or "" for nothing.
 func (h *host) json(v lua.LValue) string {
 	x, ok := v.(*lua.LTable)
 	if !ok {
@@ -172,7 +169,6 @@ func (h *host) mustSetup() {
 	h.calls = nil
 }
 
-// run opens HexRex, or presses "enter" or "escape", and returns what the plugin asked for.
 func (h *host) run(name, block string, more map[string]string) []string {
 	h.t.Helper()
 	h.calls = nil
@@ -334,7 +330,7 @@ func TestEnterWithNothingWaiting(t *testing.T) {
 	h.view = openView
 	same(t, "in HexRex", h.run("enter", own, nil), passEnter)
 	same(t, "in another pane", h.run("enter", "block:other", nil), passEnter)
-	h.view = "" // can't tell, so change nothing
+	h.view = ""
 	same(t, "no view", h.run("enter", own, nil), passEnter)
 	h.view = closedView
 	same(t, "HexRex is gone", h.run("enter", own, nil), passEnter, leaveMode)

@@ -28,8 +28,6 @@ const (
 	bad  level = "fail"
 )
 
-// Doctor looks for problems and changes nothing. It returns false if a
-// check failed. Warnings don't count.
 func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) bool {
 	ok := true
 	say := func(l level, text string, fixes ...string) {

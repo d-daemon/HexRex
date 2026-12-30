@@ -12,25 +12,23 @@ import (
 
 const (
 	offerDelay = 80 * time.Millisecond // so scrolling doesn't write a file per theme
-	stateAge   = 10 * time.Second      // read Rex's settings again after this
+	stateAge   = 10 * time.Second
 
 	savingNote = "Saving…"
 )
 
-// quickSave keeps the highlighted theme on offer to the plugin, so that one
-// Enter in the list makes it the current theme.
 type quickSave struct {
 	pending
-	on    bool // a theme is on offer, or will be after a short wait
+	on    bool
 	theme theme.Theme
 
 	state  save.State
 	readAt time.Time
 
-	hold    bool         // too early: this may still be the Enter that opened HexRex
-	working bool         // checking what Rex did
-	saved   *theme.Theme // just saved, and still highlighted
-	back    bool         // Esc goes back instead of quitting
+	hold    bool // too early: this may still be the Enter that opened HexRex
+	working bool
+	saved   *theme.Theme
+	back    bool
 }
 
 type (
@@ -49,12 +47,11 @@ type (
 		step  save.Request
 		res   save.Result
 		err   error
-		state save.State // afterward
+		state save.State
 		store error
 	}
 )
 
-// offerable is the theme that Enter would use now.
 func (m *model) offerable() (theme.Theme, bool) {
 	t, ok := m.selected()
 	if !ok || m.quick.working || m.overlay != nil || m.layout().kind == tooSmall {
@@ -103,7 +100,6 @@ func (m *model) quickWait() tea.Cmd {
 	return m.after(wait, quickSettledMsg{m.quick.seq})
 }
 
-// quickWithdraw ends the offer, and tells whether the plugin took it first.
 func (m *model) quickWithdraw() (taken bool) {
 	m.quick.on = false
 	return m.quick.takeBack(m.deps.Store.Dir())
@@ -210,12 +206,10 @@ func (m *model) quickEnter(t theme.Theme) tea.Cmd {
 	return nil
 }
 
-// stillSaving says why another save has to wait.
 func (m *model) stillSaving() string {
 	return "Still saving " + theme.CleanText(m.quick.theme.Name) + ". Try again in a moment."
 }
 
-// quickTaken checks what became of an offer that the plugin took.
 func (m *model) quickTaken() tea.Cmd {
 	q := &m.quick
 	q.end()
@@ -272,7 +266,6 @@ func (m *model) quickResult(msg quickResultMsg) tea.Cmd {
 	return tea.Batch(move, func() tea.Msg { return restoredMsg{errors.Join(m.restorePanes(), msg.store)} })
 }
 
-// savedNote is the one line that confirms a save.
 func savedNote(t theme.Theme, step save.Request, current bool, now save.State) string {
 	name := theme.CleanText(t.Name)
 	slot := tone(step.WantLight != nil)

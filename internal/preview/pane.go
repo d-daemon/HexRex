@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const paintLimit = 500 * time.Millisecond // for one paint of one pane
+const paintLimit = 500 * time.Millisecond
 
 // pane is another terminal pane. One goroutine at a time does all its writes,
 // so a reset always comes after the paint before it.
@@ -16,14 +16,14 @@ type pane struct {
 	look lookupFunc
 
 	mu      sync.Mutex
-	working bool               // the goroutine is running
-	next    [][]byte           // the newest paint that's waiting
-	resets  []resetJob         // these go first
-	cancel  context.CancelFunc // stops the paint in progress
-	gone    bool               // never write to it again
-	painted bool               // it may show preview colors
-	unclean bool               // an abandoned write may have left half a code
-	failed  bool               // the last paint didn't work
+	working bool
+	next    [][]byte
+	resets  []resetJob
+	cancel  context.CancelFunc
+	gone    bool
+	painted bool
+	unclean bool // an abandoned write may have left half a code
+	failed  bool
 }
 
 type resetJob struct {
@@ -31,7 +31,6 @@ type resetJob struct {
 	done chan struct{}
 }
 
-// paint replaces the waiting paint.
 func (p *pane) paint(chunks [][]byte) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -54,7 +53,7 @@ func (p *pane) reset(ctx context.Context, grace time.Duration) <-chan struct{} {
 	return job.done
 }
 
-// start makes sure the goroutine runs. The caller holds mu.
+// The caller holds mu.
 func (p *pane) start() {
 	if !p.working {
 		p.working = true
@@ -136,7 +135,7 @@ func (p *pane) doReset(ctx context.Context) {
 	p.finish(fd >= 0, err)
 }
 
-// finish records how a write went. The caller holds mu.
+// The caller holds mu.
 func (p *pane) finish(opened bool, err error) {
 	switch {
 	case err == nil:
@@ -148,7 +147,6 @@ func (p *pane) finish(opened bool, err error) {
 	}
 }
 
-// left reports whether the pane may still show preview colors.
 func (p *pane) left() bool {
 	p.mu.Lock()
 	defer p.mu.Unlock()

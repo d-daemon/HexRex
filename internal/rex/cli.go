@@ -14,17 +14,14 @@ import (
 
 const cliTimeout = 10 * time.Second
 
-// CLI runs the rex commands that manage Rex's config.
 type CLI struct{ path string }
 
-// Check is what "rex config check" says about a config file.
 type Check struct {
-	OK       bool     // no errors
-	Actions  int      // -1 if the count wasn't found
-	Problems []string // errors and warnings, safe to show
+	OK       bool
+	Actions  int // -1 if the count wasn't found
+	Problems []string
 }
 
-// NewCLI finds the rex program, but doesn't run it.
 func NewCLI(opts Options) (*CLI, error) {
 	path, err := FindRex(opts)
 	if err != nil {
@@ -33,7 +30,6 @@ func NewCLI(opts Options) (*CLI, error) {
 	return &CLI{path}, nil
 }
 
-// Path is where the rex program is.
 func (c *CLI) Path() string { return c.path }
 
 func (c *CLI) run(ctx context.Context, args ...string) (result, error) {
@@ -49,7 +45,6 @@ func (c *CLI) run(ctx context.Context, args ...string) (result, error) {
 
 var actionCount = regexp.MustCompile(`(?m)^actions: (\d{1,6})$`)
 
-// ConfigCheck loads a config file without changing anything.
 func (c *CLI) ConfigCheck(ctx context.Context, path string) (Check, error) {
 	r, err := c.run(ctx, "config", "check", path)
 	if err != nil {
@@ -67,7 +62,6 @@ func (c *CLI) ConfigCheck(ctx context.Context, path string) (Check, error) {
 	return out, nil
 }
 
-// ConfigReload makes the running server read its config again.
 func (c *CLI) ConfigReload(ctx context.Context) error {
 	r, err := c.run(ctx, "config", "reload")
 	if err != nil {
@@ -76,7 +70,6 @@ func (c *CLI) ConfigReload(ctx context.Context) error {
 	return r.failure()
 }
 
-// Actions lists the names of the actions that the running server has loaded.
 func (c *CLI) Actions(ctx context.Context) ([]string, error) {
 	r, err := c.run(ctx, "actions")
 	if err != nil {
@@ -94,7 +87,6 @@ func (c *CLI) Actions(ctx context.Context) ([]string, error) {
 	return names, nil
 }
 
-// Version returns the version of the installed Rex, such as "1.0.1".
 func (c *CLI) Version(ctx context.Context) (string, error) {
 	r, err := c.run(ctx, "version")
 	if err != nil {

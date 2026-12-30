@@ -142,7 +142,6 @@ func (m *model) click(x, y int) tea.Cmd {
 	return m.move(row)
 }
 
-// cleanQuery removes control and invisible characters and limits the length.
 func cleanQuery(s string) string {
 	r := []rune(strings.Map(func(r rune) rune {
 		if unicode.In(r, unicode.Cc, unicode.Cf) || r == unicode.ReplacementChar {

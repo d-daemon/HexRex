@@ -8,13 +8,11 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// process says when a process started and which terminal it's on.
 type process struct {
-	start int64 // microseconds
-	tty   int64 // device number
+	start int64
+	tty   int64
 }
 
-// lookupFunc finds a running process.
 type lookupFunc func(pid int) (process, error)
 
 // target is a pane's terminal and the process that proves it's still that

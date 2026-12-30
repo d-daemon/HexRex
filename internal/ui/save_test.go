@@ -18,7 +18,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// saver is a screen with a fake Rex, and timers that the test sets off.
 type saver struct {
 	*harness
 	rex    *rextest.Fake
@@ -39,7 +38,6 @@ func (x *saver) open(id string) *saver { x.t.Helper(); x.harness.open(id); x.sen
 
 func (x *saver) typeText(s string) *saver { x.t.Helper(); x.harness.typeText(s); return x }
 
-// tick sets off every timer that's running now.
 func (x *saver) tick() *saver {
 	x.t.Helper()
 	due := x.timers
@@ -119,7 +117,7 @@ func recents(x *saver) string {
 
 func TestSetAsCurrent(t *testing.T) {
 	x := newSaver(t)
-	x.keys("down", "down", "up", "up", "s") // Aurora Night
+	x.keys("down", "down", "up", "up", "s")
 	x.sees("> Set as current theme")
 	x.sees("Set as light theme")
 	x.sees("Set as dark theme")
@@ -142,7 +140,7 @@ func TestSetAsCurrent(t *testing.T) {
 func TestHeldEnterDoesNotSave(t *testing.T) {
 	x := newSaver(t)
 	x.keys("s")
-	for range 5 { // repeats arrive before the wait is over
+	for range 5 {
 		x.rexEnter(false)
 		if _, _, _, ok := x.offered(); ok {
 			t.Fatal("offered during a held Enter")
@@ -153,7 +151,7 @@ func TestHeldEnterDoesNotSave(t *testing.T) {
 	}
 	last := x.timers[5:]
 	x.timers = x.timers[:5]
-	x.tick() // the old waits do nothing
+	x.tick()
 	if _, _, _, ok := x.offered(); ok {
 		t.Error("an old timer ended the wait")
 	}
@@ -203,7 +201,7 @@ func TestQuittingWithdraws(t *testing.T) {
 	x := newSaver(t)
 	x.keys("s")
 	x.tick()
-	x.gate.closeWithin(time.Second) // what a signal does
+	x.gate.closeWithin(time.Second)
 	if _, _, _, ok := x.offered(); ok {
 		t.Error("still on offer")
 	}
@@ -225,7 +223,7 @@ func TestEveryChoice(t *testing.T) {
 			x.keys("down")
 		}
 		x.tick().rexEnter(false)
-		if down == 2 { // a light theme in the dark slot takes a second step
+		if down == 2 {
 			x.tick().rexEnter(false)
 		}
 		x.want("scheme", x.rex.Scheme, c.scheme)
@@ -242,7 +240,7 @@ func TestSecondStep(t *testing.T) {
 	if x.fake.calls() != "" || recents(x) != "" {
 		t.Error("nothing is saved yet")
 	}
-	x.keys("enter") // a held Enter
+	x.keys("enter")
 	x.slots("old-light", "old-dark")
 	x.tick().rexEnter(false)
 	x.slots("FAKE-1", "old-dark")
@@ -266,12 +264,12 @@ func TestPutBack(t *testing.T) {
 	x.sees("already in Rex")
 	x.tick()
 	x.rex.Light = "surprise"
-	x.rexEnter(true) // 4 seconds
+	x.rexEnter(true)
 	x.sees("Added to Rex. Press Enter again")
-	x.tick().rexEnter(true) // 4 more
+	x.tick().rexEnter(true)
 	x.sees("That didn't work. Press Enter to put your themes back.")
 	x.tick()
-	x.keys("enter") // Rex didn't handle it
+	x.keys("enter")
 	x.sees(notPickedUp[:40])
 	x.rexEnter(false)
 	x.slots("old-light", "old-dark")
@@ -335,7 +333,7 @@ func TestStartedByHand(t *testing.T) {
 	x.keys("s", "down")
 	x.tick()
 	x.keys("enter")
-	x.slots("FAKE-1", "old-dark") // both steps at once
+	x.slots("FAKE-1", "old-dark")
 	x.sees("Aurora Night is now your light theme.")
 
 	x = newSaver(t, byHand)

@@ -43,9 +43,8 @@ func (c *capped) Read(p []byte) (int, error) {
 	return n, err
 }
 
-// unpack reads the archive in memory and returns the themes on the index.
-// One suspicious entry refuses the whole archive, because an archive like
-// that isn't one to trust.
+// One suspicious entry refuses the whole archive, because an archive like that
+// isn't one to trust.
 func (d *Downloader) unpack(archive []byte) ([]theme.Theme, error) {
 	z, err := gzip.NewReader(bytes.NewReader(archive))
 	if err != nil {
@@ -117,7 +116,6 @@ func safePath(name string) bool {
 		!strings.ContainsFunc(name, func(r rune) bool { return r == '\\' || unicode.IsControl(r) || r == unicode.ReplacementChar })
 }
 
-// labeled adds what the index knows about a theme.
 func labeled(t theme.Theme, o Other) theme.Theme {
 	t.ID, t.Name, t.License, t.Author, t.SourceURL, t.PairID = o.ID, o.Name, o.License, o.Author, o.SourceURL, o.PairID
 	t.Origin = theme.Downloaded

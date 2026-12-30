@@ -78,7 +78,7 @@ func newDown(t *testing.T, archive []byte) *Downloader {
 		Source: Source{ArchiveURL: "https://example.invalid/a.tgz", ArchiveSHA256: hex.EncodeToString(sum[:]), ArchiveSize: int64(len(archive))},
 		Themes: []theme.Theme{{ID: "builtin", Name: "Builtin"}},
 		Others: []Other{{File: "One", ID: "one", Name: "One", License: "unknown", PairID: "two"}, {File: "Two", ID: "two", Name: "Two", License: "GPL-3.0", Author: "Bo", SourceURL: "https://example.com"},
-			{File: "Evil", ID: "evil", Name: "Evil"}}, // wrongly listed
+			{File: "Evil", ID: "evil", Name: "Evil"}},
 		Nonfree: []string{"Evil"},
 	})
 	d, err := NewDownloader(filepath.Join(t.TempDir(), "downloads"), c)
@@ -372,7 +372,7 @@ func TestDrop(t *testing.T) {
 	}
 }
 
-// TestRealArchive unpacks the pinned collection if "make catalog" left a copy.
+// It needs the copy that "make catalog" leaves behind.
 func TestRealArchive(t *testing.T) {
 	archive, err := os.ReadFile("../../.cache/catalog/ghostty-themes.tgz")
 	if err != nil {

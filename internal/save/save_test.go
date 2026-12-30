@@ -34,8 +34,6 @@ func newFake(themes ...rex.SavedTheme) *rextest.Fake {
 	return &rextest.Fake{Light: "old-light", Dark: "old-dark", Fail: map[string]error{}, Themes: themes}
 }
 
-// plugin does what lua/hexrex.lua does with pending.json, except for the
-// parts that skip names.
 func plugin(t *testing.T, dir string, f *rextest.Fake, skip string) {
 	t.Helper()
 	b, err := os.ReadFile(pendingPath(dir))
@@ -132,7 +130,7 @@ func TestFailuresPutBack(t *testing.T) {
 		light, dark *theme.Theme
 		have        []rex.SavedTheme
 		skip        [2]string
-		disturb     func(*rextest.Fake) // after the first step
+		disturb     func(*rextest.Fake)
 		first       Status
 	}{
 		"import ignored":                {nil, dark, nil, [2]string{"imports"}, nil, Failed},
@@ -282,7 +280,7 @@ func TestOnlyOneGetsTheOffer(t *testing.T) {
 			t.Fatal(err)
 		}
 		plugin := make(chan bool)
-		go func() { plugin <- os.Remove(pendingPath(dir)) == nil }() // like lua/hexrex.lua
+		go func() { plugin <- os.Remove(pendingPath(dir)) == nil }()
 		taken, err := Withdraw(dir)
 		if saved := <-plugin; err != nil || saved != taken {
 			t.Fatalf("the plugin saved: %v, HexRex thinks: %v, %v", saved, taken, err)
@@ -305,7 +303,7 @@ func TestMakeVisible(t *testing.T) {
 		scheme   string
 		macLight bool
 		th       *theme.Theme
-		want     string // the scheme afterward
+		want     string
 	}{
 		"light theme, dark Mac":         {"", false, light, "light"},
 		"dark theme, light Mac":         {"auto", true, dark, "dark"},
@@ -322,7 +320,6 @@ func TestMakeVisible(t *testing.T) {
 		}
 	}
 
-	// A failed save puts the scheme back too.
 	f := newFake()
 	dir, r := plan(f, light)
 	res := step(t, dir, f, r, "imports")
@@ -412,7 +409,7 @@ func TestSmallChangesToOwnThemesAreSaved(t *testing.T) {
 	dir, f := t.TempDir(), newFake()
 	own := made("mine-0123456789abcdef", "Own", false)
 	own.Origin, own.Cursor = "mine", theme.RGB{R: 9}
-	for range 2 { // the second time, Rex has it
+	for range 2 {
 		r, err := Plan(dir, Read(context.Background(), f), nil, own)
 		if err != nil {
 			t.Fatal(err)

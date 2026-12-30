@@ -68,7 +68,7 @@ func TestPickingTheApp(t *testing.T) {
 	other := `{"client_id":"a"},{"client_id":"b","info":null},{"client_id":"c","info":{"kind":"cli"}}`
 	for name, tc := range map[string]struct {
 		r    reply
-		want string // the client used, or part of the error
+		want string
 	}{
 		"one app":  {reply{Out: `{"clients":[` + other + `,` + app("mac") + `]}`}, ""},
 		"no app":   {reply{Out: `{"clients":[` + other + `]}`}, "found 0"},

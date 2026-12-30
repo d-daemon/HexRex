@@ -23,7 +23,6 @@ const (
 	appearanceKey   = "Workspace.appearance" // missing until someone changes it
 )
 
-// value is a top-level setting. ok is false for types HexRex doesn't read.
 type value struct {
 	bytes []byte
 	text  bool
@@ -133,8 +132,6 @@ func (c *client) appearance(ctx context.Context, m map[string]value) (scheme, vi
 	return "auto", ""
 }
 
-// customThemes lists the themes the user saved. known is false if the list
-// can't be read.
 func customThemes(m map[string]value) (out []SavedTheme, known bool) {
 	v, present := m[customThemesKey]
 	if !present {

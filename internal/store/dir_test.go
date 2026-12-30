@@ -9,7 +9,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// sample returns a theme with every field set.
 func sample(id string) theme.Theme {
 	t := theme.Theme{
 		ID: id, Name: "Example " + id, Light: true,

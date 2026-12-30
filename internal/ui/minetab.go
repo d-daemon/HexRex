@@ -20,8 +20,6 @@ import (
 
 const maxName = 60
 
-// addMine adds the user's own themes: a tab, and their newest versions in
-// the favorites and recent themes.
 func (m *model) addMine() {
 	lib := m.deps.Mine
 	if lib == nil {
@@ -62,7 +60,6 @@ func (m *model) addMine() {
 
 func (m *model) isOwnTab() bool { return m.tabs[m.active].ID == mineTab }
 
-// own returns the highlighted theme if the user made it.
 func (m *model) own() (mine.Entry, bool) {
 	t, ok := m.selected()
 	if !ok || m.deps.Mine == nil || t.Origin != theme.Mine {
@@ -79,7 +76,6 @@ func (m *model) isDraft(id string) bool {
 	return ok && e.Draft
 }
 
-// ownThemes are the finished themes of one tone.
 func (m *model) ownThemes(query string, want catalog.Tone) []theme.Theme {
 	if m.deps.Mine == nil {
 		return nil
@@ -95,7 +91,6 @@ func (m *model) ownThemes(query string, want catalog.Tone) []theme.Theme {
 	return catalog.Match(out, query)
 }
 
-// usedInRex reports whether HexRex saved a theme to Rex before.
 func (m *model) usedInRex(id string) (theme.Theme, bool) {
 	for _, t := range m.deps.Store.Recents() {
 		if t.ID == id {
@@ -107,7 +102,6 @@ func (m *model) usedInRex(id string) (theme.Theme, bool) {
 
 var numbered = regexp.MustCompile(`^(.*\S) ([0-9]{1,4})$`)
 
-// freeName adds a number to a name if one of the user's other themes has it.
 func (m *model) freeName(name, exceptID string) string {
 	used := map[string]bool{}
 	for _, e := range m.deps.Mine.List() {
@@ -125,7 +119,6 @@ func (m *model) freeName(name, exceptID string) string {
 	return name
 }
 
-// nextName is the next free number after a name, such as "My Theme 2".
 func (m *model) nextName(name string) string {
 	base, n := name, 1
 	if parts := numbered.FindStringSubmatch(name); parts != nil {
@@ -175,8 +168,6 @@ func (m *model) deleteOwnBox(e mine.Entry) overlay {
 	return b
 }
 
-// exportBox asks where to write a Ghostty file. It returns to back, or to the
-// list if that's nil.
 func (m *model) exportBox(e mine.Entry, back overlay) overlay {
 	var leave action
 	if back != nil {

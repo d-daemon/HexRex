@@ -52,7 +52,7 @@ func TestImport(t *testing.T) {
 	if err := f.Import(ctx, file(t, "Example Day", true, 250)); err != nil {
 		t.Fatal(err)
 	}
-	if err := f.Import(ctx, file(t, "Example Night", false, 11)); err != nil { // recolored
+	if err := f.Import(ctx, file(t, "Example Night", false, 11)); err != nil {
 		t.Fatal(err)
 	}
 	now = f.Settings(ctx)

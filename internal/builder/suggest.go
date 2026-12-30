@@ -13,15 +13,13 @@ const (
 	maxSuggestions  = 8
 	reservedThemes  = 2
 	suggestedThemes = 3
-	tooClose        = 0.02 // just noticeable, says CSS Color 4
-	maxThemeMove    = 0.10 // more than this, and it isn't that theme's color
+	tooClose        = 0.02
+	maxThemeMove    = 0.10
 	tintChroma      = 0.03
 )
 
-// SuggestionKind says where a suggestion comes from.
 type SuggestionKind int
 
-// The kinds.
 const (
 	Generated SuggestionKind = iota
 	Typical
@@ -35,14 +33,12 @@ const (
 	LikeTheme
 )
 
-// Suggestion is one color to choose.
 type Suggestion struct {
 	Color              theme.RGB
 	Kind               SuggestionKind
 	ThemeID, ThemeName string // LikeTheme only
 }
 
-// Label is a short description, such as "softer" or "like Nord".
 func (s Suggestion) Label() string {
 	if s.Kind == LikeTheme {
 		return "like " + theme.CleanText(s.ThemeName)
@@ -54,15 +50,12 @@ func (s Suggestion) Label() string {
 	return names[s.Kind]
 }
 
-// Suggest offers different colors for one slot, the generated one first.
 func (ix *Index) Suggest(p Palette, s Slot) []Suggestion {
 	p, report := Fill(p.Lock(s, false))
 	typ, bg := typicalFor(report.Dark), p.Colors[Background]
 	b, base := color.ToLCH(bg), color.ToLCH(p.Colors[s])
 	first := Suggestion{Color: p.Colors[s], Kind: Generated}
 
-	// push moves a color to the slot's contrast goal, if it has one, and says
-	// how far.
 	goal, _ := limits(s)
 	push := func(c color.LCH) (theme.RGB, float64) {
 		if goal == 0 {

@@ -8,8 +8,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// Contrast targets. The levels come from WCAG 2. Using them for these roles
-// is our own judgment.
 const (
 	textGoal   = 10.0
 	textLimit  = 7.0
@@ -21,8 +19,8 @@ const (
 	redGreenGoal  = 0.08
 	redGreenStep  = 0.006
 	redGreenTries = 60
-	lightGoal     = 0.055 // on light backgrounds, where more would cost too much color
-	redTurns      = 4     // degrees, on light backgrounds
+	lightGoal     = 0.055
+	redTurns      = 4
 	greenTurns    = 12
 	darkestAccent = .38  // on light backgrounds, so that a color doesn't look black
 	grayLimit     = 0.03 // below this chroma, a hue is only noise
@@ -31,10 +29,10 @@ const (
 // typical has the medians of the 1,329 themes in iTerm2-Color-Schemes.
 type typical struct {
 	accents              [Cyan + 1]color.LCH
-	background, text     color.LCH // without a hue
+	background, text     color.LCH
 	comments             color.LCH
 	textStart, brightAdd float64
-	lift, maxRatio       float64 // our own judgment: extra lightness, and how vivid filling may get
+	lift, maxRatio       float64
 }
 
 var (
@@ -59,15 +57,13 @@ func typicalFor(dark bool) *typical {
 	return &typicalLight
 }
 
-// Report says how filling went.
 type Report struct {
 	Dark          bool
 	MidTone       bool
-	ContrastOK    bool // every generated normal accent reached 4.5
+	ContrastOK    bool
 	RedGreenSteps int
 }
 
-// Start makes a palette from a background and one or two accents.
 func Start(bg theme.RGB, accents []theme.RGB) (Palette, Report, error) {
 	if len(accents) < 1 || len(accents) > 2 {
 		return Palette{}, Report{}, errors.New("pick one or two accent colors")
@@ -81,7 +77,6 @@ func Start(bg theme.RGB, accents []theme.RGB) (Palette, Report, error) {
 	return p, r, nil
 }
 
-// place finds the free normal slot that suits an accent best.
 func (p Palette) place(a theme.RGB, typ *typical) Slot {
 	c := color.ToLCH(a)
 	if c.C < grayLimit {
@@ -100,8 +95,6 @@ func (p Palette) place(a theme.RGB, typ *typical) Slot {
 	return best
 }
 
-// Fill generates every color that isn't locked, except the background. The
-// result depends only on the background and the locked colors.
 func Fill(p Palette) (Palette, Report) {
 	bg := p.Colors[Background]
 	b := color.ToLCH(bg)
@@ -117,7 +110,6 @@ func Fill(p Palette) (Palette, Report) {
 		}
 	}
 
-	// 1. How the user's accents differ from typical ones.
 	ratio, shift, n := 0.0, 0.0, 0.0
 	for s := Red; s <= Cyan; s++ {
 		if p.Locked[s] {
@@ -133,12 +125,11 @@ func Fill(p Palette) (Palette, Report) {
 		ratio = 1
 	}
 
-	// 2. Normal accents.
 	seed, hasSeed := color.LCH{}, p.Seed.normal() && p.Locked[p.Seed]
 	if hasSeed {
 		seed = color.ToLCH(p.Colors[p.Seed])
 	}
-	var work [Cyan + 1]color.LCH // unrounded, for steps 3 and 5
+	var work [Cyan + 1]color.LCH
 	for s := Red; s <= Cyan; s++ {
 		if p.Locked[s] {
 			work[s] = color.ToLCH(p.Colors[s])
@@ -157,14 +148,12 @@ func Fill(p Palette) (Palette, Report) {
 		r.ContrastOK = r.ContrastOK && got.OK
 	}
 
-	// 3. Move red and green apart for people who can't tell them apart by hue.
 	if r.Dark {
 		r.RedGreenSteps = p.partOnDark(&work)
 	} else {
 		r.RedGreenSteps = p.partOnLight(&work)
 	}
 
-	// 4. Text and comments.
 	text := color.LCH{L: typ.textStart, C: min(.02, b.C), H: b.H}
 	got := color.ReachContrast(text, bg, textGoal, away)
 	if !got.OK {
@@ -173,14 +162,12 @@ func Fill(p Palette) (Palette, Report) {
 	set(Foreground, got.Color)
 	set(BrightBlack, color.ReachContrast(color.LCH{L: b.L, C: min(.03, b.C), H: b.H}, bg, accentGoal, away).Color)
 
-	// 5. Bright accents.
 	for s := Red; s <= Cyan; s++ {
 		c := work[s]
 		c.L += typ.brightAdd
 		set(s+8, color.ReachContrast(c, bg, accentGoal, away).Color)
 	}
 
-	// 6. The rest. The prototype didn't have these, so they're our judgment.
 	fg := p.Colors[Foreground]
 	if r.Dark {
 		set(Black, bg)
@@ -213,7 +200,6 @@ func Fill(p Palette) (Palette, Report) {
 	return p, r
 }
 
-// partOnDark makes green lighter, or red darker, and counts the rounds.
 func (p *Palette) partOnDark(work *[Cyan + 1]color.LCH) (rounds int) {
 	bg := p.Colors[Background]
 	for rounds < redGreenTries && color.RedGreenDistance(p.Colors[Red], p.Colors[Green]) < redGreenGoal {

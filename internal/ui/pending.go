@@ -22,13 +22,12 @@ const (
 // pending is a step on offer to the plugin. Rex handles the Enter that saves:
 // the plugin takes pending.json, and HexRex notices that it's gone.
 type pending struct {
-	step    save.Request // what the next Enter does
-	waiting bool         // pending.json was written, and the plugin may take it
+	step    save.Request
+	waiting bool
 	offered time.Time
 	seq     int // counts offers, so an old timer does nothing
 }
 
-// put offers a step, unless HexRex is quitting or runs without the plugin.
 func (p *pending) put(m *model, step save.Request) error {
 	p.offered = time.Now()
 	step.BlockID, step.Created = m.deps.BlockID, p.offered
@@ -41,7 +40,6 @@ func (p *pending) put(m *model, step save.Request) error {
 	return err
 }
 
-// takeBack ends the offer, and tells whether the plugin took it first.
 func (p *pending) takeBack(dir string) (taken bool) {
 	if p.waiting {
 		taken, _ = save.Withdraw(dir) // it goes stale by itself if this fails
