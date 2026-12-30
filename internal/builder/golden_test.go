@@ -8,7 +8,9 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-// golden.json comes from the prototype. testdata/make_golden.py says how.
+// golden.json comes from the prototype. testdata/make_golden.py says how. Light
+// themes have had rules of their own since the owner found the prototype's
+// dull, so only their text and comments must still match.
 func TestGolden(t *testing.T) {
 	b, err := os.ReadFile("testdata/golden.json")
 	if err != nil {
@@ -37,11 +39,14 @@ func TestGolden(t *testing.T) {
 			t.Fatal(err)
 		}
 		for i, s := range slots {
+			if !c.Dark && s != BrightBlack {
+				continue
+			}
 			if got := p.Colors[s]; got != hex(c.Colors[i]) {
 				t.Errorf("%s %v: %s is %s, want #%s", c.BG, c.Accents, s, got.Hex(), c.Colors[i])
 			}
 		}
-		if p.Colors[Foreground] != hex(c.Text) || r.ContrastOK != c.Good || r.RedGreenSteps != c.N || r.Dark != c.Dark {
+		if p.Colors[Foreground] != hex(c.Text) || r.ContrastOK != c.Good || c.Dark && r.RedGreenSteps != c.N || r.Dark != c.Dark {
 			t.Errorf("%s %v: text %s, %+v, want %+v", c.BG, c.Accents, p.Colors[Foreground].Hex(), r, c)
 		}
 	}

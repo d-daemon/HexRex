@@ -21,6 +21,10 @@ const (
 	redGreenGoal  = 0.08
 	redGreenStep  = 0.006
 	redGreenTries = 60
+	lightGoal     = 0.055 // on light backgrounds, where more would cost too much color
+	redTurns      = 4     // degrees, on light backgrounds
+	greenTurns    = 12
+	darkestAccent = .38  // on light backgrounds, so that a color doesn't look black
 	grayLimit     = 0.03 // below this chroma, a hue is only noise
 )
 
@@ -30,6 +34,7 @@ type typical struct {
 	background, text     color.LCH // without a hue
 	comments             color.LCH
 	textStart, brightAdd float64
+	lift, maxRatio       float64 // our own judgment: extra lightness, and how vivid filling may get
 }
 
 var (
@@ -37,13 +42,13 @@ var (
 		accents: [Cyan + 1]color.LCH{Red: {L: .69, C: .150, H: 24}, Green: {L: .78, C: .123, H: 142}, Yellow: {L: .83, C: .121, H: 87},
 			Blue: {L: .72, C: .101, H: 249}, Magenta: {L: .73, C: .117, H: 326}, Cyan: {L: .78, C: .091, H: 196}},
 		background: color.LCH{L: .23, C: .019}, text: color.LCH{L: .91, C: .015}, comments: color.LCH{L: .56, C: .014},
-		textStart: .88, brightAdd: .06,
+		textStart: .88, brightAdd: .06, maxRatio: 1.3,
 	}
 	typicalLight = typical{
 		accents: [Cyan + 1]color.LCH{Red: {L: .50, C: .157, H: 22}, Green: {L: .49, C: .108, H: 145}, Yellow: {L: .50, C: .100, H: 76},
 			Blue: {L: .48, C: .124, H: 254}, Magenta: {L: .49, C: .136, H: 327}, Cyan: {L: .50, C: .082, H: 205}},
 		background: color.LCH{L: .96, C: .011}, text: color.LCH{L: .30, C: .013}, comments: color.LCH{L: .47, C: .013},
-		textStart: .32, brightAdd: -.05,
+		textStart: .32, brightAdd: -.05, lift: .10, maxRatio: 1.7,
 	}
 )
 
@@ -123,7 +128,7 @@ func Fill(p Palette) (Palette, Report) {
 		}
 	}
 	if n > 0 {
-		ratio, shift = min(1.3, max(.4, ratio/n)), min(.06, max(-.06, shift/n))
+		ratio, shift = min(typ.maxRatio, max(.4, ratio/n)), min(.06, max(-.06, shift/n))
 	} else {
 		ratio = 1
 	}
@@ -140,7 +145,7 @@ func Fill(p Palette) (Palette, Report) {
 			continue
 		}
 		c := typ.accents[s]
-		c.L += shift
+		c.L += shift + typ.lift
 		c.C *= ratio
 		if hasSeed && seed.C >= grayLimit {
 			x := color.HueDelta(seed.H, c.H)
@@ -153,22 +158,10 @@ func Fill(p Palette) (Palette, Report) {
 	}
 
 	// 3. Move red and green apart for people who can't tell them apart by hue.
-	for r.RedGreenSteps < redGreenTries && color.RedGreenDistance(p.Colors[Red], p.Colors[Green]) < redGreenGoal {
-		r.RedGreenSteps++ // also counts a round that can't do anything
-		s, step := Green, redGreenStep*sign
-		if p.Locked[Green] {
-			s, step = Red, -step
-		}
-		if p.Locked[s] {
-			break
-		}
-		// A rejected move stays in work, as in the prototype.
-		work[s].L += step
-		c := work[s].RGB()
-		if color.Contrast(c, bg) < accentGoal || work[s].L <= .05 || work[s].L >= .97 {
-			break
-		}
-		p.Colors[s] = c
+	if r.Dark {
+		r.RedGreenSteps = p.partOnDark(&work)
+	} else {
+		r.RedGreenSteps = p.partOnLight(&work)
 	}
 
 	// 4. Text and comments.
@@ -218,6 +211,68 @@ func Fill(p Palette) (Palette, Report) {
 		}
 	}
 	return p, r
+}
+
+// partOnDark makes green lighter, or red darker, and counts the rounds.
+func (p *Palette) partOnDark(work *[Cyan + 1]color.LCH) (rounds int) {
+	bg := p.Colors[Background]
+	for rounds < redGreenTries && color.RedGreenDistance(p.Colors[Red], p.Colors[Green]) < redGreenGoal {
+		rounds++ // also counts a round that can't do anything
+		s, step := Green, redGreenStep
+		if p.Locked[Green] {
+			s, step = Red, -step
+		}
+		if p.Locked[s] {
+			break
+		}
+		// A rejected move stays in work, as in the prototype.
+		work[s].L += step
+		c := work[s].RGB()
+		if color.Contrast(c, bg) < accentGoal || work[s].L <= .05 || work[s].L >= .97 {
+			break
+		}
+		p.Colors[s] = c
+	}
+	return rounds
+}
+
+// partOnLight turns red toward pink and green toward teal, and makes red
+// darker. A dark red still looks red, but a dark green looks black. So green
+// gets darker only if the user picked the red.
+func (p *Palette) partOnLight(work *[Cyan + 1]color.LCH) (rounds int) {
+	bg := p.Colors[Background]
+	darker := Red
+	if p.Locked[Red] {
+		darker = Green
+	}
+	try := *work
+	best := color.RedGreenDistance(p.Colors[Red], p.Colors[Green])
+	for rounds < redGreenTries && best < lightGoal && !(p.Locked[Red] && p.Locked[Green]) {
+		rounds++
+		if rounds <= redTurns {
+			try[Red].H--
+		}
+		if rounds <= greenTurns {
+			try[Green].H++
+		} else {
+			try[darker].L -= redGreenStep
+		}
+		if try[darker].L < darkestAccent {
+			break
+		}
+		colors := [2]theme.RGB{p.Colors[Red], p.Colors[Green]}
+		for i, s := range []Slot{Red, Green} {
+			if !p.Locked[s] {
+				got := color.ReachContrast(try[s], bg, accentGoal, color.Darker)
+				colors[i], try[s].L = got.Color, got.L
+			}
+		}
+		if d := color.RedGreenDistance(colors[0], colors[1]); d > best {
+			best, p.Colors[Red], p.Colors[Green] = d, colors[0], colors[1]
+			work[Red], work[Green] = try[Red], try[Green]
+		}
+	}
+	return rounds
 }
 
 func moveL(c theme.RGB, by float64) theme.RGB {

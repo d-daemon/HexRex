@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"math"
 	"math/rand/v2"
 	"testing"
 
@@ -99,6 +100,32 @@ func TestFillContrast(t *testing.T) {
 				t.Errorf("on %s the selection %s can't be seen", bg.Hex(), p.Colors[SelectionBG].Hex())
 			}
 		}
+	}
+}
+
+func TestLightAccents(t *testing.T) {
+	r := rand.New(rand.NewPCG(3, 3))
+	for i := range 2000 {
+		accents := []theme.RGB{randomAccent(r, false), randomAccent(r, false)}[:1+i%2]
+		p, _, err := Start(randomBG(r, false), accents)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Locked[Red] || p.Locked[Green] {
+			continue // the user's own color limits what can be done
+		}
+		red, green := color.ToLCH(p.Colors[Red]), color.ToLCH(p.Colors[Green])
+		if d := color.RedGreenDistance(p.Colors[Red], p.Colors[Green]); d < redGreenLimit {
+			t.Errorf("on %s, accents %v: %s and %s are only %.3f apart", p.Colors[Background].Hex(), accents, p.Colors[Red].Hex(), p.Colors[Green].Hex(), d)
+		}
+		if red.L < darkestAccent-.01 || green.L < .42 {
+			t.Errorf("on %s, accents %v: %s or %s looks black", p.Colors[Background].Hex(), accents, p.Colors[Red].Hex(), p.Colors[Green].Hex())
+		}
+	}
+	// The owner's example. This green was #1c4800, which looked black.
+	p, _, _ := Start(hex("fbf1c7"), []theme.RGB{hex("79740e")})
+	if g := color.ToLCH(p.Colors[Green]); g.L < .5 || math.Abs(color.HueDelta(g.H, 148)) > 15 {
+		t.Errorf("green is %s", p.Colors[Green].Hex())
 	}
 }
 
