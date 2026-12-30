@@ -194,8 +194,36 @@ func TestSavedNote(t *testing.T) {
 	day := made("day", "Day", true, 0)
 	step := save.Request{WantLight: &day, Scheme: "light", OldScheme: "dark"}
 	for visible, want := range map[string]string{"light": "Using Day.", "": "Using Day.", "dark": "Saved Day, but Rex isn't in light mode yet."} {
-		if got := savedNote(day, step, true, save.State{Visible: visible}); got != want {
+		if got := savedNote(day, step, true, save.State{Settings: rex.Settings{Visible: visible}}); got != want {
 			t.Errorf("%q: %s", visible, got)
 		}
+	}
+}
+
+// Renewing an offer reads Rex's settings again. The old offer has to be gone
+// by then, or Rex could take it unnoticed.
+func TestRenewingWithdrawsFirst(t *testing.T) {
+	x := newList(t)
+	x.tick()
+	x.quick.offered = time.Now().Add(-2 * refreshAfter)
+	_, renew := x.Update(quickWatchMsg{x.quick.seq})
+	if _, _, _, ok := x.offered(); ok {
+		t.Error("still on offer")
+	}
+	x.run(renew)
+	if _, _, _, ok := x.offered(); !ok {
+		t.Error("not offered again")
+	}
+}
+
+func TestTakenWhileMovingOn(t *testing.T) {
+	x := newList(t)
+	x.tick()
+	os.Remove(x.file())
+	if !x.quickWithdraw() {
+		t.Error("the save went unnoticed")
+	}
+	if x.quickWithdraw() {
+		t.Error("nothing is on offer now")
 	}
 }

@@ -60,7 +60,7 @@ func Confirm(ctx context.Context, c rex.Client, r Request) (Result, error) {
 // judge compares Rex's state with what the step should lead to. It's final
 // when waiting longer can't improve it.
 func judge(r Request, s State) (res Result, final bool) {
-	res.After = s.Slots
+	res.After = s.slots()
 	unread := false
 	check := func(now, before string, want *theme.Theme) bool {
 		if want == nil {

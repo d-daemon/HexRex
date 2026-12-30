@@ -14,30 +14,18 @@ import (
 type Slots struct{ Light, Dark string }
 
 // State is what Rex has at one moment.
-type State struct {
-	Slots
-	Scheme      string // Rex's Color Scheme: auto, light, dark, or empty if unknown
-	Visible     string // which of light and dark it shows now, or empty if unknown
-	Themes      []rex.SavedTheme
-	ThemesKnown bool
-}
+type State struct{ rex.Settings }
 
-// Known reports whether both slots could be read.
-func (s State) Known() bool { return s.Light != "" && s.Dark != "" }
-
-// Read asks Rex for its state. What can't be read stays empty. The client may
-// be nil.
+// Read asks Rex for its state. The client may be nil, and then all of it is
+// unknown.
 func Read(ctx context.Context, c rex.Client) State {
-	var s State
 	if c == nil {
-		return s
+		return State{}
 	}
-	s.Light, s.Dark, _ = c.CurrentThemes(ctx) // with an error, one can still be set
-	s.Scheme, s.Visible = c.Appearance(ctx)
-	themes, err := c.CustomThemes(ctx)
-	s.Themes, s.ThemesKnown = themes, err == nil
-	return s
+	return State{c.Settings(ctx)}
 }
+
+func (s State) slots() Slots { return Slots{s.Light, s.Dark} }
 
 // Find returns the ID of a theme in Rex with the same colors. For a theme the
 // user made, that means every color, or a small change would never be saved.
@@ -116,7 +104,7 @@ func (r Request) PutsBack() bool { return r.WantLight == nil && r.WantDark == ni
 // Plan makes the first step, and writes the theme files it needs. A nil theme
 // means that slot must not change.
 func Plan(dir string, s State, light, dark *theme.Theme) (Request, error) {
-	r := Request{Before: s.Slots, WantLight: light, WantDark: dark}
+	r := Request{Before: s.slots(), WantLight: light, WantDark: dark}
 	for _, slot := range []struct {
 		light bool
 		want  *theme.Theme

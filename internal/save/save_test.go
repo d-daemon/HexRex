@@ -201,24 +201,26 @@ func TestRexPicksTheOtherSlot(t *testing.T) {
 
 func TestUnreadable(t *testing.T) {
 	dark := made("night", "Night", false)
-	broken := errors.New("no settings")
-	for _, method := range []string{"CurrentThemes", "CustomThemes"} {
+	for name, hide := range map[string]func(*rextest.Fake){
+		"themes in use": func(f *rextest.Fake) { f.NoSlots = true }, "saved themes": func(f *rextest.Fake) { f.NoThemes = true },
+		"everything": func(f *rextest.Fake) { f.Fail["Settings"] = errors.New("no settings") },
+	} {
 		dir, f := t.TempDir(), newFake()
 		r, _ := Plan(dir, Read(context.Background(), f), nil, dark)
-		f.Fail[method] = broken
+		hide(f)
 		if res := step(t, dir, f, r, ""); res.Status != Unverified || res.Next != nil {
-			t.Errorf("%s: %+v", method, res)
+			t.Errorf("%s: %+v", name, res)
 		}
 	}
 	// Unknown at the start: the other slot can't be checked, the chosen one can.
 	dir, f := t.TempDir(), newFake()
-	f.Fail["CurrentThemes"] = broken
+	f.NoSlots = true
 	s := Read(context.Background(), f)
 	if s.Known() {
 		t.Error("the slots aren't known")
 	}
 	r, _ := Plan(dir, s, nil, dark)
-	delete(f.Fail, "CurrentThemes")
+	f.NoSlots = false
 	if res := step(t, dir, f, r, ""); res.Status != Done {
 		t.Errorf("%+v", res)
 	}
@@ -246,8 +248,8 @@ func TestConfirmWaits(t *testing.T) {
 
 func TestPendingFile(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "state")
-	if err := ClearPending(dir); err != nil || !Taken(dir) {
-		t.Errorf("nothing there: %v", err)
+	if taken, err := Withdraw(dir); err != nil || !taken || !Taken(dir) {
+		t.Errorf("nothing there: %v, %v", taken, err)
 	}
 	r := Request{BlockID: "block:own", Created: time.Unix(1798560889, 0), Dark: "D", Before: Slots{"a", "b"}}
 	for range 2 {
@@ -264,8 +266,27 @@ func TestPendingFile(t *testing.T) {
 	if info.Mode().Perm() != 0o600 || len(left) != 1 || Taken(dir) {
 		t.Errorf("mode %v, %d files", info.Mode(), len(left))
 	}
-	if err := ClearPending(dir); err != nil || !Taken(dir) {
-		t.Error(err)
+	if taken, err := Withdraw(dir); err != nil || taken || !Taken(dir) {
+		t.Errorf("%v, %v", taken, err)
+	}
+	if left, _ := os.ReadDir(dir); len(left) != 1 || left[0].Name() != withdrawn {
+		t.Errorf("in the folder: %v", left)
+	}
+}
+
+// The plugin and HexRex may go for the file at the same moment.
+func TestOnlyOneGetsTheOffer(t *testing.T) {
+	dir := t.TempDir()
+	for range 3000 {
+		if err := os.WriteFile(pendingPath(dir), nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		plugin := make(chan bool)
+		go func() { plugin <- os.Remove(pendingPath(dir)) == nil }() // like lua/hexrex.lua
+		taken, err := Withdraw(dir)
+		if saved := <-plugin; err != nil || saved != taken {
+			t.Fatalf("the plugin saved: %v, HexRex thinks: %v, %v", saved, taken, err)
+		}
 	}
 }
 
@@ -319,7 +340,7 @@ func TestMakeVisible(t *testing.T) {
 	}
 	// If nothing could be read, set it anyway.
 	f = newFake()
-	f.Fail["Appearance"] = errors.New("no settings")
+	f.NoScheme = true
 	if _, r = plan(f, dark); r.Scheme != "dark" || r.putBack().Scheme != "" {
 		t.Errorf("%+v", r)
 	}
@@ -419,7 +440,7 @@ func TestSmallChangesToOwnThemesAreSaved(t *testing.T) {
 	}
 	// Themes from the collection are still recognized without those colors.
 	other := made("id", "Other", false)
-	s := State{Themes: []rex.SavedTheme{inRex("A", other)}, ThemesKnown: true}
+	s := State{rex.Settings{Themes: []rex.SavedTheme{inRex("A", other)}, ThemesKnown: true}}
 	if id, ok := s.Find(*other); !ok || id != "A" || s.SameName(*other) {
 		t.Errorf("%q %v", id, ok)
 	}

@@ -3,8 +3,8 @@ package rex
 import (
 	"encoding/base64"
 	"encoding/json"
-	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -37,54 +37,61 @@ const (
 	themesKey = "Workspace.customThemes"
 )
 
-func TestCurrentThemes(t *testing.T) {
+func TestThemesInUse(t *testing.T) {
 	nested := "<key>Other</key><dict>" + text(lightKey, "nested") + text(darkKey, "nested") + "</dict><key>List</key><array><string>x</string></array><key>On</key><true/>"
 	for name, tc := range map[string]struct {
 		body        []string
 		light, dark string
-		bad         bool
 	}{
-		"both":       {[]string{nested, text(lightKey, "L&1"), "<key>N</key><integer>4</integer>", text(darkKey, "D")}, "L&1", "D", false},
-		"no light":   {[]string{nested, text(darkKey, "D")}, "", "D", true},
-		"no dark":    {[]string{text(lightKey, "L")}, "L", "", true},
-		"none":       {[]string{nested}, "", "", true},
-		"a number":   {[]string{text(lightKey, "L"), "<key>" + darkKey + "</key><integer>5</integer>"}, "L", "", true},
-		"empty text": {[]string{text(lightKey, ""), text(darkKey, "D")}, "", "D", true},
-		"control":    {[]string{text(lightKey, "L"), text(darkKey, "D\u009bx")}, "L", "", true},
+		"both":       {[]string{nested, text(lightKey, "L&1"), "<key>N</key><integer>4</integer>", text(darkKey, "D")}, "L&1", "D"},
+		"no light":   {[]string{nested, text(darkKey, "D")}, "", "D"},
+		"no dark":    {[]string{text(lightKey, "L")}, "L", ""},
+		"none":       {[]string{nested}, "", ""},
+		"a number":   {[]string{text(lightKey, "L"), "<key>" + darkKey + "</key><integer>5</integer>"}, "L", ""},
+		"empty text": {[]string{text(lightKey, ""), text(darkKey, "D")}, "", "D"},
+		"control":    {[]string{text(lightKey, "L"), text(darkKey, "D\u009bx")}, "L", ""},
 	} {
 		f := newFakes(t)
 		f.prefs(tc.body...)
-		light, dark, err := f.client().CurrentThemes(bg(t))
-		if light != tc.light || dark != tc.dark || errors.Is(err, ErrPrefsUnknown) != tc.bad || !tc.bad && err != nil {
-			t.Errorf("%s: %q, %q, %v", name, light, dark, err)
+		if s := f.client().Settings(bg(t)); s.Light != tc.light || s.Dark != tc.dark || s.Known() != (tc.light != "" && tc.dark != "") {
+			t.Errorf("%s: %+v", name, s)
 		}
 		f.calls()
 	}
 }
 
 func TestBrokenExport(t *testing.T) {
+	unknown := func(name string, f *fakes) {
+		t.Helper()
+		if s := f.client().Settings(bg(t)); !reflect.DeepEqual(s, Settings{}) {
+			t.Errorf("%s: %+v", name, s)
+		}
+	}
 	for name, r := range map[string]reply{
 		"empty": {}, "not XML": {Out: "hello"}, "cut short": {Out: `<plist><dict>` + text(lightKey, "L") + text(darkKey, "D")}, "a list": {Out: `<plist><array/></plist>`},
 	} {
 		f := newFakes(t)
 		f.on(r, "defaults", "export", "com.superlogical.rex", "-")
-		c := f.client()
-		if l, d, err := c.CurrentThemes(bg(t)); !errors.Is(err, ErrPrefsUnknown) || l+d != "" {
-			t.Errorf("%s: %q, %q, %v", name, l, d, err)
-		}
-		if got, err := c.CustomThemes(bg(t)); !errors.Is(err, ErrPrefsUnknown) || got != nil {
-			t.Errorf("%s: themes %v, %v", name, got, err)
-		}
+		unknown(name, f)
 	}
 	f := newFakes(t)
 	f.opts.Timeout = 300 * time.Millisecond
 	f.on(reply{Delay: 3 * time.Second}, "defaults", "export", "com.superlogical.rex", "-")
-	if l, d, err := f.client().CurrentThemes(bg(t)); err == nil || l+d != "" {
-		t.Errorf("timeout: %q, %q, %v", l, d, err)
-	}
+	unknown("timeout", f)
 	f.on(reply{Code: 1, Err: "no domain"}, "defaults", "export", "com.superlogical.rex", "-")
-	if _, _, err := f.client().CurrentThemes(bg(t)); err == nil {
-		t.Error("a failed export gave no error")
+	unknown("failed", f)
+}
+
+// Separate reads could mix the settings from before and after a change.
+func TestSettingsAreReadOnce(t *testing.T) {
+	f := newFakes(t)
+	f.prefs(text(lightKey, "L"), text(darkKey, "D"), text(appearanceKey, "light"), data(themesKey, themesJSON(entry("1", "One", nil))))
+	s := f.client().Settings(bg(t))
+	if !s.Known() || s.Scheme != "light" || len(s.Themes) != 1 || !s.ThemesKnown {
+		t.Errorf("%+v", s)
+	}
+	if calls := f.calls(); len(calls) != 1 {
+		t.Errorf("%d programs ran: %v", len(calls), calls)
 	}
 }
 
@@ -128,9 +135,10 @@ func TestCustomThemes(t *testing.T) {
 	for kind, body := range map[string]string{"data": data(themesKey, js), "text": text(themesKey, js)} {
 		f := newFakes(t)
 		f.prefs(body)
-		got, err := f.client().CustomThemes(bg(t))
-		if err != nil || len(got) != 3 {
-			t.Fatalf("%s: %d themes, %v", kind, len(got), err)
+		s := f.client().Settings(bg(t))
+		got := s.Themes
+		if !s.ThemesKnown || len(got) != 3 {
+			t.Fatalf("%s: %+v", kind, s)
 		}
 		one := got[0]
 		if one.ID != "1" || one.Appearance != "dark" || strings.Contains(one.Name, "\x1b") || one.Colors.Name != one.Name {
@@ -164,9 +172,9 @@ func TestUnreadableColorsAreNotBlack(t *testing.T) {
 	} {
 		f := newFakes(t)
 		f.prefs(data(themesKey, themesJSON(entry("1", "One", edit))))
-		got, err := f.client().CustomThemes(bg(t))
-		if err != nil || len(got) != 1 || got[0].Name != "One" || got[0].Colors.Name != "" || got[0].Colors.ANSI != ([16]theme.RGB{}) {
-			t.Errorf("%s: %+v, %v", name, got, err)
+		s := f.client().Settings(bg(t))
+		if got := s.Themes; !s.ThemesKnown || len(got) != 1 || got[0].Name != "One" || got[0].Colors.Name != "" || got[0].Colors.ANSI != ([16]theme.RGB{}) {
+			t.Errorf("%s: %+v", name, s)
 		}
 	}
 }
@@ -174,16 +182,16 @@ func TestUnreadableColorsAreNotBlack(t *testing.T) {
 func TestCustomThemesMissingOrStrange(t *testing.T) {
 	f := newFakes(t)
 	f.prefs(text(lightKey, "L"))
-	if got, err := f.client().CustomThemes(bg(t)); err != nil || len(got) != 0 {
-		t.Errorf("missing: %v, %v", got, err)
+	if s := f.client().Settings(bg(t)); !s.ThemesKnown || len(s.Themes) != 0 {
+		t.Errorf("missing: %+v", s)
 	}
 	for name, body := range map[string]string{
 		"object": data(themesKey, `{"a":1}`), "null": data(themesKey, `null`), "text": text(themesKey, "x"), "number": fmt.Sprintf("<key>%s</key><integer>1</integer>", themesKey),
 		"bad base64": "<key>" + themesKey + "</key><data>***</data>",
 	} {
 		f.prefs(body)
-		if got, err := f.client().CustomThemes(bg(t)); !errors.Is(err, ErrPrefsUnknown) || got != nil {
-			t.Errorf("%s: %v, %v", name, got, err)
+		if s := f.client().Settings(bg(t)); s.ThemesKnown || s.Themes != nil {
+			t.Errorf("%s: %+v", name, s)
 		}
 	}
 }
@@ -207,13 +215,8 @@ func TestAppearance(t *testing.T) {
 		f := newFakes(t)
 		f.prefs(tc.body)
 		f.on(tc.mac, "defaults", "read", "-g", "AppleInterfaceStyle")
-		if scheme, visible := f.client().Appearance(bg(t)); scheme != tc.scheme || visible != tc.visible {
-			t.Errorf("%s: %q, %q", name, scheme, visible)
+		if s := f.client().Settings(bg(t)); s.Scheme != tc.scheme || s.Visible != tc.visible {
+			t.Errorf("%s: %q, %q", name, s.Scheme, s.Visible)
 		}
-	}
-	f := newFakes(t)
-	f.on(reply{Code: 1, Err: "no domain"}, "defaults", "export", "com.superlogical.rex", "-")
-	if scheme, visible := f.client().Appearance(bg(t)); scheme+visible != "" {
-		t.Errorf("without settings: %q, %q", scheme, visible)
 	}
 }

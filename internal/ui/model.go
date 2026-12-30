@@ -74,7 +74,7 @@ func newModel(d Deps, g *gate) *model {
 	m.drafts.lib = d.Mine
 	m.addMine()
 	g.first = func() {
-		save.ClearPending(d.Store.Dir())
+		save.Withdraw(d.Store.Dir())
 		save.SetEscGoesBack(d.Store.Dir(), d.BlockID, false)
 	} // nothing may be saved after quitting
 	m.addOffers()
@@ -371,7 +371,7 @@ func (m *model) quit() tea.Cmd {
 	m.quitting = true
 	q := m.quick
 	// Esc can follow Enter before HexRex has seen that Rex took the theme.
-	saved := q.working || q.waiting && save.Taken(m.deps.Store.Dir())
+	saved := q.working || m.quickWithdraw()
 	if m.stopDownload != nil {
 		m.stopDownload()
 	}

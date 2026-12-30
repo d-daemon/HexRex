@@ -102,10 +102,10 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) bool {
 
 	if c != nil {
 		limited(func(ctx context.Context) {
-			if _, _, err := c.CurrentThemes(ctx); err != nil {
-				say(warn, "Rex's theme settings can't be read, so only one way of saving is offered")
-			} else {
+			if c.Settings(ctx).Known() {
 				say(good, "Rex's theme settings can be read")
+			} else {
+				say(warn, "Rex's theme settings can't be read, so only one way of saving is offered")
 			}
 		})
 	}

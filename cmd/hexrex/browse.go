@@ -65,7 +65,7 @@ func browse(stdout, stderr io.Writer) int {
 		return code
 	}
 	defer unlock()
-	if err := save.ClearPending(st.Dir()); err != nil { // left by a HexRex that was killed
+	if _, err := save.Withdraw(st.Dir()); err != nil { // left by a HexRex that was killed
 		return fail(stderr, err)
 	}
 

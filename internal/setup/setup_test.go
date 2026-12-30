@@ -530,7 +530,7 @@ func TestUninstallKeepsOtherLines(t *testing.T) {
 
 func fillState(w *world) string {
 	dir := filepath.Join(w.env.Home, ".local/state/hexrex")
-	for _, f := range []string{"state.json", "lock", "themes/a/Night", "downloads/x", "mine/y", "state.json.damaged-20261230-150405", "esc-goes-back"} {
+	for _, f := range []string{"state.json", "lock", "themes/a/Night", "downloads/x", "mine/y", "state.json.damaged-20261230-150405", "esc-goes-back", ".state-withdrawn.tmp"} {
 		w.write(filepath.Join(dir, f), "{}", 0o600)
 	}
 	w.write(filepath.Join(dir, "state.json"), `{"version":1}`, 0o600)
@@ -629,7 +629,7 @@ func TestDoctor(t *testing.T) {
 		"versioned folder": {func(w *world) {
 			w.write(w.cfg, strings.ReplaceAll(w.read(w.cfg), "/Apps/hexrex/hexrex", "/Cellar/hexrex/1/bin/hexrex"), 0o600)
 		}, true, "warn  Your config names a versioned"},
-		"theme settings": {func(w *world) { w.rex.Fail = map[string]error{"CurrentThemes": rex.ErrPrefsUnknown} }, true, "warn  Rex's theme settings"},
+		"theme settings": {func(w *world) { w.rex.NoSlots = true }, true, "warn  Rex's theme settings"},
 		"leftover":       {func(w *world) { w.write(filepath.Join(fillState(w), "recovery.json"), "{}", 0o600) }, true, "Run: hexrex restore"},
 		"open folder":    {func(w *world) { os.Chmod(fillState(w), 0o755) }, true, "warn  Stored files: other people"},
 		"locked folder":  {func(w *world) { d := fillState(w); os.Chmod(d, 0o500); w.t.Cleanup(func() { os.Chmod(d, 0o700) }) }, false, "can't be written"},

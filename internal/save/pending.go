@@ -10,6 +10,8 @@ import (
 	"github.com/d-daemon/hexrex/internal/store"
 )
 
+const withdrawn = ".state-withdrawn.tmp" // uninstall --purge knows this pattern
+
 func pendingPath(dir string) string { return filepath.Join(dir, store.PendingFile) }
 
 // WritePending offers a step to the plugin, which takes it at the next Enter.
@@ -37,9 +39,18 @@ func WritePending(dir string, r Request) error {
 	return store.WriteFileAtomic(pendingPath(dir), b)
 }
 
-// ClearPending withdraws the offer, if there is one.
-func ClearPending(dir string) error {
-	return store.RemoveFile(pendingPath(dir))
+// Withdraw takes the offer back. taken means that the plugin, which deletes the
+// file before it saves, was faster.
+//
+// It only renames the file, and the next one replaces it. On macOS, a delete
+// can report success although another delete of the same file did too, even
+// right after a rename. Then a save would go unnoticed.
+func Withdraw(dir string) (taken bool, err error) {
+	err = os.Rename(pendingPath(dir), filepath.Join(dir, withdrawn))
+	if errors.Is(err, fs.ErrNotExist) {
+		return true, nil
+	}
+	return false, err
 }
 
 // Taken reports whether pending.json is gone.

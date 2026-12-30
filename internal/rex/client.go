@@ -17,18 +17,10 @@ type Client interface {
 	// PanesInWindow lists the terminal panes of one tab, without HexRex's
 	// own. An empty session or window means the one HexRex runs in.
 	PanesInWindow(ctx context.Context, session, window string) ([]Pane, error)
-	// CurrentThemes returns the theme IDs in use. With ErrPrefsUnknown, one
-	// of them may still be set.
-	CurrentThemes(ctx context.Context) (light, dark string, err error)
-	// CustomThemes lists the user's saved themes. Colors is usable only if
-	// Colors.Name isn't empty.
-	CustomThemes(ctx context.Context) ([]SavedTheme, error)
-	// Appearance returns Rex's Color Scheme setting, which is "auto", "light"
-	// or "dark", and which of light and dark that shows right now. What
-	// couldn't be read is empty.
-	Appearance(ctx context.Context) (scheme, visible string)
+	// Settings reads what Rex uses now. What it can't read stays empty.
+	Settings(ctx context.Context) Settings
 	// Import, SetSlot and SetScheme need Remote Control. Confirm the result afterward
-	// with CurrentThemes and CustomThemes.
+	// with Settings.
 	Import(ctx context.Context, path string) error
 	SetSlot(ctx context.Context, light bool, id string) error
 	SetScheme(ctx context.Context, scheme string) error
@@ -40,8 +32,21 @@ type Pane struct {
 	ChildPID     int
 }
 
-// SavedTheme is a custom theme in Rex. Colors never has Light. Its cursor text
-// and selection colors count only with AllColors.
+// Settings are Rex's theme settings at one moment.
+type Settings struct {
+	Light, Dark string // IDs of the themes in use, or empty if unknown
+	Scheme      string // Rex's Color Scheme: auto, light, dark, or empty if unknown
+	Visible     string // which of light and dark it shows now, or empty if unknown
+	Themes      []SavedTheme
+	ThemesKnown bool
+}
+
+// Known reports whether both themes in use could be read.
+func (s Settings) Known() bool { return s.Light != "" && s.Dark != "" }
+
+// SavedTheme is a custom theme in Rex. Colors is usable only if Colors.Name
+// isn't empty, and never has Light. Its cursor text and selection colors count
+// only with AllColors.
 type SavedTheme struct {
 	ID, Name, Appearance string
 	Colors               theme.Theme
@@ -52,7 +57,6 @@ var (
 	ErrNotFound         = errors.New("the rex program wasn't found")
 	ErrNoApp            = errors.New("couldn't tell which Rex app to use")
 	ErrRemoteControlOff = errors.New("Remote Control is off in Rex")
-	ErrPrefsUnknown     = errors.New("couldn't read this from Rex's settings")
 )
 
 // Options configures New.

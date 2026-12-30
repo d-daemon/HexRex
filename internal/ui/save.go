@@ -139,19 +139,15 @@ func (s *saveMenu) Update(msg tea.Msg) (overlay, tea.Cmd) {
 		if msg.s != s || msg.seq != s.seq {
 			return s, nil
 		}
-		s.offer()
-		return s, s.watch()
+		return s, s.offer()
 	case saveWatchMsg:
-		if msg.s != s || msg.seq != s.seq || !s.ready {
+		switch {
+		case msg.s != s || msg.seq != s.seq || !s.waiting:
 			return s, nil
-		}
-		if s.waiting {
-			if save.Taken(s.dir()) {
-				return s, s.taken()
-			}
-			if time.Since(s.offered) > refreshAfter {
-				s.offer()
-			}
+		case save.Taken(s.dir()):
+			return s, s.taken()
+		case time.Since(s.offered) > refreshAfter:
+			return s, s.offer()
 		}
 		return s, s.watch()
 	case saveResultMsg:
@@ -200,8 +196,7 @@ func (s *saveMenu) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		s.cur, s.lines = max(0, min(to, len(s.items)-1)), nil
 		if s.ready {
-			s.offer() // the offer must always match the highlight
-			return nil
+			return s.offer() // the offer must always match the highlight
 		}
 		return s.settle()
 	}
@@ -233,26 +228,31 @@ func (s *saveMenu) settle() tea.Cmd {
 
 func (s *saveMenu) watch() tea.Cmd { return s.m.after(watchEvery, saveWatchMsg{s, s.seq}) }
 
-func (s *saveMenu) withdraw() {
+// withdraw ends the offer, and tells whether the plugin took it first.
+func (s *saveMenu) withdraw() (taken bool) {
+	if s.waiting {
+		taken, _ = save.Withdraw(s.dir()) // it goes stale by itself if this fails
+	}
 	s.ready, s.waiting = false, false
 	s.seq++
-	save.ClearPending(s.dir()) // it goes stale by itself if this fails
+	return taken
 }
 
 // offer puts the highlighted choice, or the next step, up for the next Enter.
-func (s *saveMenu) offer() {
+func (s *saveMenu) offer() tea.Cmd {
+	if s.withdraw() {
+		return s.taken()
+	}
 	s.ready = true
 	if s.stage == saveMenuOpen {
 		it := s.items[s.cur]
 		if it.keep {
-			s.waiting = false
-			save.ClearPending(s.dir())
-			return
+			return nil
 		}
 		step, err := save.Plan(s.dir(), s.state, it.light, it.dark)
 		if err != nil {
 			s.fail(err)
-			return
+			return nil
 		}
 		if it.current {
 			step.MakeVisible(s.state, s.t.Light)
@@ -260,17 +260,19 @@ func (s *saveMenu) offer() {
 		s.step = step
 	}
 	if s.m.gate.closed.Load() {
-		return
+		return nil
 	}
 	s.offered = time.Now()
 	s.step.BlockID, s.step.Created = s.m.deps.BlockID, s.offered
-	if s.m.deps.Loaded {
-		if err := save.WritePending(s.dir(), s.step); err != nil {
-			s.fail(err)
-			return
-		}
-		s.waiting = true
+	if !s.m.deps.Loaded {
+		return nil
 	}
+	if err := save.WritePending(s.dir(), s.step); err != nil {
+		s.fail(err)
+		return nil
+	}
+	s.waiting = true
+	return s.watch()
 }
 
 func (s *saveMenu) fail(err error) {
@@ -383,7 +385,9 @@ func removal(name string) string {
 }
 
 func (s *saveMenu) close() tea.Cmd {
-	s.withdraw()
+	if s.withdraw() {
+		return s.taken()
+	}
 	note := s.note
 	if s.stage == saveNextStep {
 		note = "Added to Rex, but not in use."

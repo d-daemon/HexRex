@@ -40,13 +40,13 @@ func TestImport(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	themes, _ := f.CustomThemes(ctx)
-	light, dark, _ := f.CurrentThemes(ctx)
+	now := f.Settings(ctx)
+	themes, light, dark := now.Themes, now.Light, now.Dark
 	if len(themes) != 1 || themes[0].Name != "Example Night" || themes[0].Appearance != "dark" || light != "L" || dark != themes[0].ID || themes[0].Colors.Background.R != 10 {
 		t.Fatalf("%+v, light %q, dark %q", themes, light, dark)
 	}
 	themes[0].Colors.Extra[20] = theme.RGB{}
-	if again, _ := f.CustomThemes(ctx); again[0].Colors.Extra[20].G != 1 {
+	if again := f.Settings(ctx).Themes; again[0].Colors.Extra[20].G != 1 {
 		t.Error("the result isn't a copy")
 	}
 	if err := f.Import(ctx, file(t, "Example Day", true, 250)); err != nil {
@@ -55,7 +55,8 @@ func TestImport(t *testing.T) {
 	if err := f.Import(ctx, file(t, "Example Night", false, 11)); err != nil { // recolored
 		t.Fatal(err)
 	}
-	light, dark, _ = f.CurrentThemes(ctx)
+	now = f.Settings(ctx)
+	light, dark = now.Light, now.Dark
 	if len(f.Themes) != 3 || light != f.Themes[1].ID || dark != f.Themes[2].ID {
 		t.Errorf("light %q, dark %q, %d themes", light, dark, len(f.Themes))
 	}
@@ -67,15 +68,15 @@ func TestImport(t *testing.T) {
 func TestRemoteOffFailuresAndCalls(t *testing.T) {
 	ctx := context.Background()
 	broken := errors.New("broken")
-	f := &Fake{RemoteOff: true, Panes: []rex.Pane{{BlockID: "b"}}, Fail: map[string]error{"CurrentThemes": broken}}
+	f := &Fake{RemoteOff: true, Panes: []rex.Pane{{BlockID: "b"}}, Fail: map[string]error{"Settings": broken}}
 	if err := f.SetSlot(ctx, true, "x"); !errors.Is(err, rex.ErrRemoteControlOff) || f.Light != "" {
 		t.Errorf("SetSlot: %v", err)
 	}
 	if err := f.Import(ctx, "/x"); !errors.Is(err, rex.ErrRemoteControlOff) {
 		t.Errorf("Import: %v", err)
 	}
-	if _, _, err := f.CurrentThemes(ctx); err != broken {
-		t.Errorf("CurrentThemes: %v", err)
+	if s := f.Settings(ctx); s.Known() || s.ThemesKnown || s.Scheme != "" {
+		t.Errorf("Settings: %+v", s)
 	}
 	f.Update(func(f *Fake) { f.RemoteOff = false })
 	if err := f.SetSlot(ctx, false, "y"); err != nil || f.Dark != "y" {
@@ -84,7 +85,7 @@ func TestRemoteOffFailuresAndCalls(t *testing.T) {
 	if p, err := f.PanesInWindow(ctx, "s", "w"); err != nil || len(p) != 1 {
 		t.Errorf("%v, %v", p, err)
 	}
-	want := []string{"SetSlot light x", "Import /x", "CurrentThemes", "SetSlot dark y", "PanesInWindow s w"}
+	want := []string{"SetSlot light x", "Import /x", "Settings", "SetSlot dark y", "PanesInWindow s w"}
 	if got := f.Calls(); !reflect.DeepEqual(got, want) {
 		t.Errorf("calls %q", got)
 	}
@@ -99,7 +100,7 @@ func TestManyAtOnce(t *testing.T) {
 			defer wg.Done()
 			ctx := context.Background()
 			f.Import(ctx, path)
-			f.CustomThemes(ctx)
+			f.Settings(ctx)
 			f.SetSlot(ctx, true, "z")
 			f.Calls()
 		}()

@@ -225,18 +225,17 @@ func listLeftThemes(ctx context.Context, env Env, c rex.Client, dir string) {
 	if len(ours) == 0 || c == nil {
 		return
 	}
-	saved, err := c.CustomThemes(ctx)
-	if err != nil {
+	now := c.Settings(ctx)
+	if !now.ThemesKnown {
 		env.say("HexRex couldn't read which themes are saved in Rex. Look in Rex Settings > Themes, under Custom Themes.")
 		return
 	}
-	light, dark, _ := c.CurrentThemes(ctx)
 	var left []string
-	for _, s := range saved {
+	for _, s := range now.Themes {
 		for _, t := range ours[s.Name] {
 			if s.Colors.Name != "" && s.Colors.Background == t.Background && s.Colors.Foreground == t.Foreground && s.Colors.ANSI == t.ANSI {
 				line := s.Name
-				if s.ID == light || s.ID == dark {
+				if s.ID == now.Light || s.ID == now.Dark {
 					line += " (in use now)"
 				}
 				left = append(left, line)

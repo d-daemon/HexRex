@@ -65,13 +65,13 @@ func TestRealClientList(t *testing.T) {
 func TestRealSettings(t *testing.T) {
 	f := newFakes(t)
 	f.on(reply{Out: real(t, "prefs.plist")}, "defaults", "export", "com.superlogical.rex", "-")
-	light, dark, err := f.client().CurrentThemes(bg(t))
-	if err != nil || light != "builtin-theme" || dark != "theme:0001" {
-		t.Errorf("%q, %q, %v", light, dark, err)
+	s := f.client().Settings(bg(t))
+	if s.Light != "builtin-theme" || s.Dark != "theme:0001" {
+		t.Errorf("%q, %q", s.Light, s.Dark)
 	}
-	got, err := f.client().CustomThemes(bg(t))
-	if err != nil || len(got) != 2 {
-		t.Fatalf("%+v, %v", got, err)
+	got := s.Themes
+	if !s.ThemesKnown || len(got) != 2 {
+		t.Fatalf("%+v", got)
 	}
 	for _, x := range got {
 		if x.Appearance != "dark" || x.Colors.Name == "" || !x.AllColors || x.Colors.SelectionBG == (theme.RGB{}) {

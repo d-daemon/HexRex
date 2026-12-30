@@ -309,7 +309,7 @@ func TestUnclearResults(t *testing.T) {
 
 func TestUnknownSlots(t *testing.T) {
 	x := newSaver(t)
-	x.rex.Fail["CurrentThemes"] = rex.ErrPrefsUnknown
+	x.rex.NoSlots = true
 	x.keys("s")
 	x.sees("> Set as current theme")
 	x.sees("Set as dark theme")
@@ -379,4 +379,21 @@ func TestSaveSnapshots(t *testing.T) {
 	x.open("popular-light").keys("s")
 	x.tick().rexEnter(false)
 	snapshot(t, x.harness, "save-switched")
+}
+
+// Rex can take the offer after HexRex last looked, while it's withdrawing it.
+func TestTakenWhileWithdrawing(t *testing.T) {
+	for name, act := range map[string]func(*saveMenu){
+		"closing":     func(s *saveMenu) { s.close() },
+		"a new offer": func(s *saveMenu) { s.offer() },
+	} {
+		x := newSaver(t)
+		x.keys("s").tick()
+		os.Remove(x.file())
+		s := x.overlay.(*saveMenu)
+		act(s)
+		if _, _, _, ok := x.offered(); ok || s.stage != saveWorking {
+			t.Errorf("%s: the save went unnoticed: stage %d, offered again: %v", name, s.stage, ok)
+		}
+	}
 }

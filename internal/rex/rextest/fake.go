@@ -17,13 +17,14 @@ import (
 // Fake copies how Rex 1.0.1 was seen to behave. Set the fields before use, or
 // inside Update.
 type Fake struct {
-	Panes       []rex.Pane
-	Light, Dark string
-	Themes      []rex.SavedTheme
-	Scheme      string           // "" means "auto"
-	MacLight    bool             // macOS is in light mode
-	RemoteOff   bool             // makes Import, SetSlot and SetScheme fail
-	Fail        map[string]error // method name to the error it returns
+	Panes                       []rex.Pane
+	Light, Dark                 string
+	Themes                      []rex.SavedTheme
+	Scheme                      string           // "" means "auto"
+	MacLight                    bool             // macOS is in light mode
+	RemoteOff                   bool             // makes Import, SetSlot and SetScheme fail
+	NoSlots, NoThemes, NoScheme bool             // what Settings can't read
+	Fail                        map[string]error // method name to the error it returns
 
 	mu    sync.Mutex
 	calls []string
@@ -68,26 +69,30 @@ func (f *Fake) PanesInWindow(ctx context.Context, session, window string) ([]rex
 	return slices.Clone(f.Panes), nil
 }
 
-func (f *Fake) CurrentThemes(ctx context.Context) (light, dark string, err error) {
-	err = f.begin(ctx, "CurrentThemes", "")
+func (f *Fake) Settings(ctx context.Context) (s rex.Settings) {
+	err := f.begin(ctx, "Settings", "")
 	defer f.mu.Unlock()
 	if err != nil {
-		return "", "", err
+		return s
 	}
-	return f.Light, f.Dark, nil
-}
-
-func (f *Fake) CustomThemes(ctx context.Context) ([]rex.SavedTheme, error) {
-	err := f.begin(ctx, "CustomThemes", "")
-	defer f.mu.Unlock()
-	if err != nil {
-		return nil, err
+	if !f.NoSlots {
+		s.Light, s.Dark = f.Light, f.Dark
 	}
-	out := slices.Clone(f.Themes)
-	for i := range out {
-		out[i].Colors.Extra = maps.Clone(out[i].Colors.Extra)
+	if !f.NoScheme {
+		s.Scheme, s.Visible = "auto", "dark"
+		if f.Scheme == "light" || f.Scheme == "dark" {
+			s.Scheme, s.Visible = f.Scheme, f.Scheme
+		} else if f.MacLight {
+			s.Visible = "light"
+		}
 	}
-	return out, nil
+	if !f.NoThemes {
+		s.Themes, s.ThemesKnown = slices.Clone(f.Themes), true
+		for i := range s.Themes {
+			s.Themes[i].Colors.Extra = maps.Clone(s.Themes[i].Colors.Extra)
+		}
+	}
+	return s
 }
 
 // Import reads a Ghostty file and picks its slot. The file name becomes the
@@ -151,21 +156,6 @@ func (f *Fake) SetSlot(ctx context.Context, light bool, id string) error {
 	}
 	*slot = id
 	return nil
-}
-
-// Appearance returns nothing if Fail has an error for it.
-func (f *Fake) Appearance(ctx context.Context) (scheme, visible string) {
-	err := f.begin(ctx, "Appearance", "")
-	defer f.mu.Unlock()
-	switch {
-	case err != nil:
-		return "", ""
-	case f.Scheme == "light" || f.Scheme == "dark":
-		return f.Scheme, f.Scheme
-	case f.MacLight:
-		return "auto", "light"
-	}
-	return "auto", "dark"
 }
 
 func (f *Fake) SetScheme(ctx context.Context, scheme string) error {

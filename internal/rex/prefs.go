@@ -30,21 +30,28 @@ type value struct {
 	ok    bool
 }
 
-// prefs reads Rex's settings fresh. The .plist file itself can be out of
-// date, because macOS keeps newer values in memory.
-func (c *client) prefs(ctx context.Context) (map[string]value, error) {
+// Settings asks for all settings at once, so they fit together. The .plist file
+// itself can be out of date, because macOS keeps newer values in memory.
+func (c *client) Settings(ctx context.Context) (s Settings) {
 	r, err := run(ctx, c.opts.Timeout, c.opts.DefaultsPath, "export", prefsDomain, "-")
-	if err != nil {
-		return nil, err
-	}
-	if r.code != 0 {
-		return nil, fmt.Errorf("%w: %s", ErrPrefsUnknown, r.stderr)
+	if err != nil || r.code != 0 {
+		return s
 	}
 	m, err := readPlist(r.stdout)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrPrefsUnknown, err)
+		return s
 	}
-	return m, nil
+	s.Light, s.Dark = themeID(m[lightThemeKey]), themeID(m[darkThemeKey])
+	s.Scheme, s.Visible = c.appearance(ctx, m)
+	s.Themes, s.ThemesKnown = customThemes(m)
+	return s
+}
+
+func themeID(v value) string {
+	if v.ok && v.text && usable(string(v.bytes)) {
+		return string(v.bytes)
+	}
+	return ""
 }
 
 // readPlist reads the text and data values of the top-level dictionary. It
@@ -107,27 +114,7 @@ func readPlist(b []byte) (map[string]value, error) {
 	}
 }
 
-func (c *client) CurrentThemes(ctx context.Context) (light, dark string, err error) {
-	m, err := c.prefs(ctx)
-	if err != nil {
-		return "", "", err
-	}
-	get := func(key string) string {
-		if v := m[key]; v.ok && v.text && usable(string(v.bytes)) {
-			return string(v.bytes)
-		}
-		err = fmt.Errorf("%w: %s", ErrPrefsUnknown, key)
-		return ""
-	}
-	light, dark = get(lightThemeKey), get(darkThemeKey)
-	return light, dark, err
-}
-
-func (c *client) Appearance(ctx context.Context) (scheme, visible string) {
-	m, err := c.prefs(ctx)
-	if err != nil {
-		return "", ""
-	}
+func (c *client) appearance(ctx context.Context, m map[string]value) (scheme, visible string) {
 	v, present := m[appearanceKey]
 	switch s := string(v.bytes); {
 	case present && v.text && (s == "light" || s == "dark"):
@@ -146,20 +133,17 @@ func (c *client) Appearance(ctx context.Context) (scheme, visible string) {
 	return "auto", ""
 }
 
-func (c *client) CustomThemes(ctx context.Context) ([]SavedTheme, error) {
-	m, err := c.prefs(ctx)
-	if err != nil {
-		return nil, err
-	}
+// customThemes lists the themes the user saved. known is false if the list
+// can't be read.
+func customThemes(m map[string]value) (out []SavedTheme, known bool) {
 	v, present := m[customThemesKey]
 	if !present {
-		return nil, nil // likely nobody saved a theme yet
+		return nil, true // likely nobody saved a theme yet
 	}
 	var entries []json.RawMessage
 	if !v.ok || json.Unmarshal(v.bytes, &entries) != nil || entries == nil {
-		return nil, fmt.Errorf("%w: %s", ErrPrefsUnknown, customThemesKey)
+		return nil, false
 	}
-	var out []SavedTheme
 	for _, raw := range entries {
 		var e struct {
 			ID, Name, Appearance string
@@ -175,7 +159,7 @@ func (c *client) CustomThemes(ctx context.Context) ([]SavedTheme, error) {
 		}
 		out = append(out, s)
 	}
-	return out, nil
+	return out, true
 }
 
 type component struct {

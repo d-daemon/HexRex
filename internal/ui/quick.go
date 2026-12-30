@@ -81,11 +81,11 @@ func (m *model) sync() tea.Cmd {
 	if ok == q.on && (!ok || sameTheme(t, q.theme)) {
 		return nil
 	}
-	if q.waiting && save.Taken(m.deps.Store.Dir()) {
+	first := !q.on
+	if m.quickWithdraw() {
 		return m.quickTaken()
 	}
-	q.hold = !q.on
-	m.quickWithdraw()
+	q.hold = first
 	if !ok {
 		return nil
 	}
@@ -101,13 +101,15 @@ func (m *model) quickWait() tea.Cmd {
 	return m.after(wait, quickSettledMsg{m.quick.seq})
 }
 
-func (m *model) quickWithdraw() {
+// quickWithdraw ends the offer, and tells whether the plugin took it first.
+func (m *model) quickWithdraw() (taken bool) {
 	q := &m.quick
 	if q.waiting {
-		save.ClearPending(m.deps.Store.Dir())
+		taken, _ = save.Withdraw(m.deps.Store.Dir()) // it goes stale by itself if this fails
 	}
 	q.on, q.waiting = false, false
 	q.seq++
+	return taken
 }
 
 func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
@@ -139,8 +141,12 @@ func (m *model) quickUpdate(msg tea.Msg) tea.Cmd {
 			return m.quickTaken()
 		}
 		if time.Since(q.offered) > refreshAfter {
-			q.waiting = false
-			return func() tea.Msg { return quickSettledMsg{msg.seq} }
+			if m.quickWithdraw() {
+				return m.quickTaken()
+			}
+			q.on = true
+			renew := quickSettledMsg{q.seq}
+			return func() tea.Msg { return renew }
 		}
 		return m.quickWatch()
 	case quickResultMsg:
