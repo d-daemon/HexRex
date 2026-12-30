@@ -1,5 +1,7 @@
 # HexRex
 
+![HexRex: a pixel-art t-rex with a beret and a curled mustache, palette in hand, painting a terminal window on an easel](media/banner.svg)
+
 Browse, preview and save color themes for the [Rex](https://www.superlogical.com/rex) terminal.
 
 Move through the list and every terminal pane in the tab changes color as you go. Press Enter to keep a theme, or Esc to get your own colors back.
