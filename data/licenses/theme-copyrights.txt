@@ -1,0 +1,520 @@
+Copyright notices of the built-in themes
+
+These lines come from the license files of the projects that the themes link to, as they were on
+December 30, 2026. The license texts are in the other files of this folder, and THEMES.md lists the
+license of each theme.
+
+The themes were collected in iTerm2-Color-Schemes (https://github.com/mbadolato/iTerm2-Color-Schemes),
+which has this notice:
+
+  Copyright (c) 2011 to Present Mark Badolato
+
+https://github.com/0x96f-org/0x96f-term-theme
+  Themes: 0x96f Darker, 0x96f Lighter
+  Copyright (c) 2024 Filip Janevski
+
+https://github.com/al-xpro/alxpro-theme
+  Themes: AlxPro Dark, AlxPro Light
+  Copyright (c) 2026 Alex Prostamo
+
+https://github.com/albertorestifo/gitlab-webide-theme
+  Themes: GitLab Dark, GitLab Dark Grey, GitLab Light
+  Copyright (c) 2022-present GitLab B.V.
+
+https://github.com/alibi85/blade-runner.nvim
+  Themes: Blade Runner
+  Copyright (c) 2026 Jonah Purinton
+
+https://github.com/AntlerCode/stag-theme
+  Themes: Stag Dark
+  Copyright (c) 2026 AntlerCode
+
+https://github.com/atom/atom
+  Themes: Atom One Dark, Atom One Light
+  Copyright (c) 2011-2022 GitHub Inc.
+
+https://github.com/ayu-theme/vscode-ayu
+  Themes: Ayu, Ayu Light, Ayu Mirage
+  Copyright (c) 2016 Ike Kurghinyan
+
+https://github.com/basileoustheme/basileous-ghostty
+  Themes: Basileous Dark, Basileous Light
+  Copyright (c) 2026 Vasil Vasilev
+
+https://github.com/bluz71/vim-moonfly-colors
+  Themes: Moonfly
+  Copyright (c) 2017-present vim-moonfly-colors authors
+
+https://github.com/catppuccin/palette
+  Themes: Catppuccin Frappe, Catppuccin Latte, Catppuccin Macchiato, Catppuccin Mocha
+  Copyright (c) 2021 Catppuccin
+
+https://github.com/challenger-deep-theme/vim
+  Themes: Challenger Deep
+  Copyright (c) 2014 MaxSt
+
+https://github.com/chirag127/clear-paper
+  Themes: Clear Paper
+  Copyright (c) 2026 Clear Paper contributors
+
+https://github.com/chlp/ghostty-fallout-theme
+  Themes: Wasteland Terminal
+  Copyright (c) 2026 Aleksei Rytikov
+
+https://github.com/chriskempson/tomorrow-theme
+  Themes: Tomorrow, Tomorrow Night, Tomorrow Night Blue, Tomorrow Night Bright, Tomorrow Night Eighties
+  Copyright (C) 2011 [Chris Kempson](https://github.com/chriskempson)
+
+https://github.com/cocopon/iceberg.vim
+  Themes: Iceberg Dark, Iceberg Light
+  Copyright (c) 2014 cocopon <cocopon@me.com>
+
+https://github.com/craftzdog/solarized-osaka.nvim
+  Themes: Solarized Osaka Night
+  Copyright 2024 Takuya Matsuyama
+
+https://github.com/daltonmenezes/aura-theme
+  Themes: Aura
+  Copyright (c) 2021 - * Dalton Menezes
+
+https://github.com/davidleininger/cobaltnext-vscode
+  Themes: Cobalt Next, Cobalt Next Dark, Cobalt Next Minimal
+  Copyright (c) 2017 David Leininger
+
+https://github.com/dmnsgn/vscode-bauhaus-theme
+  Themes: Bauhaus Dark, Bauhaus Light
+  Copyright (C) 2026 Damien Seguin
+
+https://github.com/doomemacs/themes
+  Themes: Doom One, Doom Peacock
+  Copyright (c) 2016-2026 Henrik Lissner.
+
+https://github.com/dracula/ghostty
+  Themes: Dracula
+  Copyright (c) 2023 Dracula Theme
+
+https://github.com/drcmda/poimandres-theme
+  Themes: Poimandres, Poimandres Darker, Poimandres Storm, Poimandres White
+  Copyright (c) 2023 drcmda
+
+https://github.com/dylanaraps/ryuuko
+  Themes: Ryuuko
+  Copyright (c) 2017 Dylan Araps
+
+https://github.com/EdenEast/nightfox.nvim
+  Themes: Carbonfox, Dawnfox, Duskfox, Nordfox
+  Copyright (c) 2021 James Simpson
+
+https://github.com/edeneast/nightfox.nvim
+  Themes: Dayfox, Nightfox, Terafox
+  Copyright (c) 2021 James Simpson
+
+https://github.com/EldinBegano/sumi-ink
+  Themes: Sumi Ink
+  Copyright (c) 2026 EldinBegano
+
+https://github.com/electron-highlighter/ghostty
+  Themes: Electron Highlighter
+  Copyright (c) 2023 Electron Highlighter
+
+https://github.com/EliverLara/Andromeda
+  Themes: Andromeda
+  Copyright (c) 2017 <eliverlara@gmail.com>
+
+https://github.com/embark-theme/vim
+  Themes: Embark
+  Copyright (c) 2020 embark-theme
+
+https://github.com/Everblush/everblush
+  Themes: Everblush
+  Copyright (c) 2022 Everblush
+
+https://github.com/far-ouq/knafeh
+  Themes: Knafeh
+  Copyright (c) 2026 Knafeh contributors
+
+https://github.com/gdsrosa/subliminal-itermcolors
+  Themes: Subliminal
+  Copyright (c) 2019 Gabriel Rosa
+
+https://github.com/ghostty-org/ghostty
+  Themes: Ghostty Default Style Dark
+  Copyright (c) 2024 Mitchell Hashimoto, Ghostty contributors
+
+https://github.com/hallski/spacedust-theme
+  Themes: Spacedust
+  Copyright (c) 2021 Mikael Hallendal
+
+https://github.com/heritage-themes/heritage-themes
+  Themes: Ainu Attus (Light), Ainu Kaparamip (Dark), Aizome Kachi (Dark), Aizome Kamenozoki (Light), Bengal Baluchari (Dark), Bengal Laal Paar (Light), Danqing Ink (Dark), Danqing Paper (Light), Edo Cha (Dark), Edo Nezumi (Light), Gujarat Navratri (Dark), Gujarat Rann (Light), Hmong Batik (Dark), Hmong Hemp (Light), Holi Day, Holi Night, Kalaallisuut Qaqortoq (Light), Kalaallisuut Qernertoq (Dark), Kalamkari Cotton (Light), Kalamkari Indigo (Dark), Kashubia Niebò (Light), Kashubia Zemia (Dark), Kerala Backwaters (Dark), Kerala Kasavu (Light), Maramureș Cânepă (Light), Maramureș Zadie (Dark), Maya Corte (Dark), Maya Huipil (Light), Morocco Majorelle (Dark), Morocco Marrakech (Dark), Morocco Zellige (Dark), Mudhif Qasab (Light), Mudhif Qir (Dark), Mughal Night, Mughal Wasli (Light), Ndebele Mhlophe (Light), Ndebele Nzima (Dark), Peru Kulli (Dark), Peru Puka (Dark), Podhale Kłobuk (Dark), Podhale Sukno (Light), Punjab Basant (Light), Punjab Phulkari (Dark), Rajasthan Blue City (Dark), Rajasthan Pink City (Light), Sardinia Camisa (Light), Sardinia Orbace (Dark), Shaker Plaster (Light), Shaker Prussian (Dark), Shuimo Day, Shuimo Night, Tamil Kolam (Dark), Tamil Olai (Light), Wixárika Haramara (Dark), Wixárika Wirikuta (Light), Wuxing Day, Wuxing Night, Yolŋu Galawu (Dark), Yolŋu Gapaṉ (Light), Zalipie Sadza (Dark), Zalipie Wapno (Light), Złotnica Aksamit (Dark), Złotnica Płótno (Light), Łowicz Kodra (Light), Łowicz Wycinanka (Dark)
+  Copyright (c) 2026 Andrzej Piontek
+
+https://github.com/hukl/Smyck-Color-Scheme
+  Themes: Smyck
+  Copyright (c) 2012 John-Paul Bader
+
+https://github.com/i3d/vim-jimbothemes
+  Themes: Matrix
+  Copyright (c) 2021 i3d
+
+https://github.com/icewind/everforest.iterm2
+  Themes: Everforest Dark Hard, Everforest Light Med
+  Copyright (c) 2021 Nikolai Osaulenko
+
+https://github.com/itigancov/phosglow
+  Themes: Phosglow
+  Copyright (c) 2026 Igor Tigancov
+
+https://github.com/jan-warchol/selenized
+  Themes: Selenized Dark, Selenized Light
+  Copyright (c) 2021 Jan Warchoł
+
+https://github.com/jayvicsanantonio/barbenheimer-zed-theme
+  Themes: Barbenheimer Bunker, Barbenheimer Dreamhouse, Barbenheimer Nuclear Sunrise
+  Copyright (c) 2024 Jayvic San Antonio
+
+https://github.com/jdhmtl/cga-theme
+  Themes: CGA
+  Copyright (c) 2021 John Hodges
+
+https://github.com/jesseweed/seti-syntax
+  Themes: Seti
+  Copyright (c) 2014 Jesse Weed
+
+https://github.com/jglovier/galaxy-theme-iterm
+  Themes: Galaxy
+  Copyright (c) 2015 Joel Glovier
+
+https://github.com/jolaleye/horizon-theme-vscode
+  Themes: Horizon, Horizon Bright
+  Copyright (c) 2018 Jonathan Olaleye
+
+https://github.com/josefaidt/rouge-theme
+  Themes: Rouge 2
+  Copyright (c) 2017 josef
+
+https://github.com/kaicataldo/material.vim
+  Themes: Material, Material Ocean
+  Copyright (c) 2017 Kai Cataldo
+
+https://github.com/karawangdev/karawang-theme
+  Themes: Karawang Industrial, Karawang Pakisjaya, Karawang Sanggabuana
+  Copyright (c) 2026 KarawangDev
+
+https://github.com/kepano/flexoki
+  Themes: Flexoki Dark, Flexoki Light
+  Copyright (c) 2023 Steph Ango
+
+https://github.com/kinoute/hivacruz-itermcolors
+  Themes: Hivacruz
+  Copyright (c) 2019 Yann Defretin
+
+https://github.com/knurl-theme/ghostty
+  Themes: Knurl Brass Dark, Knurl Brass Light, Knurl Enamel Dark, Knurl Enamel Light, Knurl Patina Dark, Knurl Patina Light, Knurl Poster Dark, Knurl Poster Light
+  Copyright (c) 2026 campfireshuffle
+
+https://github.com/kpurdon/iTerm2-Color-Schemes
+  Themes: Stone
+  Copyright (c) 2011 to Present Mark Badolato
+
+https://github.com/lemonlime0x3C33/iTerm2-Color-Schemes-Sugarplum
+  Themes: Sugarplum
+  Copyright (c) 2011 to Present Mark Badolato
+
+https://github.com/leobeosab/tearout.nvim
+  Themes: Tearout
+  Copyright (c) 2025 Ryan Wise
+
+https://github.com/lunacookies/vim-colors-xcode
+  Themes: Xcode Dark, Xcode Dark hc, Xcode Light, Xcode Light hc, Xcode WWDC
+  Copyright (c) 2020, Luna Razzaghipour
+
+https://github.com/MartinSeeler/iterm2-material-design
+  Themes: Material Design Colors
+  Copyright (c) 2015 Martin Seeler
+
+https://github.com/mbadolato/iTerm2-Color-Schemes
+  Themes: Ember, Material Darker, Snazzy Soft, Spacegray Bright, Spacegray Eighties Dull, Tomorrow Night Burns
+  Copyright (c) 2011 to Present Mark Badolato
+
+https://github.com/mellow-theme/mellow.nvim
+  Themes: Mellow
+  Copyright (c) 2023 Rohit K Viswanath
+
+https://github.com/metalelf0/base16-black-metal-scheme
+  Themes: Black Metal, Black Metal (Bathory), Black Metal (Burzum), Black Metal (Dark Funeral), Black Metal (Gorgoroth), Black Metal (Immortal), Black Metal (Khold), Black Metal (Marduk), Black Metal (Mayhem), Black Metal (Nile), Black Metal (Venom)
+  Copyright 2020 Andrea Schiavini
+
+https://github.com/microsoft/vscode
+  Themes: Dark Modern, Dark+
+  Copyright (c) 2015 - present Microsoft Corporation
+
+https://github.com/mistpine/mistpine
+  Themes: mistpine
+  Copyright (c) 2026 Luan Utimura
+
+https://github.com/mkaschenko/iterm2-theme-alabaster
+  Themes: Alabaster
+  Copyright (c) 2018 Nikita Prokopov
+
+https://github.com/navarasu/onedark.nvim
+  Themes: One Dark Classic - Cool, One Dark Classic - Cool Light, One Dark Classic - Dark, One Dark Classic - Darker, One Dark Classic - Darker Light, One Dark Classic - Deep, One Dark Classic - Deep Light, One Dark Classic - Light, One Dark Classic - Warm, One Dark Classic - Warm Light, One Dark Classic - Warmer, One Dark Classic - Warmer Light
+  Copyright (c) 2021 Navarasu
+
+https://github.com/nealmckee/penumbra
+  Themes: Penumbra Dark, Penumbra Dark (Semantic 6), Penumbra Dark+, Penumbra Dark+ (Semantic 6), Penumbra Dark++, Penumbra Dark++ (Semantic 6), Penumbra Light, Penumbra Light (Semantic 6)
+  Copyright (c) 2021-2026 Neal McKee
+
+https://github.com/neovim/neovim
+  Themes: Nvim Dark, Nvim Light
+  Copyright Neovim contributors. All rights reserved.
+
+https://github.com/nlebedevinc/moss-rose
+  Themes: Moss Rose, Moss Rose Light
+  Copyright (c) 2026 Nikolay Lebedev
+
+https://github.com/nordtheme/iterm2
+  Themes: Nord, Nord Light
+  Copyright (c) 2016-present Sven Greb <development@svengreb.de> (https://www.svengreb.de)
+
+https://github.com/nott-theme/iterm2
+  Themes: NOTT Rökkr
+  Copyright (c) 2026 NOTT
+
+https://github.com/nyoom-engineering/oxocarbon.nvim
+  Themes: Oxocarbon
+  Copyright (c) 2022 Riccardo Mazzarini
+
+https://github.com/primer/github-vscode-theme
+  Themes: GitHub Dark, GitHub Dark Colorblind, GitHub Dark Default, GitHub Dark Dimmed, GitHub Dark High Contrast, GitHub Light Colorblind, GitHub Light Default, GitHub Light High Contrast
+  Copyright (c) 2020 Primer
+
+https://github.com/proseandpigment-app/pigment-themes
+  Themes: Pigment Ink, Pigment Paper
+  Copyright (c) 2026 Zane Robinson
+
+https://github.com/Pustur/calamity-vscode
+  Themes: Calamity
+  Copyright (c) 2017 <loris.bettazza@gmail.com>
+
+https://github.com/Pustur/rapture-vscode
+  Themes: Rapture
+  Copyright (c) 2020 <loris.bettazza@gmail.com>
+
+https://github.com/rahulpatel/oceanic-material-iterm
+  Themes: Oceanic Material
+  Copyright (c) 2015 Rahul Patel
+
+https://github.com/ramojus/mellifluous.nvim
+  Themes: Mellifluous
+  Copyright (c) 2024 Ramojus Lapinskas
+
+https://github.com/raunofreiberg/vesper
+  Themes: Vesper
+  Copyright (c) 2023 Rauno Freiberg
+
+https://github.com/razielanarki/vscode-galizur-theme
+  Themes: Galizur
+  Copyright (c) 2022 - 2024 Raziel Anarki
+
+https://github.com/RazikSF/lumina-themes
+  Themes: Lumina Aurora Dark, Lumina Aurora Light, Lumina Canopy Dark, Lumina Canopy Light, Lumina Cherenkov Dark, Lumina Cherenkov Light, Lumina Dusk Dark, Lumina Dusk Light, Lumina Ember Dark, Lumina Ember Light, Lumina Espresso Dark, Lumina Espresso Light, Lumina Harbor Dark, Lumina Harbor Light, Lumina Lagoon Dark, Lumina Lagoon Light, Lumina Nebula Dark, Lumina Nebula Light, Lumina Olive Dark, Lumina Olive Light, Lumina Oxblood Dark, Lumina Oxblood Light, Lumina Parchment Dark, Lumina Parchment Light, Lumina Polaire Dark, Lumina Polaire Light, Lumina Quartz Dark, Lumina Quartz Light, Lumina Rayleigh Dark, Lumina Rayleigh Light, Lumina Vitrail Dark, Lumina Vitrail Light
+  Copyright (c) 2026 Razik Ikhlef
+
+https://github.com/rebelot/kanagawa.nvim
+  Themes: Kanagawa Dragon, Kanagawa Wave
+  Copyright (c) 2021 Tommaso Laurenzi
+
+https://github.com/Relaxed-Theme/relaxed-terminal-themes
+  Themes: Relaxed
+  Copyright (c) Michael Kühnel <mail@michael-kuehnel.de>
+
+https://github.com/robb0wen/synthwave-vscode
+  Themes: Synthwave Everything
+  Copyright (c) 2019 Robb Owen
+
+https://github.com/rod/iterm2-whimsy
+  Themes: Whimsy
+  Copyright (c) Rodney Dennis
+
+https://github.com/rose-pine/build
+  Themes: Rose Pine, Rose Pine Dawn, Rose Pine Moon
+  Copyright (c) mvllow
+
+https://github.com/sainnhe/edge
+  Themes: Edge Light
+  Copyright (c) 2019 Sainnhepark
+
+https://github.com/sainnhe/gruvbox-material
+  Themes: Gruvbox Material, Gruvbox Material Dark, Gruvbox Material Light
+  Copyright (c) 2020 sainnhe
+
+https://github.com/sainnhe/sonokai
+  Themes: Sonokai
+  Copyright (c) 2020 sainnhe
+
+https://github.com/sapegin/squirrelsong
+  Themes: Squirrelsong Dark
+  Copyright © 2016 Artem Sapegin (http://sapegin.me), contributors
+
+https://github.com/savq/melange-nvim
+  Themes: Melange Dark, Melange Light
+  Copyright (c) 2021 Sergio Alejandro Vargas
+
+https://github.com/sdras/night-owl-vscode-theme
+  Themes: Night Owl
+  Copyright (c) 2018 Sarah Drasner
+
+https://github.com/simurai/duotone-dark-syntax
+  Themes: Duotone Dark
+  Copyright (c) 2015 simurai
+
+https://github.com/sindresorhus/iterm2-snazzy
+  Themes: Snazzy
+  Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+https://github.com/sonph/onehalf
+  Themes: One Half Dark, One Half Light
+  Copyright (c) 2019 Son A. Pham <sp@sonpham.me>
+
+https://github.com/srcery-colors/srcery-terminal
+  Themes: Srcery
+  Copyright (c) 2018 Daniel Berg
+  Copyright (c) 2018 Srcery Contributers
+
+https://github.com/sst/opencode
+  Themes: OpenCode Dark, OpenCode Light
+  Copyright (c) 2025 opencode
+
+https://github.com/stranger-theme/stranger-theme
+  Themes: Stranger Theme Dimension X, Stranger Theme Hawkins, Stranger Theme Starcourt, Stranger Theme The Lab, Stranger Theme Tigers, Stranger Theme Upside Down
+  Copyright (c) 2025 Stranger Things Theme
+
+https://github.com/sublee/sublette
+  Themes: Sublette
+  Copyright (c) 2019 Heungsub Lee
+
+https://github.com/SublimeText/Spacegray
+  Themes: Spacegray, Spacegray Eighties
+  Copyright (c) 2024 Sublime Text Packages
+
+https://github.com/thezaynahmed/gotham-noir
+  Themes: Gotham Noir - Arkham Slate, Gotham Noir - Batcomputer, Gotham Noir - Vengeance, Gotham Noir - Year One
+  Copyright (c) 2026 Zain Ahmed
+
+https://github.com/TmNguyen12/high-ocean-theme
+  Themes: High Ocean
+  Copyright (c) 2026 Truong Nguyen
+
+https://github.com/tms-outsource/clearsight-vscode
+  Themes: Clearsight, Clearsight Light, Clearsight Soft
+  Copyright (c) 2026 TMS Outsource
+
+https://github.com/tomasr/molokai
+  Themes: Molokai
+  Copyright (c) 2011 Tomas Restrepo
+
+https://github.com/vague-theme/vague.nvim
+  Themes: Vague
+  Copyright (c) 2024 Alberto Hernandez
+
+https://github.com/vharadkou/OperatorMonoThemes
+  Themes: Operator Mono Dark
+  Copyright (c) 2023 Valiantsin Haradkou
+
+https://github.com/vic/rebecca-theme
+  Themes: Rebecca
+  Copyright (c) 2016 Victor Hugo Borja
+
+https://github.com/VictorPLopes/OneDark-Pro-Terminal
+  Themes: OneDark-Pro
+  Copyright (c) 2026 Victor Probio Lopes
+
+https://github.com/vimiomori/BlueDolphin
+  Themes: Blue Dolphin
+  Copyright (c) 2021 Vi Mio
+
+https://github.com/vincentkoc/overprint
+  Themes: Overprint Night
+  Copyright (c) 2026 Vincent Koc
+
+https://github.com/zacesshq/themes
+  Themes: Zacess Cream, Zacess Dark, Zacess Deep Contrast Dark, Zacess Deep Contrast Light, Zacess High Contrast Dark, Zacess High Contrast Light, Zacess Light, Zacess Warm Dark, Zacess Warm Light, Zacess Yellow on Black
+  Copyright (c) 2026 Zacess <https://zacess.com>
+
+https://github.com/zenbones-theme/zenbones.nvim
+  Themes: Kanagawabones, Neobones Light, Seoulbones Dark, Vimbones, Zenbones, Zenbones Dark, Zenburned, Zenwritten Dark, Zenwritten Light
+  Copyright (c) 2022 Michael Chris Lopez
+
+https://github.com/zootedb0t/citruszest.nvim
+  Themes: Citruszest
+  Copyright (c) 2023 zootedb0t
+
+No copyright line was found for the projects below, or for themes in THEMES.md that link to a site
+other than GitHub. THEMES.md credits their authors.
+
+https://github.com/aereal/vim-colors-japanesque
+  Themes: Japanesque
+
+https://github.com/ahmadawais/shades-of-purple-iterm2
+  Themes: Shades Of Purple
+
+https://github.com/bahlo/iterm-colors
+  Themes: Atom, Brogrammer, Darkside, Glacier
+
+https://github.com/cevr/overnight
+  Themes: Overnight Slumber
+
+https://github.com/CosmicToast/starlight
+  Themes: Starlight
+
+https://github.com/eliquious/Red-Planet-Theme
+  Themes: Red Planet
+
+https://github.com/folke/tokyonight.nvim
+  Themes: TokyoNight, TokyoNight Day, TokyoNight Moon, TokyoNight Night, TokyoNight Storm
+
+https://github.com/google/vim-colorscheme-primary
+  Themes: Primary
+
+https://github.com/hedinne/popping-and-locking-vscode
+  Themes: Popping And Locking
+
+https://github.com/idleberg/Hopscotch
+  Themes: Hopscotch, Hopscotch.256
+
+https://github.com/karazuri/extras
+  Themes: Karazuri Kami, Karazuri Umi, Karazuri Yoru
+
+https://github.com/mashaal/wild-cherry
+  Themes: Wild Cherry
+
+https://github.com/mattly/iterm-colors-farmhouse
+  Themes: Farmhouse Dark, Farmhouse Light
+
+https://github.com/morhetz/gruvbox
+  Themes: Gruvbox Dark, Gruvbox Dark Hard, Gruvbox Light, Gruvbox Light Hard
+
+https://github.com/Nephrite-theme/terminal
+  Themes: Nephrite Forest, Nephrite Jade, Nephrite Mint
+
+https://github.com/paulmillr/dotfiles
+  Themes: Paul Millr
+
+https://github.com/praveenpuglia/night-owlish-theme
+  Themes: Night Owlish Light
+
+https://github.com/reactivepixels/sparklebios
+  Themes: Rainbows and Unicorns, Rainbows and Unicorns Arcade, Rainbows and Unicorns Den, Rainbows and Unicorns EGA 85, Rainbows and Unicorns Mane, Rainbows and Unicorns Miami, Rainbows and Unicorns Paper White, Rainbows and Unicorns Sorbet, Rainbows and Unicorns VHS, Rainbows and Unicorns Workbench
+
+https://github.com/rexim/gruber-darker-theme
+  Themes: Gruber Darker, Gruber Darker Legacy
+
+https://github.com/sailorhg/fairyfloss
+  Themes: Fairyfloss
+
+https://github.com/w0ng/vim-hybrid
+  Themes: Hybrid
+
+https://github.com/xero/miasma.nvim
+  Themes: Miasma

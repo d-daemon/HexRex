@@ -17,4 +17,11 @@ sum() {
 }
 arm64=$(sum arm64)
 amd64=$(sum amd64)
-sed -e "s/@VERSION@/$version/g" -e "s/@ARM64@/$arm64/" -e "s/@AMD64@/$amd64/" "$(dirname "$0")/../../packaging/homebrew/hexrex.rb.in"
+# Homebrew reads the version from the address, but only one without a suffix.
+suffixed=
+if [[ $version == *-* ]]; then suffixed=yes; fi
+awk -v version="$version" -v suffixed="$suffixed" '
+  { print }
+  suffixed && $1 == "homepage" { printf "  version \"%s\"\n", version }
+' "$(dirname "$0")/../../packaging/homebrew/hexrex.rb.in" |
+  sed -e "s/@VERSION@/$version/g" -e "s/@ARM64@/$arm64/" -e "s/@AMD64@/$amd64/"
