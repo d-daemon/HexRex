@@ -41,7 +41,7 @@ func writeTheme(dir string, t theme.Theme) (string, error) {
 	if err := t.WriteGhostty(&b); err != nil {
 		return "", err
 	}
-	folder := filepath.Join(dir, "themes", t.ID)
+	folder := filepath.Join(dir, store.ThemesDir, t.ID)
 	if err := os.MkdirAll(folder, 0o700); err != nil {
 		return "", err
 	}

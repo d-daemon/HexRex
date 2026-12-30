@@ -8,7 +8,7 @@ import (
 // IsMidTone reports whether neither black nor white text is easy to read on a
 // background, which means a contrast of 7.
 func IsMidTone(bg theme.RGB) bool {
-	return color.Contrast(bg, theme.RGB{}) < textLimit && color.Contrast(bg, theme.RGB{R: 255, G: 255, B: 255}) < textLimit
+	return theme.Contrast(bg, theme.RGB{}) < textLimit && theme.Contrast(bg, theme.RGB{R: 255, G: 255, B: 255}) < textLimit
 }
 
 // BackgroundOffers gives the nearest darker and lighter backgrounds, with the
@@ -20,7 +20,7 @@ func BackgroundOffers(bg theme.RGB) (darker, lighter theme.RGB) {
 			got := c.RGB()
 			b := color.ToLCH(got)
 			text := color.LCH{L: textL, C: min(.02, b.C), H: b.H}.RGB()
-			if color.Contrast(text, got) >= textGoal || c.L < 0 || c.L > 1 {
+			if theme.Contrast(text, got) >= textGoal || c.L < 0 || c.L > 1 {
 				return got
 			}
 			c.L += step

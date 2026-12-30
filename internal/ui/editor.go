@@ -362,7 +362,7 @@ func (e *editor) walkKey(k string) (next overlay, cmd tea.Cmd, used bool) {
 
 // refill offers new colors for everything that isn't the user's.
 func (e *editor) refill() (overlay, tea.Cmd) {
-	f := e.s.refilled()
+	f := builder.Refill(e.s.palette)
 	if len(f.Changes) == 0 {
 		e.m.note = "Nothing to refill. The other colors already follow yours."
 		return e, nil

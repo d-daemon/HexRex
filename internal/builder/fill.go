@@ -199,14 +199,14 @@ func Fill(p Palette) (Palette, Report) {
 		selection = color.LCH{C: min(.04, seed.C), H: seed.H}
 	}
 	under := bg
-	if color.Contrast(fg, p.Colors[Cursor]) > color.Contrast(bg, p.Colors[Cursor]) {
+	if theme.Contrast(fg, p.Colors[Cursor]) > theme.Contrast(bg, p.Colors[Cursor]) {
 		under = fg
 	}
 	set(CursorText, under)
 	for move := 12; move >= 4; move-- {
 		selection.L = b.L + sign*float64(move)/100
 		c := selection.RGB()
-		if set(SelectionBG, c); color.Contrast(p.Colors[SelectionFG], c) >= accentGoal {
+		if set(SelectionBG, c); theme.Contrast(p.Colors[SelectionFG], c) >= accentGoal {
 			break
 		}
 	}
@@ -228,7 +228,7 @@ func (p *Palette) partOnDark(work *[Cyan + 1]color.LCH) (rounds int) {
 		// A rejected move stays in work, as in the prototype.
 		work[s].L += step
 		c := work[s].RGB()
-		if color.Contrast(c, bg) < accentGoal || work[s].L <= .05 || work[s].L >= .97 {
+		if theme.Contrast(c, bg) < accentGoal || work[s].L <= .05 || work[s].L >= .97 {
 			break
 		}
 		p.Colors[s] = c

@@ -94,13 +94,13 @@ func FromTheme(t theme.Theme) Palette {
 // Theme turns the palette into a theme of the user's own.
 func (p Palette) Theme(name string) theme.Theme {
 	t := theme.Theme{
-		Name: theme.CleanText(name), Origin: "mine",
+		Name: theme.CleanText(name), Origin: theme.Mine,
 		Background: p.Colors[Background], Foreground: p.Colors[Foreground],
 		Cursor: p.Colors[Cursor], CursorText: p.Colors[CursorText],
 		SelectionBG: p.Colors[SelectionBG], SelectionFG: p.Colors[SelectionFG],
 	}
 	copy(t.ANSI[:], p.Colors[:])
-	t.Light = color.Luminance(t.Background) > color.Luminance(t.Foreground)
+	t.Light = theme.Luminance(t.Background) > theme.Luminance(t.Foreground)
 	return t
 }
 

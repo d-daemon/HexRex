@@ -89,7 +89,7 @@ func TestSeventhTab(t *testing.T) {
 		}
 		return []theme.Theme{mine}
 	}})
-	h.send(catalogChangedMsg{})
+	h.refresh()
 	h.keys("shift+tab")
 	h.want("tab", h.tab()+" "+h.current.ID, "mine mine-1")
 	h.sees("Mine 1")
@@ -105,7 +105,7 @@ func TestCatalogChanged(t *testing.T) {
 	extra.Origin = "downloaded"
 	h.deps.Catalog.Add([]theme.Theme{extra})
 	calls := h.fake.calls()
-	h.send(catalogChangedMsg{})
+	h.refresh()
 	h.want("highlight", h.current.ID+" "+h.themes[h.cur].ID, "aurora-night aurora-night")
 	h.want("no new preview", h.fake.calls(), calls)
 	if h.count("all") != 13 {

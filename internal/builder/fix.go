@@ -47,6 +47,12 @@ func between(old, now Palette, solved bool) Fix {
 	return f
 }
 
+// Refill offers new colors wherever the user didn't pick one.
+func Refill(p Palette) Fix {
+	now, _ := Fill(p)
+	return between(p, now, true)
+}
+
 // FixOne proposes a fix for one warning. A mid-tone background has none, since
 // a new background changes everything. See BackgroundOffers.
 func FixOne(p Palette, w Warning) Fix {
@@ -77,7 +83,7 @@ func FixAll(p Palette) Fix {
 func fixContrast(p Palette, s Slot) (Palette, bool) {
 	bg := p.Colors[Background]
 	warn, _ := limits(s)
-	before := color.Contrast(p.Colors[s], bg)
+	before := theme.Contrast(p.Colors[s], bg)
 	if before >= warn {
 		return p, true
 	}
@@ -89,7 +95,7 @@ func fixContrast(p Palette, s Slot) (Palette, bool) {
 	if !got.OK {
 		got = color.ReachContrast(c, bg, warn, away)
 	}
-	if got.OK || color.Contrast(got.Color, bg) > before {
+	if got.OK || theme.Contrast(got.Color, bg) > before {
 		p.Colors[s] = got.Color
 	}
 	return p, got.OK
@@ -117,12 +123,12 @@ func fixRedGreen(p Palette) (Palette, bool) {
 				move = -step
 			}
 			c := color.ToLCH(p.Colors[s])
-			floor := min(accentGoal, color.Contrast(p.Colors[s], bg))
+			floor := min(accentGoal, theme.Contrast(p.Colors[s], bg))
 			for range redGreenTries {
 				c.L += move
 				try := p
 				try.Colors[s] = c.RGB()
-				if c.L < 0 || c.L > 1 || color.Contrast(try.Colors[s], bg) < floor {
+				if c.L < 0 || c.L > 1 || theme.Contrast(try.Colors[s], bg) < floor {
 					break
 				}
 				if d := color.RedGreenDistance(try.Colors[Red], try.Colors[Green]); d > bestDistance {

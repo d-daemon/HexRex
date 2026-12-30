@@ -103,8 +103,8 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 		case err == nil:
 			unlocked = true
 			defer unlock()
-			if o.Purge && !slices.Contains(doomed, "lock") {
-				doomed = append(doomed, "lock") // it was made just now
+			if o.Purge && !slices.Contains(doomed, store.LockFile) {
+				doomed = append(doomed, store.LockFile) // it was made just now
 			}
 		case o.Purge && errors.Is(err, store.ErrLocked):
 			return errors.New("HexRex is open. Close it first. Nothing was changed")
@@ -138,7 +138,7 @@ func Uninstall(ctx context.Context, env Env, cli RexCLI, c rex.Client, o Options
 
 	keepRecovery := false
 	if unlocked {
-		if err := preview.Recover(ctx, c, filepath.Join(dir, "recovery.json")); err != nil {
+		if err := preview.Recover(ctx, filepath.Join(dir, store.RecoveryFile)); err != nil {
 			env.say("Some panes may still show preview colors: %v", err)
 			keepRecovery = true
 		}
@@ -169,13 +169,15 @@ func purgeList(env Env, dir string) ([]string, error) {
 	}
 	var out []string
 	for _, e := range entries {
-		switch name := e.Name(); {
-		case name == "themes" || name == "downloads" || name == "mine":
+		switch name := e.Name(); name {
+		case store.ThemesDir, store.DownloadsDir, store.MineDir:
 			out = append(out, name+"/")
-		case name == "state.json" || name == "lock" || name == "pending.json" || name == "recovery.json" || name == "recovery.json.damaged" || name == "esc-goes-back",
-			strings.HasPrefix(name, "state.json.damaged-"),
-			strings.HasPrefix(name, ".state-") && strings.HasSuffix(name, ".tmp"):
+		case store.StateFile, store.LockFile, store.PendingFile, store.EscFile, store.RecoveryFile, store.RecoveryFile + ".damaged":
 			out = append(out, name)
+		default:
+			if strings.HasPrefix(name, store.StateFile+".damaged-") || strings.HasPrefix(name, ".state-") && strings.HasSuffix(name, ".tmp") {
+				out = append(out, name)
+			}
 		}
 	}
 	return out, err
@@ -184,7 +186,7 @@ func purgeList(env Env, dir string) ([]string, error) {
 func purge(env Env, dir string, names []string, keepRecovery bool) error {
 	var failed error
 	for _, name := range names {
-		if keepRecovery && strings.HasPrefix(name, "recovery.json") {
+		if keepRecovery && strings.HasPrefix(name, store.RecoveryFile) {
 			env.say("Kept %s", env.short(filepath.Join(dir, name)))
 			continue
 		}
@@ -205,11 +207,11 @@ func purge(env Env, dir string, names []string, keepRecovery bool) error {
 // Rex's own settings can delete those.
 func listLeftThemes(ctx context.Context, env Env, c rex.Client, dir string) {
 	ours := map[string][]theme.Theme{}
-	folders, _ := os.ReadDir(filepath.Join(dir, "themes"))
+	folders, _ := os.ReadDir(filepath.Join(dir, store.ThemesDir))
 	for _, folder := range folders {
-		files, _ := os.ReadDir(filepath.Join(dir, "themes", folder.Name()))
+		files, _ := os.ReadDir(filepath.Join(dir, store.ThemesDir, folder.Name()))
 		for _, file := range files {
-			f, err := os.Open(filepath.Join(dir, "themes", folder.Name(), file.Name()))
+			f, err := os.Open(filepath.Join(dir, store.ThemesDir, folder.Name(), file.Name()))
 			if err != nil {
 				continue
 			}

@@ -17,16 +17,10 @@ func TestActionArguments(t *testing.T) {
 		f.on(reply{}, "rex", "-C", "client:1", "do", action, value)
 	}
 	c := f.client()
-	if s, err := c.RemoteControl(bg(t)); s != Unknown || err != nil {
-		t.Errorf("before any call: %v, %v", s, err)
-	}
 	for _, err := range []error{c.Import(bg(t), "/abs/HexRex Test"), c.SetSlot(bg(t), true, "ID-1"), c.SetSlot(bg(t), false, "ID-2"), c.SetScheme(bg(t), "light")} {
 		if err != nil {
 			t.Error(err)
 		}
-	}
-	if s, _ := c.RemoteControl(bg(t)); s != On {
-		t.Errorf("after a success: %v", s)
 	}
 	if n := len(f.calls()); n != 4 {
 		t.Errorf("%d calls, want 4", n)
@@ -50,15 +44,9 @@ func TestActionFailures(t *testing.T) {
 	if err := c.Import(bg(t), "/x"); !errors.Is(err, ErrRemoteControlOff) {
 		t.Errorf("got %v", err)
 	}
-	if s, _ := c.RemoteControl(bg(t)); s != Off {
-		t.Errorf("after a refusal: %v", s)
-	}
 	f.on(reply{Code: 1, Err: "that isn't\x1b[2J a theme"}, "rex", args...)
 	if err := c.Import(bg(t), "/x"); err == nil || errors.Is(err, ErrRemoteControlOff) || !strings.Contains(err.Error(), "that isn't") || strings.Contains(err.Error(), "\x1b") {
 		t.Errorf("got %q", err)
-	}
-	if s, _ := c.RemoteControl(bg(t)); s != Off {
-		t.Errorf("another failure changed the state to %v", s)
 	}
 }
 
@@ -72,9 +60,6 @@ func TestActionTimeoutIsUnknown(t *testing.T) {
 	}
 	if n := len(f.calls()); n != 1 {
 		t.Errorf("%d calls, want 1", n)
-	}
-	if s, _ := c.RemoteControl(bg(t)); s != Unknown {
-		t.Errorf("state %v", s)
 	}
 }
 

@@ -19,11 +19,10 @@ const (
 )
 
 type (
-	noteMsg           string   // shows a line until the next key press
-	catalogChangedMsg struct{} // rebuild lists, keep the highlight by ID
-	favoriteMsg       struct{ err error }
-	restoredMsg       struct{ err error }
-	skippedMsg        struct{ seq int }
+	noteMsg     string // shows a line until the next key press
+	favoriteMsg struct{ err error }
+	restoredMsg struct{ err error }
+	skippedMsg  struct{ seq int }
 )
 
 type model struct {
@@ -98,19 +97,19 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	if m.quitting {
 		return m, nil
 	}
-	_, cmd := m.update(msg)
+	cmd := m.update(msg)
 	if next := m.sync(); next != nil {
 		cmd = tea.Batch(cmd, next)
 	}
 	return m, cmd
 }
 
-func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (m *model) update(msg tea.Msg) tea.Cmd {
 	switch msg := msg.(type) {
 	case tea.WindowSizeMsg:
 		m.winW, m.winH = msg.Width, msg.Height
 		m.scroll()
-		return m, nil
+		return nil
 	case closeOverlayMsg:
 		m.overlay, m.note = nil, msg.Note
 		if msg.Original {
@@ -131,33 +130,30 @@ func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if (m.showing || m.pending) && !sameTheme(m.wanted, m.current) {
 			cmd = m.show()
 		}
-		return m, cmd
+		return cmd
 	case quickSettledMsg, quickReadMsg, quickWatchMsg, quickResultMsg:
-		return m, m.quickUpdate(msg)
+		return m.quickUpdate(msg)
 	case quickDirectMsg:
 		m.quick.state = msg.state
 		step, err := m.quickPlan(msg.t)
 		if err != nil {
-			return m, m.quickResult(quickResultMsg{t: msg.t, step: step, err: err, state: msg.state})
+			return m.quickResult(quickResultMsg{t: msg.t, step: step, err: err, state: msg.state})
 		}
-		return m, m.quickConfirm(msg.t, step, true)
-	case catalogChangedMsg:
-		m.reload()
-		return m, m.find(m.current.ID, 0)
+		return m.quickConfirm(msg.t, step, true)
 	case downloadedMsg:
-		return m, m.downloaded(msg)
+		return m.downloaded(msg)
 	case removedMsg:
-		return m, m.removed(msg)
+		return m.removed(msg)
 	case noteMsg:
 		m.note = string(msg)
-		return m, nil
+		return nil
 	case favoriteMsg:
 		if msg.err != nil {
 			m.note = "Couldn't save the favorite: " + msg.err.Error()
-			return m, nil
+			return nil
 		}
 		m.reload()
-		return m, m.find(m.current.ID, m.cur)
+		return m.find(m.current.ID, m.cur)
 	case restoredMsg:
 		m.restoring = false
 		if msg.err != nil {
@@ -165,14 +161,14 @@ func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		if m.pending {
 			m.pending = false
-			return m, m.showTheme(m.wanted)
+			return m.showTheme(m.wanted)
 		}
-		return m, nil
+		return nil
 	case draftMsg:
 		if msg.seq != m.draftSeq {
-			return m, nil
+			return nil
 		}
-		return m, func() tea.Msg {
+		return func() tea.Msg {
 			if err := m.drafts.flush(); err != nil {
 				return noteMsg("Couldn't keep the draft: " + err.Error())
 			}
@@ -180,38 +176,38 @@ func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 	case skippedMsg:
 		m.noteSkipped(msg.seq)
-		return m, nil
+		return nil
 	case tea.KeyPressMsg:
 		m.note = ""
 		if msg.String() == "ctrl+c" {
-			return m, m.quit()
+			return m.quit()
 		}
 	}
 	if m.overlay != nil {
 		var cmd tea.Cmd
 		m.overlay, cmd = m.overlay.Update(msg)
-		return m, cmd
+		return cmd
 	}
 	switch msg := msg.(type) {
 	case tea.KeyPressMsg:
-		return m, m.key(msg)
+		return m.key(msg)
 	case tea.PasteMsg:
 		if m.typing {
-			return m, m.search(m.query + msg.Content)
+			return m.search(m.query + msg.Content)
 		}
 	case tea.MouseClickMsg:
 		if msg.Button == tea.MouseLeft {
-			return m, m.click(msg.X, msg.Y)
+			return m.click(msg.X, msg.Y)
 		}
 	case tea.MouseWheelMsg:
 		switch msg.Button {
 		case tea.MouseWheelUp:
-			return m, m.move(m.cur - 1)
+			return m.move(m.cur - 1)
 		case tea.MouseWheelDown:
-			return m, m.move(m.cur + 1)
+			return m.move(m.cur + 1)
 		}
 	}
-	return m, nil
+	return nil
 }
 
 // reload reads every tab again, with the current search.

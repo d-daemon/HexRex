@@ -22,7 +22,7 @@ type Fake struct {
 	Themes      []rex.SavedTheme
 	Scheme      string           // "" means "auto"
 	MacLight    bool             // macOS is in light mode
-	Remote      rex.State        // Off makes Import, SetSlot and SetScheme fail
+	RemoteOff   bool             // makes Import, SetSlot and SetScheme fail
 	Fail        map[string]error // method name to the error it returns
 
 	mu    sync.Mutex
@@ -98,7 +98,7 @@ func (f *Fake) Import(ctx context.Context, path string) error {
 	if err != nil {
 		return err
 	}
-	if f.Remote == rex.Off {
+	if f.RemoteOff {
 		return rex.ErrRemoteControlOff
 	}
 	file, err := os.Open(path)
@@ -146,7 +146,7 @@ func (f *Fake) SetSlot(ctx context.Context, light bool, id string) error {
 	if err != nil {
 		return err
 	}
-	if f.Remote == rex.Off {
+	if f.RemoteOff {
 		return rex.ErrRemoteControlOff
 	}
 	*slot = id
@@ -174,15 +174,9 @@ func (f *Fake) SetScheme(ctx context.Context, scheme string) error {
 	if err != nil {
 		return err
 	}
-	if f.Remote == rex.Off {
+	if f.RemoteOff {
 		return rex.ErrRemoteControlOff
 	}
 	f.Scheme = scheme
 	return nil
-}
-
-func (f *Fake) RemoteControl(ctx context.Context) (rex.State, error) {
-	err := f.begin(ctx, "RemoteControl", "")
-	defer f.mu.Unlock()
-	return f.Remote, err
 }

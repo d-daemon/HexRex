@@ -370,7 +370,7 @@ func TestRecover(t *testing.T) {
 	fill(t, fd)
 	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
 	defer cancel()
-	if err := Recover(ctx, nil, path); err == nil {
+	if err := Recover(ctx, path); err == nil {
 		t.Error("no error for a blocked pane")
 	}
 	if !read(a.settled()).clean() {
@@ -382,7 +382,7 @@ func TestRecover(t *testing.T) {
 	}
 	stuck.paused.Store(false)
 	for range 2 {
-		if err := Recover(context.Background(), nil, path); err != nil {
+		if err := Recover(context.Background(), path); err != nil {
 			t.Error(err)
 		}
 	}
@@ -494,7 +494,7 @@ func TestRecoverEndsACutCode(t *testing.T) {
 	if err := writeAll(context.Background(), openForTest(t, a.pane.TTY), half); err != nil {
 		t.Fatal(err)
 	}
-	if err := Recover(context.Background(), nil, path); err != nil {
+	if err := Recover(context.Background(), path); err != nil {
 		t.Error(err)
 	}
 	if got := a.settled(); string(got[len(half):]) != terminator+resets {

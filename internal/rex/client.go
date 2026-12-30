@@ -6,7 +6,6 @@ import (
 	"context"
 	"errors"
 	"strings"
-	"sync"
 	"time"
 	"unicode"
 
@@ -33,8 +32,6 @@ type Client interface {
 	Import(ctx context.Context, path string) error
 	SetSlot(ctx context.Context, light bool, id string) error
 	SetScheme(ctx context.Context, scheme string) error
-	// RemoteControl tells what the last of those three showed.
-	RemoteControl(ctx context.Context) (State, error)
 }
 
 // Pane is a terminal pane at the moment it was listed.
@@ -50,15 +47,6 @@ type SavedTheme struct {
 	Colors               theme.Theme
 	AllColors            bool
 }
-
-// State says whether Rex accepts actions from the command line.
-type State int
-
-const (
-	Unknown State = iota
-	On
-	Off
-)
 
 var (
 	ErrNotFound         = errors.New("the rex program wasn't found")
@@ -80,9 +68,6 @@ type Options struct {
 type client struct {
 	opts          Options
 	importTimeout time.Duration
-
-	mu     sync.Mutex
-	remote State
 }
 
 // New finds the rex program, but doesn't run it.

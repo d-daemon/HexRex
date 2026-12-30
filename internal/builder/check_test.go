@@ -13,7 +13,7 @@ import (
 func gray(contrast float64) (above, below theme.RGB) {
 	for v := 1; v < 256; v++ {
 		g := theme.RGB{R: uint8(v), G: uint8(v), B: uint8(v)}
-		if color.Contrast(g, theme.RGB{}) >= contrast {
+		if theme.Contrast(g, theme.RGB{}) >= contrast {
 			return g, theme.RGB{R: uint8(v - 1), G: uint8(v - 1), B: uint8(v - 1)}
 		}
 	}

@@ -14,8 +14,6 @@ import (
 	"github.com/d-daemon/hexrex/internal/theme"
 )
 
-const downloadedOrigin = "downloaded"
-
 type (
 	downloadedMsg struct {
 		box    *downloadBox
@@ -66,9 +64,9 @@ func (b *downloadBox) Update(msg tea.Msg) (overlay, tea.Cmd) {
 	case s == "esc" || s == "n" && !b.busy:
 		if b.busy {
 			b.m.stopDownload()
-			return b, func() tea.Msg { return closeOverlayMsg{Note: "Download canceled."} }
+			return closeWith(b, "Download canceled.")
 		}
-		return b, func() tea.Msg { return closeOverlayMsg{} }
+		return closeWith(b, "")
 	case !b.busy && (s == "y" && b.err == nil || s == "r" && b.retry):
 		return b, b.start()
 	}
@@ -160,40 +158,18 @@ func (b *downloadBox) View(w, h int) string {
 // deletable reports whether HexRex has its own downloaded copy of a theme.
 func (m *model) deletable(t theme.Theme) bool {
 	have, ok := m.deps.Catalog.ByID(t.ID)
-	return ok && have.Origin == downloadedOrigin && m.deps.Download != nil
+	return ok && have.Origin == theme.Downloaded && m.deps.Download != nil
 }
 
-// deleteBox asks before deleting a downloaded theme.
-type deleteBox struct {
-	m    *model
-	t    theme.Theme
-	busy bool
-}
-
-func (b *deleteBox) Update(msg tea.Msg) (overlay, tea.Cmd) {
-	k, ok := msg.(tea.KeyPressMsg)
-	if !ok || b.busy {
-		return b, nil
-	}
-	switch k.String() {
-	case "esc", "n":
-		return b, func() tea.Msg { return closeOverlayMsg{} }
-	case "y":
-		b.busy = true
-		return b, func() tea.Msg { return removedMsg{b.t, b.m.deps.Download.Remove(b.t.ID)} }
-	}
-	return b, nil
-}
-
-func (b *deleteBox) View(w, _ int) string {
-	name := theme.CleanText(b.t.Name)
-	text := []string{"Delete " + name + " from HexRex?", "",
-		"If it's a favorite, or saved in Rex, it stays there. Downloading the extra themes again brings it back.", "", "y delete   n cancel"}
-	var out []string
-	for _, t := range text {
-		out = append(out, wrap(t, w-2)...)
-	}
-	return " " + strings.Join(out, "\n ")
+// deleteBox asks before deleting a downloaded theme. Only y deletes.
+func (m *model) deleteBox(t theme.Theme) overlay {
+	b := &box{m: m, title: "Delete " + theme.CleanText(t.Name) + " from HexRex?"}
+	b.text = says("If it's a favorite, or saved in Rex, it stays there. Downloading the extra themes again brings it back.", "", "y delete   n cancel")
+	b.keys = map[string]action{"n": b.leave, "y": func() (overlay, tea.Cmd) {
+		b.keys, b.back = nil, to(b) // no more keys until it's done
+		return b, func() tea.Msg { return removedMsg{t, m.deps.Download.Remove(t.ID)} }
+	}}
+	return b
 }
 
 func (m *model) removed(msg removedMsg) tea.Cmd {

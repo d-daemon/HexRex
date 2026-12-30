@@ -85,15 +85,16 @@ func TestFillContrast(t *testing.T) {
 			}
 			bg := p.Colors[Background]
 			for _, s := range Order() {
-				want := map[bool]float64{true: goal(s)}[!p.Locked[s]]
+				goal, _ := limits(s)
+				want := map[bool]float64{true: goal}[!p.Locked[s]]
 				if s == Foreground {
 					want = 10
 				}
-				if got := color.Contrast(p.Colors[s], bg); got < want {
+				if got := theme.Contrast(p.Colors[s], bg); got < want {
 					t.Errorf("%s on %s, accents %v: %s has %.2f", s, bg.Hex(), accents, p.Colors[s].Hex(), got)
 				}
 			}
-			if got := color.Contrast(p.Colors[SelectionFG], p.Colors[SelectionBG]); got < accentGoal {
+			if got := theme.Contrast(p.Colors[SelectionFG], p.Colors[SelectionBG]); got < accentGoal {
 				t.Errorf("selected text on %s has %.2f", p.Colors[SelectionBG].Hex(), got)
 			}
 			if color.Distance(p.Colors[SelectionBG], bg) < tooClose {

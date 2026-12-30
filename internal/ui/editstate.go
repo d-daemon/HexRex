@@ -147,18 +147,6 @@ func (s *editState) toggleAutoFill() {
 	s.commit(version{p, on})
 }
 
-// refilled is the palette with new colors wherever the user didn't pick one.
-func (s *editState) refilled() builder.Fix {
-	p, _ := builder.Fill(s.palette)
-	f := builder.Fix{Solved: true}
-	for _, slot := range builder.Order() {
-		if p.Colors[slot] != s.palette.Colors[slot] {
-			f.Changes = append(f.Changes, builder.Change{Slot: slot, Old: s.palette.Colors[slot], New: p.Colors[slot]})
-		}
-	}
-	return f
-}
-
 // apply makes the changes of a fix as one step. With keep, they count as the
 // user's from now on, or else the next refill would undo them.
 func (s *editState) apply(f builder.Fix, allowLocked, keep bool) error {

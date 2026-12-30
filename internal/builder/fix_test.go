@@ -140,7 +140,7 @@ func TestFixRedGreenPrefersGeneratedColors(t *testing.T) {
 				x := color.ToLCH(c)
 				for range redGreenTries {
 					x.L -= redGreenStep
-					if y := x.RGB(); color.Contrast(y, only.Colors[Background]) >= accentGoal && color.RedGreenDistance(y, b) >= redGreenLimit {
+					if y := x.RGB(); theme.Contrast(y, only.Colors[Background]) >= accentGoal && color.RedGreenDistance(y, b) >= redGreenLimit {
 						t.Fatalf("%s and %s: red alone was enough, but %+v", a.Hex(), b.Hex(), f)
 					}
 				}

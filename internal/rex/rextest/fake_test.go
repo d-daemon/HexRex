@@ -67,7 +67,7 @@ func TestImport(t *testing.T) {
 func TestRemoteOffFailuresAndCalls(t *testing.T) {
 	ctx := context.Background()
 	broken := errors.New("broken")
-	f := &Fake{Remote: rex.Off, Panes: []rex.Pane{{BlockID: "b"}}, Fail: map[string]error{"CurrentThemes": broken}}
+	f := &Fake{RemoteOff: true, Panes: []rex.Pane{{BlockID: "b"}}, Fail: map[string]error{"CurrentThemes": broken}}
 	if err := f.SetSlot(ctx, true, "x"); !errors.Is(err, rex.ErrRemoteControlOff) || f.Light != "" {
 		t.Errorf("SetSlot: %v", err)
 	}
@@ -77,7 +77,7 @@ func TestRemoteOffFailuresAndCalls(t *testing.T) {
 	if _, _, err := f.CurrentThemes(ctx); err != broken {
 		t.Errorf("CurrentThemes: %v", err)
 	}
-	f.Update(func(f *Fake) { f.Remote = rex.On })
+	f.Update(func(f *Fake) { f.RemoteOff = false })
 	if err := f.SetSlot(ctx, false, "y"); err != nil || f.Dark != "y" {
 		t.Errorf("SetSlot: %v", err)
 	}
@@ -101,7 +101,6 @@ func TestManyAtOnce(t *testing.T) {
 			f.Import(ctx, path)
 			f.CustomThemes(ctx)
 			f.SetSlot(ctx, true, "z")
-			f.RemoteControl(ctx)
 			f.Calls()
 		}()
 	}

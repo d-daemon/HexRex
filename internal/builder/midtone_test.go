@@ -30,7 +30,7 @@ func TestBackgroundOffers(t *testing.T) {
 		for _, c := range []theme.RGB{darker, lighter} {
 			now := color.ToLCH(c)
 			p, report := Fill(Palette{}.With(Background, c))
-			if report.MidTone || color.Contrast(p.Colors[Foreground], c) < textGoal {
+			if report.MidTone || theme.Contrast(p.Colors[Foreground], c) < textGoal {
 				t.Errorf("%s: the offer %s doesn't work", bg.Hex(), c.Hex())
 			}
 			// Rounding to 8 bits turns the hue of weak colors a little.

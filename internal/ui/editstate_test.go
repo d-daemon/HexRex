@@ -51,7 +51,7 @@ func TestLockedColorsNeverChangeByThemselves(t *testing.T) {
 			case 3:
 				s.toggleAutoFill()
 			case 4:
-				if s.apply(s.refilled(), false, false) != nil {
+				if s.apply(builder.Refill(s.palette), false, false) != nil {
 					t.Fatal("a refill touched a locked color")
 				}
 			case 5:

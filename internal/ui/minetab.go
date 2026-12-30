@@ -35,7 +35,7 @@ func (m *model) addMine() {
 		m.tabs[i].Themes = func(q string) []theme.Theme {
 			all := stored("")
 			for i, t := range all {
-				if t.Origin != "mine" {
+				if t.Origin != theme.Mine {
 					continue
 				}
 				if e, ok := lib.Saved(t.ID); ok {
@@ -65,7 +65,7 @@ func (m *model) isOwnTab() bool { return m.tabs[m.active].ID == mineTab }
 // own returns the highlighted theme if the user made it.
 func (m *model) own() (mine.Entry, bool) {
 	t, ok := m.selected()
-	if !ok || m.deps.Mine == nil || t.Origin != "mine" {
+	if !ok || m.deps.Mine == nil || t.Origin != theme.Mine {
 		return mine.Entry{}, false
 	}
 	return m.deps.Mine.Get(t.ID)

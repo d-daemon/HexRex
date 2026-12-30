@@ -100,7 +100,7 @@ func TestSignals(t *testing.T) {
 				if gone(path) {
 					t.Fatal("no recovery file after a crash")
 				}
-				if err := Recover(context.Background(), nil, path); err != nil {
+				if err := Recover(context.Background(), path); err != nil {
 					t.Error(err)
 				}
 			} else if err != nil || took > 500*time.Millisecond {

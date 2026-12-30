@@ -12,7 +12,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/d-daemon/hexrex/internal/rex"
 	"github.com/d-daemon/hexrex/internal/store"
 )
 
@@ -32,10 +31,7 @@ type recovery struct {
 // writeRecovery saves which panes need a reset. With none, it removes the file.
 func writeRecovery(path string, panes []target) error {
 	if len(panes) == 0 {
-		if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-			return err
-		}
-		return nil
+		return store.RemoveFile(path)
 	}
 	b, err := json.MarshalIndent(recovery{recoveryVersion, time.Now().Unix(), panes}, "", "  ")
 	if err != nil {
@@ -51,9 +47,9 @@ func writeRecovery(path string, panes []target) error {
 // caller must hold the store lock, so that it can't reset panes another
 // HexRex is previewing. Without a deadline in ctx, it takes at most 2 seconds.
 //
-// The client may be nil. A process with the same ID, start time and terminal
-// is still the same pane, so there's nothing to ask Rex.
-func Recover(ctx context.Context, _ rex.Client, recoveryPath string) error {
+// It doesn't ask Rex: a process with the same ID, start time and terminal is
+// still the same pane.
+func Recover(ctx context.Context, recoveryPath string) error {
 	if _, ok := ctx.Deadline(); !ok {
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, recoverDefault)

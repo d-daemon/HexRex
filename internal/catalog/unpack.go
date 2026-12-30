@@ -120,6 +120,6 @@ func safePath(name string) bool {
 // labeled adds what the index knows about a theme.
 func labeled(t theme.Theme, o Other) theme.Theme {
 	t.ID, t.Name, t.License, t.Author, t.SourceURL, t.PairID = o.ID, o.Name, o.License, o.Author, o.SourceURL, o.PairID
-	t.Origin = originDownloaded
+	t.Origin = theme.Downloaded
 	return t
 }

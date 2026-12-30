@@ -43,7 +43,7 @@ func Read(ctx context.Context, c rex.Client) State {
 // user made, that means every color, or a small change would never be saved.
 func (s State) Find(t theme.Theme) (id string, ok bool) {
 	id, exact := s.nearest(t)
-	return id, exact || id != "" && t.Origin != "mine"
+	return id, exact || id != "" && t.Origin != theme.Mine
 }
 
 // nearest prefers a theme with exactly the same colors. If there's none, the

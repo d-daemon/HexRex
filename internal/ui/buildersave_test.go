@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	"github.com/d-daemon/hexrex/internal/builder"
-	"github.com/d-daemon/hexrex/internal/rex"
 )
 
 func TestSaveAMadeTheme(t *testing.T) {
@@ -93,7 +92,7 @@ func TestFailedSaveStaysInMine(t *testing.T) {
 	for name, change := range map[string]func(*saver){
 		"canceled":   func(x *saver) { x.keys("esc") },
 		"Rex failed": func(x *saver) { x.tick().rexEnter(true).keys("esc") },
-		"Remote off": func(x *saver) { x.deps.Loaded = false; x.tick(); x.rex.Remote = rex.Off; x.keys("enter", "enter") },
+		"Remote off": func(x *saver) { x.deps.Loaded = false; x.tick(); x.rex.RemoteOff = true; x.keys("enter", "enter") },
 	} {
 		x := newMaker(t)
 		x.starts(startPalette())

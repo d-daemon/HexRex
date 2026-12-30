@@ -31,7 +31,7 @@ func inRex(id string, t *theme.Theme) rex.SavedTheme {
 }
 
 func newFake(themes ...rex.SavedTheme) *rextest.Fake {
-	return &rextest.Fake{Light: "old-light", Dark: "old-dark", Remote: rex.On, Fail: map[string]error{}, Themes: themes}
+	return &rextest.Fake{Light: "old-light", Dark: "old-dark", Fail: map[string]error{}, Themes: themes}
 }
 
 // plugin does what lua/hexrex.lua does with pending.json, except for the
@@ -378,7 +378,7 @@ func TestApply(t *testing.T) {
 	if res, _ = Confirm(context.Background(), f, *res.Next); res.Status != Done || f.Light != "FAKE-1" || f.Dark != "old-dark" {
 		t.Errorf("%+v", res)
 	}
-	f.Remote = rex.Off
+	f.RemoteOff = true
 	if err := Apply(context.Background(), f, r); !errors.Is(err, rex.ErrRemoteControlOff) {
 		t.Errorf("got %v", err)
 	}

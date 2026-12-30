@@ -17,8 +17,7 @@ const (
 
 func style(codes, s string) string { return "\x1b[" + codes + "m" + s + "\x1b[m" }
 
-func plain(s string) string { return ansi.Strip(s) }
-func width(s string) int    { return ansi.StringWidth(s) }
+func width(s string) int { return ansi.StringWidth(s) }
 
 // fit cuts or pads text to an exact width.
 func fit(s string, w int) string {

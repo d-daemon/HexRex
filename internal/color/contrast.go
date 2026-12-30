@@ -2,21 +2,9 @@ package color
 
 import "github.com/d-daemon/hexrex/internal/theme"
 
-// Luminance is WCAG 2's relative luminance, from 0 to 1.
-func Luminance(c theme.RGB) float64 {
-	p := linearRGB(c)
-	return sum3(0.2126, p.r, 0.7152, p.g, 0.0722, p.b)
-}
-
-// Contrast is WCAG 2's contrast ratio, from 1 to 21.
-func Contrast(a, b theme.RGB) float64 {
-	x, y := Luminance(a), Luminance(b)
-	return (max(x, y) + 0.05) / (min(x, y) + 0.05)
-}
-
 // IsDark reports whether white text reads at least as well as black on bg.
 func IsDark(bg theme.RGB) bool {
-	return Contrast(theme.RGB{R: 255, G: 255, B: 255}, bg) >= Contrast(theme.RGB{}, bg)
+	return theme.Contrast(theme.RGB{R: 255, G: 255, B: 255}, bg) >= theme.Contrast(theme.RGB{}, bg)
 }
 
 // Direction is a way to move a color's lightness.
@@ -54,13 +42,13 @@ func ReachContrast(c LCH, bg theme.RGB, target float64, dir Direction) Reached {
 	}
 	for {
 		rgb := c.RGB()
-		if Contrast(rgb, bg) >= target {
+		if theme.Contrast(rgb, bg) >= target {
 			return Reached{rgb, c.L, true}
 		}
 		c.L += step
 		if !(c.L >= 0 && c.L <= 1) { // also stops on NaN
 			rgb = c.RGB() // black or white, which can still be enough
-			return Reached{rgb, c.L, Contrast(rgb, bg) >= target}
+			return Reached{rgb, c.L, theme.Contrast(rgb, bg) >= target}
 		}
 	}
 }

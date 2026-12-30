@@ -94,7 +94,7 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		}
 		if t, ok := m.selected(); ok && m.deletable(t) {
-			m.overlay = &deleteBox{m: m, t: t}
+			m.overlay = m.deleteBox(t)
 		}
 	case "?":
 		m.overlay = help{}

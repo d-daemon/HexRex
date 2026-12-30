@@ -116,7 +116,7 @@ func TestFetch(t *testing.T) {
 		t.Fatalf("%v, %d themes", err, len(got))
 	}
 	two := got[1]
-	if two.ID != "two" || !two.Light || two.License != "GPL-3.0" || two.Author != "Bo" || two.Origin != originDownloaded || two.Extra[20].Hex() != "#123456" {
+	if two.ID != "two" || !two.Light || two.License != "GPL-3.0" || two.Author != "Bo" || two.Origin != theme.Downloaded || two.Extra[20].Hex() != "#123456" {
 		t.Errorf("%+v", two)
 	}
 	if agent != "hexrex" || cookies != "" {
@@ -363,7 +363,7 @@ var origWrite = writeFile
 
 func TestDrop(t *testing.T) {
 	c := New(File{Themes: []theme.Theme{{ID: "a", Name: "A"}}})
-	c.Add([]theme.Theme{{ID: "b", Name: "B", Origin: originDownloaded}})
+	c.Add([]theme.Theme{{ID: "b", Name: "B", Origin: theme.Downloaded}})
 	c.Drop("a")
 	c.Drop("b")
 	c.Drop("none")

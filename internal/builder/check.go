@@ -46,11 +46,11 @@ func Check(p Palette) []Warning {
 	bg := p.Colors[Background]
 	var first, strong, rest []Warning
 	if IsMidTone(bg) {
-		first = append(first, Warning{Kind: MidTone, Slot: Background, Other: Background, Color: bg, OtherColor: bg, Value: color.Luminance(bg)})
+		first = append(first, Warning{Kind: MidTone, Slot: Background, Other: Background, Color: bg, OtherColor: bg, Value: theme.Luminance(bg)})
 	}
 	for _, s := range Order() {
 		warn, bad := limits(s)
-		value := color.Contrast(p.Colors[s], bg)
+		value := theme.Contrast(p.Colors[s], bg)
 		if value >= warn {
 			continue
 		}

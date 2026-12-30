@@ -56,8 +56,7 @@ func manage(name string, args []string, stdout, stderr io.Writer) int {
 	case "uninstall":
 		err = setup.Uninstall(ctx, env, cli, client, o)
 	default:
-		var ok bool
-		if ok, err = setup.Doctor(ctx, env, cli, client); err == nil && !ok {
+		if !setup.Doctor(ctx, env, cli, client) {
 			return exitFail
 		}
 	}

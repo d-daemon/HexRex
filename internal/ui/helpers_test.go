@@ -9,6 +9,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/d-daemon/hexrex/internal/catalog"
 	"github.com/d-daemon/hexrex/internal/store"
@@ -203,6 +204,15 @@ func (h *harness) want(what, got, want string) {
 		h.t.Errorf("%s: got %q, want %q", what, got, want)
 	}
 }
+
+// refresh reads the lists again, like after a download.
+func (h *harness) refresh() {
+	h.t.Helper()
+	h.reload()
+	h.run(h.find(h.current.ID, 0))
+}
+
+func plain(s string) string { return ansi.Strip(s) }
 
 func (h *harness) screen() string { return h.View().Content }
 

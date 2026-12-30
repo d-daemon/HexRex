@@ -28,7 +28,7 @@ type indexed struct {
 func NewIndex(themes []theme.Theme) *Index {
 	ix := &Index{}
 	for _, t := range themes {
-		if t.Origin != "builtin" {
+		if t.Origin != theme.Builtin {
 			continue
 		}
 		e := indexed{theme: t, light: t.Light}

@@ -642,9 +642,9 @@ func TestDoctor(t *testing.T) {
 			c.change(w)
 		}
 		before, reloads := w.tree(), w.cli.reloads
-		ok, err := Doctor(context.Background(), w.env, w.cli, w.rex)
-		if err != nil || ok != c.ok {
-			t.Errorf("%s: %v, %v\n%s", name, ok, err, w.out)
+		ok := Doctor(context.Background(), w.env, w.cli, w.rex)
+		if ok != c.ok {
+			t.Errorf("%s: %v\n%s", name, ok, w.out)
 		}
 		w.says(c.want)
 		if w.tree() != before || w.cli.reloads != reloads {
@@ -661,7 +661,7 @@ func TestDoctor(t *testing.T) {
 		}
 	}
 	w := newWorld(t, "x\n")
-	if ok, _ := Doctor(context.Background(), w.env, nil, nil); ok {
+	if ok := Doctor(context.Background(), w.env, nil, nil); ok {
 		t.Error("no rex should fail")
 	}
 	w.says("Stored files: none yet")

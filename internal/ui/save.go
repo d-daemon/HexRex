@@ -121,7 +121,7 @@ func (s *saveMenu) buildItems() {
 	if !s.state.Known() { // the other slot couldn't be put back
 		s.items = []saveItem{now, slot(s.t.Light)}
 	}
-	if s.t.Origin == "mine" {
+	if s.t.Origin == theme.Mine {
 		s.items = append(s.items, saveItem{label: "Only keep it in Mine", keep: true})
 	}
 }

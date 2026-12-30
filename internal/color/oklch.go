@@ -15,14 +15,6 @@ type LCH struct{ L, C, H float64 }
 
 type linear struct{ r, g, b float64 }
 
-func toLinear(v uint8) float64 {
-	c := float64(v) / 255
-	if c <= 0.04045 {
-		return c / 12.92
-	}
-	return math.Pow((c+0.055)/1.055, 2.4)
-}
-
 func fromLinear(c float64) float64 {
 	if c <= 0.0031308 {
 		return 12.92 * c
@@ -30,7 +22,9 @@ func fromLinear(c float64) float64 {
 	return float64(1.055*math.Pow(c, 1/2.4)) - 0.055
 }
 
-func linearRGB(c theme.RGB) linear { return linear{toLinear(c.R), toLinear(c.G), toLinear(c.B)} }
+func linearRGB(c theme.RGB) linear {
+	return linear{theme.Linear(c.R), theme.Linear(c.G), theme.Linear(c.B)}
+}
 
 // sum3 is ax + by + cz, with every product rounded by itself.
 func sum3(a, x, b, y, c, z float64) float64 {

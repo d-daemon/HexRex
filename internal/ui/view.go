@@ -176,7 +176,7 @@ func (m *model) details(l layout) []string {
 	if a := theme.CleanText(t.Author); a != "" {
 		license += ", " + a
 	}
-	if t.Origin == "mine" {
+	if t.Origin == theme.Mine {
 		license = "Made by you"
 	}
 	if m.deletable(t) {

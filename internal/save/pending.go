@@ -10,7 +10,7 @@ import (
 	"github.com/d-daemon/hexrex/internal/store"
 )
 
-func pendingPath(dir string) string { return filepath.Join(dir, "pending.json") }
+func pendingPath(dir string) string { return filepath.Join(dir, store.PendingFile) }
 
 // WritePending offers a step to the plugin, which takes it at the next Enter.
 // The plugin checks every field again, in lua/hexrex.lua.
@@ -39,10 +39,7 @@ func WritePending(dir string, r Request) error {
 
 // ClearPending withdraws the offer, if there is one.
 func ClearPending(dir string) error {
-	if err := os.Remove(pendingPath(dir)); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	return nil
+	return store.RemoveFile(pendingPath(dir))
 }
 
 // Taken reports whether pending.json is gone.
@@ -54,12 +51,9 @@ func Taken(dir string) bool {
 // SetEscGoesBack tells the plugin whether Esc only goes back a step in
 // HexRex. Otherwise Esc closes it, and the plugin leaves Rex's key mode first.
 func SetEscGoesBack(dir, blockID string, back bool) error {
-	path := filepath.Join(dir, "esc-goes-back")
+	path := filepath.Join(dir, store.EscFile)
 	if back {
 		return store.WriteFileAtomic(path, []byte(blockID))
 	}
-	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	return nil
+	return store.RemoveFile(path)
 }

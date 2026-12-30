@@ -133,7 +133,7 @@ type Library struct {
 // Open reads the themes in the state folder. It moves damaged files aside and
 // goes on.
 func Open(stateDir string) (*Library, error) {
-	l := &Library{dir: filepath.Join(stateDir, "mine")}
+	l := &Library{dir: filepath.Join(stateDir, store.MineDir)}
 	var err, draftErr error
 	l.saved, err = l.read(l.dir, false)
 	l.drafts, draftErr = l.read(l.draftDir(), true)
@@ -243,13 +243,6 @@ func (l *Library) write(e Entry, dir string) error {
 	return store.WriteFileAtomic(filepath.Join(dir, e.ID+".json"), b)
 }
 
-func remove(path string) error {
-	if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	return nil
-}
-
 // Save stores a finished theme and removes its draft.
 func (l *Library) Save(e Entry) error {
 	l.mu.Lock()
@@ -278,7 +271,7 @@ func (l *Library) deleteDraft(id string) error {
 	if !validID.MatchString(id) {
 		return fmt.Errorf("%.60q isn't one of your themes", id)
 	}
-	if err := remove(filepath.Join(l.draftDir(), id+".json")); err != nil {
+	if err := store.RemoveFile(filepath.Join(l.draftDir(), id+".json")); err != nil {
 		return err
 	}
 	delete(l.drafts, id)
@@ -326,7 +319,7 @@ func (l *Library) Delete(id string) error {
 	if err := l.deleteDraft(id); err != nil {
 		return err
 	}
-	if err := remove(filepath.Join(l.dir, id+".json")); err != nil {
+	if err := store.RemoveFile(filepath.Join(l.dir, id+".json")); err != nil {
 		return err
 	}
 	delete(l.saved, id)

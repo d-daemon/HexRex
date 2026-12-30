@@ -35,7 +35,8 @@ func TestSuggest(t *testing.T) {
 				if x.Kind == LikeTheme {
 					likes++
 				}
-				if c := color.Contrast(x.Color, p.Colors[Background]); c < goal(s) {
+				goal, _ := limits(s)
+				if c := theme.Contrast(x.Color, p.Colors[Background]); c < goal {
 					t.Errorf("%s: %s has a contrast of %.2f", s, x.Label(), c)
 				}
 				for _, y := range got[a+1:] {

@@ -47,24 +47,7 @@ func (c *client) do(ctx context.Context, timeout time.Duration, args ...string) 
 		return err
 	}
 	if r.code == 1 && bytes.Contains(r.rawStderr, []byte("Remote Control")) {
-		c.setRemote(Off)
 		return ErrRemoteControlOff
 	}
-	if err := r.failure(); err != nil {
-		return err
-	}
-	c.setRemote(On)
-	return nil
-}
-
-func (c *client) setRemote(s State) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.remote = s
-}
-
-func (c *client) RemoteControl(context.Context) (State, error) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.remote, nil
+	return r.failure()
 }

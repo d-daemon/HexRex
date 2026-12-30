@@ -2,6 +2,13 @@ package theme
 
 import "math"
 
+// The values of Theme.Origin. They are part of stored files too.
+const (
+	Builtin    = "builtin"
+	Downloaded = "downloaded"
+	Mine       = "mine"
+)
+
 // Theme is a terminal color theme. The JSON names are part of stored files,
 // so they must not change.
 type Theme struct {
@@ -21,7 +28,7 @@ type Theme struct {
 	SourceURL   string      `json:"source_url,omitempty"`
 	PairID      string      `json:"pair_id,omitempty"` // matching light or dark theme, if any
 	Rank        int         `json:"rank,omitempty"`    // position in the popular list, 0 if not in it
-	Origin      string      `json:"origin,omitempty"`  // builtin, downloaded or mine
+	Origin      string      `json:"origin,omitempty"`  // Builtin, Downloaded or Mine
 }
 
 // Palette256 returns the full terminal palette. Colors 16 to 255 come from
@@ -51,23 +58,26 @@ func validExtra(i int) bool { return i >= 16 && i <= 255 }
 // isLight reports whether the background is lighter than the text. Rex picks
 // a slot by its own rule, which could differ for mid-tone themes.
 func isLight(background, foreground RGB) bool {
-	return luminance(background) > luminance(foreground)
+	return Luminance(background) > Luminance(foreground)
 }
 
 // Contrast returns the WCAG 2 contrast of two colors, from 1 to 21.
 func Contrast(a, b RGB) float64 {
-	x, y := luminance(a), luminance(b)
+	x, y := Luminance(a), Luminance(b)
 	return (max(x, y) + 0.05) / (min(x, y) + 0.05)
 }
 
-// luminance is the WCAG relative luminance.
-func luminance(c RGB) float64 {
-	linear := func(b uint8) float64 {
-		v := float64(b) / 255
-		if v <= 0.04045 {
-			return v / 12.92
-		}
-		return math.Pow((v+0.055)/1.055, 2.4)
+// Luminance is the WCAG 2 relative luminance, from 0 to 1. Every product is
+// rounded by itself, so that all processors give the same result.
+func Luminance(c RGB) float64 {
+	return float64(float64(0.2126*Linear(c.R))+float64(0.7152*Linear(c.G))) + float64(0.0722*Linear(c.B))
+}
+
+// Linear turns one sRGB value into linear light, from 0 to 1.
+func Linear(v uint8) float64 {
+	c := float64(v) / 255
+	if c <= 0.04045 {
+		return c / 12.92
 	}
-	return 0.2126*linear(c.R) + 0.7152*linear(c.G) + 0.0722*linear(c.B)
+	return math.Pow((c+0.055)/1.055, 2.4)
 }

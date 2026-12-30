@@ -70,7 +70,7 @@ func NewDownloader(dir string, c *Catalog) (*Downloader, error) {
 		}
 	}
 	for _, t := range c.themes {
-		if t.Origin == originBuiltin {
+		if t.Origin == theme.Builtin {
 			d.builtin[t.ID] = true
 		}
 	}

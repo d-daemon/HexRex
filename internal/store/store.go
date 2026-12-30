@@ -16,6 +16,19 @@ import (
 
 const maxRecents = 20
 
+// What HexRex keeps in the state folder. "hexrex uninstall --purge" deletes
+// only what it knows, so purgeList in internal/setup needs every name.
+const (
+	StateFile    = "state.json"
+	LockFile     = "lock"
+	PendingFile  = "pending.json"  // a save that the plugin may take
+	EscFile      = "esc-goes-back" // tells the plugin what Esc does
+	RecoveryFile = "recovery.json" // panes that show preview colors
+	ThemesDir    = "themes"        // files for Rex to import
+	DownloadsDir = "downloads"
+	MineDir      = "mine"
+)
+
 // Store is safe for use by several goroutines.
 //
 // Take the lock before the first write and hold it until the program exits.
@@ -75,7 +88,7 @@ func DirFor(getenv func(string) string, home string) (string, error) {
 // Dir returns the state folder. It may not exist yet.
 func (s *Store) Dir() string { return s.dir }
 
-func (s *Store) file() string { return filepath.Join(s.dir, "state.json") }
+func (s *Store) file() string { return filepath.Join(s.dir, StateFile) }
 
 // Damaged returns the path of a damaged file that was moved aside in this
 // run, or "".

@@ -28,10 +28,10 @@ const (
 	bad  level = "fail"
 )
 
-// Doctor looks for problems and changes nothing. ok is false if a check
-// failed. Warnings don't count.
-func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) (ok bool, err error) {
-	ok = true
+// Doctor looks for problems and changes nothing. It returns false if a
+// check failed. Warnings don't count.
+func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) bool {
+	ok := true
 	say := func(l level, text string, fixes ...string) {
 		ok = ok && l != bad
 		env.say("%-5s %s", l, text)
@@ -91,6 +91,7 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) (ok bool, er
 	}
 	if cfgErr == nil {
 		limited(func(ctx context.Context) {
+			var err error
 			if found, err = findLoaded(ctx, cfg, cli); err != nil {
 				say(bad, "Plugin: "+err.Error())
 				return
@@ -112,9 +113,9 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) (ok bool, er
 	dir, dirErr := stateDir(env)
 	if dirErr != nil {
 		say(bad, "Stored files: "+dirErr.Error())
-		return ok, nil
+		return ok
 	}
-	if _, err := os.Lstat(filepath.Join(dir, "recovery.json")); err == nil && !store.InUse(dir) {
+	if _, err := os.Lstat(filepath.Join(dir, store.RecoveryFile)); err == nil && !store.InUse(dir) {
 		say(warn, "A closed HexRex left some panes in preview colors", "Run: hexrex restore")
 	} else {
 		say(good, "No leftover preview colors")
@@ -132,7 +133,7 @@ func Doctor(ctx context.Context, env Env, cli RexCLI, c rex.Client) (ok bool, er
 	default:
 		say(good, "Stored files: "+env.short(dir))
 	}
-	return ok, nil
+	return ok
 }
 
 func pluginChecks(env Env, found Loaded, haveRex bool, say func(level, string, ...string)) {

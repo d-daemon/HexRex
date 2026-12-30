@@ -27,7 +27,7 @@ type saver struct {
 
 func newSaver(t *testing.T, change ...func(*Deps)) *saver {
 	t.Helper()
-	x := &saver{rex: &rextest.Fake{Light: "old-light", Dark: "old-dark", Remote: rex.On, Fail: map[string]error{}}}
+	x := &saver{rex: &rextest.Fake{Light: "old-light", Dark: "old-dark", Fail: map[string]error{}}}
 	x.harness = newHarness(t, append([]func(*Deps){func(d *Deps) { d.Rex, d.BlockID, d.Loaded = x.rex, "block:own", true }}, change...)...)
 	x.after = func(_ time.Duration, msg tea.Msg) tea.Cmd { x.timers = append(x.timers, msg); return nil }
 	return x
@@ -339,7 +339,7 @@ func TestStartedByHand(t *testing.T) {
 	x.sees("Aurora Night is now your light theme.")
 
 	x = newSaver(t, byHand)
-	x.rex.Remote = rex.Off
+	x.rex.RemoteOff = true
 	x.keys("enter").sees("Open it from Rex's command palette")
 	x.want("no reset", x.fake.calls(), "")
 

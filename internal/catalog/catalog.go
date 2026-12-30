@@ -14,11 +14,6 @@ import (
 //go:embed catalog.json.gz
 var embedded []byte
 
-const (
-	originBuiltin    = "builtin"
-	originDownloaded = "downloaded"
-)
-
 // Catalog is a set of themes. Its methods return copies.
 type Catalog struct {
 	source  Source
@@ -43,7 +38,7 @@ func New(f File) *Catalog {
 		c.nonfree[plainName(n)] = true
 	}
 	for i := range c.themes {
-		c.themes[i].Origin = originBuiltin
+		c.themes[i].Origin = theme.Builtin
 	}
 	c.sort()
 	return c
@@ -123,7 +118,7 @@ func (c *Catalog) Pair(id string) (theme.Theme, bool) {
 // Add must not run at the same time as any other method.
 func (c *Catalog) Add(themes []theme.Theme) {
 	for _, t := range themes {
-		if t.Origin != originDownloaded || c.IsNonfree(t.Name) {
+		if t.Origin != theme.Downloaded || c.IsNonfree(t.Name) {
 			continue
 		}
 		if t.ID == "" {
@@ -139,7 +134,7 @@ func (c *Catalog) Add(themes []theme.Theme) {
 		t = clone(t)
 		if i := c.index(t.ID); i < 0 {
 			c.themes = append(c.themes, t)
-		} else if c.themes[i].Origin != originBuiltin {
+		} else if c.themes[i].Origin != theme.Builtin {
 			c.themes[i] = t
 		}
 	}
@@ -149,7 +144,7 @@ func (c *Catalog) Add(themes []theme.Theme) {
 // Drop takes out a downloaded theme. Like Add, it must not run at the same
 // time as any other method.
 func (c *Catalog) Drop(id string) {
-	if i := c.index(id); i >= 0 && c.themes[i].Origin == originDownloaded {
+	if i := c.index(id); i >= 0 && c.themes[i].Origin == theme.Downloaded {
 		c.themes = slices.Delete(c.themes, i, i+1)
 	}
 }

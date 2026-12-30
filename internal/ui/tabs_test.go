@@ -15,7 +15,7 @@ func TestTabsAndCounts(t *testing.T) {
 	h := newHarness(t)
 	h.favorite("east", "birch")
 	h.st.AddRecent(testThemes()[0])
-	h.send(catalogChangedMsg{})
+	h.refresh()
 	var got []string
 	for i, tb := range h.tabs {
 		got = append(got, fmt.Sprint(tb.ID, " ", h.counts[i]))

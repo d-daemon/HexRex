@@ -54,19 +54,6 @@ func (s Suggestion) Label() string {
 	return names[s.Kind]
 }
 
-// goal is the contrast that a slot's suggestions must reach, or 0.
-func goal(s Slot) float64 {
-	switch {
-	case s == Foreground:
-		return textLimit
-	case s.normal(), s.bright(), s == BrightBlack:
-		return accentGoal
-	case s == Cursor:
-		return cursorGoal
-	}
-	return 0
-}
-
 // Suggest offers different colors for one slot, the generated one first.
 func (ix *Index) Suggest(p Palette, s Slot) []Suggestion {
 	p, report := Fill(p.Lock(s, false))
@@ -74,12 +61,14 @@ func (ix *Index) Suggest(p Palette, s Slot) []Suggestion {
 	b, base := color.ToLCH(bg), color.ToLCH(p.Colors[s])
 	first := Suggestion{Color: p.Colors[s], Kind: Generated}
 
-	// push moves a color to the slot's contrast goal, and says how far.
+	// push moves a color to the slot's contrast goal, if it has one, and says
+	// how far.
+	goal, _ := limits(s)
 	push := func(c color.LCH) (theme.RGB, float64) {
-		if goal(s) == 0 {
+		if goal == 0 {
 			return c.RGB(), 0
 		}
-		got := color.ReachContrast(c, bg, goal(s), color.Away(bg))
+		got := color.ReachContrast(c, bg, goal, color.Away(bg))
 		return got.Color, math.Abs(got.L - c.L)
 	}
 	distinct := func(have []Suggestion, c theme.RGB) bool {

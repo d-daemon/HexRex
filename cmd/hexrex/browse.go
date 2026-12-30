@@ -51,7 +51,7 @@ func openLocked(stderr io.Writer) (st *store.Store, unlock func(), code int) {
 	return st, unlock, exitOK
 }
 
-func recoveryPath(st *store.Store) string { return filepath.Join(st.Dir(), "recovery.json") }
+func recoveryPath(st *store.Store) string { return filepath.Join(st.Dir(), store.RecoveryFile) }
 
 func browse(stdout, stderr io.Writer) int {
 	out, ok := terminal(stdout)
@@ -75,7 +75,7 @@ func browse(stdout, stderr io.Writer) int {
 	}
 	client, rexErr := rex.New(rex.Options{ClientID: os.Getenv("HEXREX_CLIENT"), OwnBlock: os.Getenv("REX_BLOCK")})
 	ctx := context.Background()
-	if err := preview.Recover(ctx, client, recoveryPath(st)); err != nil {
+	if err := preview.Recover(ctx, recoveryPath(st)); err != nil {
 		notices = append(notices, err.Error())
 	}
 	cat, err := catalog.Load()
@@ -83,7 +83,7 @@ func browse(stdout, stderr io.Writer) int {
 		return fail(stderr, err)
 	}
 	// Extra themes are optional, so no problem with them stops HexRex.
-	down, err := catalog.NewDownloader(filepath.Join(st.Dir(), "downloads"), cat)
+	down, err := catalog.NewDownloader(filepath.Join(st.Dir(), store.DownloadsDir), cat)
 	var extra []theme.Theme
 	current := false
 	if err == nil {
@@ -136,7 +136,7 @@ func restore(stdout, stderr io.Writer) int {
 		return code
 	}
 	defer unlock()
-	err := preview.Recover(context.Background(), nil, recoveryPath(st))
+	err := preview.Recover(context.Background(), recoveryPath(st))
 	// HexRex may have been started by hand in this very pane.
 	if out, ok := terminal(stdout); ok {
 		err = errors.Join(err, preview.ResetTerminal(out))

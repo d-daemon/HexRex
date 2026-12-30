@@ -20,7 +20,7 @@ func recoveryFile(t *testing.T, content string) string {
 func gone(path string) bool { _, err := os.Lstat(path); return os.IsNotExist(err) }
 
 func TestRecoverWithoutAFile(t *testing.T) {
-	if err := Recover(context.Background(), nil, filepath.Join(t.TempDir(), "none", "recovery.json")); err != nil {
+	if err := Recover(context.Background(), filepath.Join(t.TempDir(), "none", "recovery.json")); err != nil {
 		t.Error(err)
 	}
 }
@@ -31,18 +31,18 @@ func TestRecoverDamagedFile(t *testing.T) {
 		"too many": `{"version":1,"panes":[{}` + strings.Repeat(",{}", 300) + `]}`,
 	} {
 		path := recoveryFile(t, content)
-		if err := Recover(context.Background(), nil, path); err == nil {
+		if err := Recover(context.Background(), path); err == nil {
 			t.Errorf("%s: no error", name)
 		}
 		if b, err := os.ReadFile(path + ".damaged"); err != nil || string(b) != content || !gone(path) {
 			t.Errorf("%s: not moved aside: %v", name, err)
 		}
-		if err := Recover(context.Background(), nil, path); err != nil {
+		if err := Recover(context.Background(), path); err != nil {
 			t.Errorf("%s: the second run gave %v", name, err)
 		}
 	}
 	path := recoveryFile(t, `{"version":2}`)
-	if err := Recover(context.Background(), nil, path); err == nil || gone(path) {
+	if err := Recover(context.Background(), path); err == nil || gone(path) {
 		t.Errorf("unknown version: %v, file gone: %v", err, gone(path))
 	}
 }
@@ -54,7 +54,7 @@ func TestRecoverRefusesOtherPaths(t *testing.T) {
 	os.Symlink(victim, filepath.Join(dir, "ttys001"))
 	for _, tty := range []string{victim, dir + "/ttys001", "/etc/passwd", "ttys001", "/dev/../" + victim, "/dev/ttys001/../../" + victim, "/dev/null", ""} {
 		path := recoveryFile(t, `{"version":1,"panes":[{"block_id":"b","tty":"`+tty+`","child_pid":1,"child_start":1}]}`)
-		if err := Recover(context.Background(), nil, path); err != nil || !gone(path) {
+		if err := Recover(context.Background(), path); err != nil || !gone(path) {
 			t.Errorf("%q: %v, file gone: %v", tty, err, gone(path))
 		}
 	}

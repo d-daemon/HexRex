@@ -19,7 +19,7 @@ func (s *Store) Lock() (unlock func(), err error) {
 		return nil, err
 	}
 	// Never delete this file. Two copies could then each lock their own.
-	f, err := os.OpenFile(filepath.Join(s.dir, "lock"), os.O_CREATE|os.O_RDWR, 0o600)
+	f, err := os.OpenFile(filepath.Join(s.dir, LockFile), os.O_CREATE|os.O_RDWR, 0o600)
 	if err != nil {
 		return nil, err
 	}
@@ -45,7 +45,7 @@ func (s *Store) Lock() (unlock func(), err error) {
 // InUse reports whether a HexRex holds the lock of a state folder. Unlike
 // Lock, it creates and changes nothing.
 func InUse(dir string) bool {
-	f, err := os.Open(filepath.Join(dir, "lock"))
+	f, err := os.Open(filepath.Join(dir, LockFile))
 	if err != nil {
 		return false
 	}
