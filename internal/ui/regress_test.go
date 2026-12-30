@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"fmt"
+	"math/rand/v2"
 	"os"
 	"path/filepath"
 	"strings"
@@ -212,4 +214,75 @@ func TestEnterRightAfterTheSaveMenu(t *testing.T) {
 		t.Errorf("a save that worked looks failed:\n%s", plain(x.screen()))
 	}
 	x.sees("Using Aurora Night.")
+}
+
+// Saves in any order, from the list and the menu. Rex always does what it's
+// told here, so each one must work and leave the other mode's theme alone.
+func TestSavesInAnyOrder(t *testing.T) {
+	for seed := range uint64(12) {
+		r := rand.New(rand.NewPCG(seed, 1))
+		x := newList(t)
+		want := map[bool]string{true: "old-light", false: "old-dark"}
+		var log []string
+		for range 15 {
+			x.open([]string{"popular-dark", "popular-light", "all", "recent"}[r.IntN(4)])
+			for range r.IntN(4) {
+				x.keys("down")
+			}
+			x.tick()
+			sel, ok := x.selected()
+			if !ok {
+				continue
+			}
+			slot := sel.Light
+			if r.IntN(2) == 0 {
+				x.keys("s").tick()
+				switch row := r.IntN(4); row {
+				case 1, 2:
+					slot = row == 1
+					x.keys([]string{"down", "down"}[:row]...)
+				case 3:
+					log = append(log, "look at "+sel.ID)
+					x.keys("esc")
+					continue
+				}
+				log = append(log, fmt.Sprint("menu ", sel.ID, " light=", slot))
+			} else {
+				if x.quick.saved != nil {
+					continue // it's the current theme already
+				}
+				log = append(log, "enter "+sel.ID)
+			}
+			x.rexEnter(false)
+			if s, open := x.overlay.(*saveMenu); open && s.stage == saveNextStep && slot != sel.Light && !s.step.PutsBack() {
+				x.tick().rexEnter(false)
+			}
+			if x.overlay != nil {
+				t.Fatalf("seed %d: a save that worked looks failed after %q:\n%s", seed, log, plain(x.screen()))
+			}
+			var id string
+			for _, s := range x.rex.Themes {
+				if s.Colors.Background == sel.Background && s.Colors.ANSI == sel.ANSI && s.Colors.Foreground == sel.Foreground {
+					id = s.ID
+				}
+			}
+			want[slot] = id
+			if id == "" || x.rex.Light != want[true] || x.rex.Dark != want[false] {
+				t.Fatalf("seed %d: slots are %s and %s, want %v after %q", seed, x.rex.Light, x.rex.Dark, want, log)
+			}
+		}
+	}
+}
+
+// Someone changes the light theme in Rex while the list waits for Enter on a
+// dark one. That isn't a failed save, and their choice must stay.
+func TestThemeChangedInRexMeanwhile(t *testing.T) {
+	x := newList(t)
+	x.open("popular-dark").tick()
+	x.rex.Update(func(f *rextest.Fake) { f.Light = "their-choice" })
+	x.rexEnter(false)
+	x.slots("their-choice", "FAKE-1")
+	if x.overlay != nil {
+		t.Errorf("a save that worked looks failed:\n%s", plain(x.screen()))
+	}
 }

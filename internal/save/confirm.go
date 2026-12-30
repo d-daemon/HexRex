@@ -56,9 +56,14 @@ func Confirm(ctx context.Context, c rex.Client, r Request) (Result, error) {
 func judge(r Request, s State) (res Result, final bool) {
 	res.After = s.slots()
 	unread := false
-	check := func(now, before string, want *theme.Theme) bool {
+	check := func(now, before, set string, want, other *theme.Theme) bool {
 		if want == nil {
 			if before == "" || now == before {
+				return true
+			}
+			// Rex can put an imported theme here instead of in the other slot. If the
+			// step didn't do that or set this slot, someone else changed it.
+			if now != "" && set == "" && s.ThemesKnown && other != nil && !s.holds(now, *other) {
 				return true
 			}
 			unread = unread || now == ""
@@ -70,7 +75,7 @@ func judge(r Request, s State) (res Result, final bool) {
 		}
 		return s.holds(now, *want)
 	}
-	light, dark := check(s.Light, r.Before.Light, r.WantLight), check(s.Dark, r.Before.Dark, r.WantDark)
+	light, dark := check(s.Light, r.Before.Light, r.Light, r.WantLight, r.WantDark), check(s.Dark, r.Before.Dark, r.Dark, r.WantDark, r.WantLight)
 	if light && dark {
 		// The Color Scheme comes last, so give it time. If it never changes, the
 		// save still worked, and the screen says that the theme isn't showing.
