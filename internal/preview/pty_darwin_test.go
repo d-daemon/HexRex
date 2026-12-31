@@ -2,10 +2,12 @@ package preview
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -14,11 +16,13 @@ import (
 	"time"
 
 	"github.com/creack/pty"
+	"golang.org/x/sys/unix"
 
 	"github.com/d-daemon/hexrex/internal/rex"
 )
 
 type screen struct {
+	t      *testing.T
 	pane   rex.Pane
 	cmd    *exec.Cmd
 	master *os.File
@@ -37,7 +41,7 @@ func newScreen(t *testing.T) *screen {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := &screen{master: master, cmd: exec.Command("/bin/cat")}
+	s := &screen{t: t, master: master, cmd: exec.Command("/bin/cat")}
 	s.size.Store(1 << 16)
 	s.cmd.Stdin, s.cmd.Stdout, s.cmd.Stderr = slave, slave, slave
 	s.cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true, Setctty: true}
@@ -89,7 +93,12 @@ func (s *screen) bytes() []byte {
 	return bytes.Clone(s.got)
 }
 
+// settled returns everything written to the pane so far. Silence alone doesn't
+// show that it all arrived, because a busy machine can hold up the reader. So
+// settled then writes a marker of its own and waits for it: a terminal keeps
+// bytes in order, so whatever was written before the marker is there too.
 func (s *screen) settled() []byte {
+	s.t.Helper()
 	last, since := -1, time.Now()
 	for time.Since(since) < 40*time.Millisecond {
 		if n := len(s.bytes()); n != last {
@@ -97,7 +106,34 @@ func (s *screen) settled() []byte {
 		}
 		time.Sleep(2 * time.Millisecond)
 	}
+	marker := []byte("<settled>")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	fd, err := unix.Open(s.pane.TTY, unix.O_WRONLY|unix.O_NOCTTY|unix.O_NONBLOCK|unix.O_CLOEXEC, 0)
+	if err == nil {
+		err = send(ctx, fd, [][]byte{marker})
+	}
+	for ; err == nil; err = ctx.Err() {
+		if got, ok := s.take(marker); ok {
+			return got
+		}
+		time.Sleep(time.Millisecond)
+	}
+	s.t.Errorf("the marker didn't arrive: %v", err)
 	return s.bytes()
+}
+
+// take removes the marker, and returns what came before it.
+func (s *screen) take(marker []byte) ([]byte, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	before, after, ok := bytes.Cut(s.got, marker)
+	if !ok {
+		return nil, false
+	}
+	before = bytes.Clone(before)
+	s.got = slices.Concat(before, after)
+	return before, true
 }
 
 func (s *screen) waitFor(t *testing.T, text string) {
