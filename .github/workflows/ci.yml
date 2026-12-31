@@ -3,7 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: [README.md] # skips CI only when nothing else changed
   pull_request:
+    paths-ignore: [README.md]
   workflow_call: # release.yml runs the same checks on a tag
 
 permissions:
