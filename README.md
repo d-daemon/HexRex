@@ -33,6 +33,23 @@ hexrex setup
 - Update: `brew upgrade hexrex`, then `rex config reload`
 - Remove: `hexrex uninstall`, then `brew uninstall hexrex`
 
+**With rexpkg**
+
+> HexRex isn't in the plugin registry yet, so `rexpkg install hexrex` won't find it until [its listing](https://github.com/bedirhangull/rex-plugin-registry/pull/103) is merged. Until then, use one of the other ways.
+
+[rexpkg](https://github.com/bedirhangull/rexpkg) is a community tool that installs Rex plugins.
+
+```sh
+brew install bedirhangull/tap/rexpkg
+rexpkg init
+rexpkg install hexrex
+```
+
+`rexpkg init` is only needed once. You don't need `hexrex setup`, because rexpkg loads HexRex for you. If you installed HexRex another way, remove it first.
+
+- Update: `rexpkg update hexrex`
+- Remove: `rexpkg remove hexrex`
+
 **By hand**
 
 Pick a folder that will stay where it is, such as `~/Apps/hexrex`. On an Intel Mac, replace `arm64` with `amd64`.
